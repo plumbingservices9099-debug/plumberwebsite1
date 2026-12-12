@@ -57,7 +57,7 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
         {/* Center Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-10 text-[12px] font-semibold tracking-[0.06em] text-[#111827]"
+          className="hidden lg:flex items-center gap-4 xl:gap-9 text-[12px] font-semibold tracking-[0.06em] text-[#111827]"
         >
           <AppLink
             href="/"
@@ -178,6 +178,15 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
             className="hover:text-[#065F96] transition-colors whitespace-nowrap"
           >
             CONTACT
+          </AppLink>
+          <AppLink
+            href={ROUTE_REGISTRY.review.path}
+            onClick={closeAllMenus}
+            className={`hover:text-[#065F96] transition-colors whitespace-nowrap ${
+              currentPage === 'review' ? 'text-[#065F96]' : ''
+            }`}
+          >
+            REVIEW
           </AppLink>
         </nav>
 
@@ -313,6 +322,15 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
             className="block py-2.5 text-sm font-semibold text-[#111827]"
           >
             CONTACT
+          </AppLink>
+          <AppLink
+            href={ROUTE_REGISTRY.review.path}
+            onClick={closeAllMenus}
+            className={`block py-2.5 text-sm font-semibold ${
+              currentPage === 'review' ? 'text-[#065F96]' : 'text-[#111827]'
+            }`}
+          >
+            REVIEW
           </AppLink>
 
           <div className="pt-3 flex flex-col sm:flex-row gap-2.5">

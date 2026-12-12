@@ -96,7 +96,7 @@ function injectRouteIntoTemplate(
 
   const lcpWebpPath = route.ogImage.replace(/\.(jpg|jpeg|png)$/i, '.webp');
   const preloadLcpTag =
-    route.key === 'not-found'
+    route.key === 'not-found' || route.key === 'review'
       ? ''
       : `<link rel="preload" as="image" href="${escapeHtmlAttr(lcpWebpPath)}" type="image/webp" fetchpriority="high" />`;
 

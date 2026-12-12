@@ -10,6 +10,7 @@ import { InstallationReplacementPage } from './pages/InstallationReplacementPage
 import { DrainSewerPage } from './pages/DrainSewerPage';
 import { NewConstructionPage } from './pages/NewConstructionPage';
 import { MaintenanceInspectionPage } from './pages/MaintenanceInspectionPage';
+import { ReviewPage } from './pages/ReviewPage';
 import { WhyIcon, PlumberMascotSvg, WhatsAppLogoIcon } from './components/Icons';
 import {
   PageRoute,
@@ -240,6 +241,8 @@ export default function App({ initialPath = '/' }: AppProps) {
           <NewConstructionPage />
         ) : currentPage === 'maintenance-inspection' ? (
           <MaintenanceInspectionPage onActionClick={(mode) => handleActionClick(mode)} />
+        ) : currentPage === 'review' ? (
+          <ReviewPage />
         ) : currentPage === 'not-found' ? (
           <section className="bg-[#EBF2E7] py-20 px-5 sm:px-8 lg:px-14">
             <div className="max-w-[760px] mx-auto bg-white rounded-[20px] p-8 sm:p-12 text-center shadow-sm border border-black/5">

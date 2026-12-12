@@ -11,6 +11,7 @@ export type PageRoute =
   | 'drain-sewer'
   | 'new-construction'
   | 'maintenance-inspection'
+  | 'review'
   | 'not-found';
 
 export interface RouteMeta {
@@ -102,6 +103,18 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
     serviceDescription:
       'Annual plumbing checkups, preventive maintenance plans, seasonal pipe and drainage inspections, and commercial plumbing maintenance in Patna, Bihar.',
   },
+  review: {
+    key: 'review',
+    path: '/review',
+    label: 'Review',
+    shortLabel: 'Review',
+    title: 'Share Your Plumbing Review in Patna | FIXIT PLUMBER',
+    description:
+      'Write and share your customer review for FIXIT PLUMBER in English or Hindi on Google Review or Justdial Review, or contact us directly at +91 9507611252.',
+    ogImage: '/images/hero-bg.jpg',
+    ogImageAlt: 'FIXIT PLUMBER customer review assistant in Patna',
+    robots: 'index, follow',
+  },
   'not-found': {
     key: 'not-found',
     path: '/404',
@@ -122,6 +135,7 @@ export const INDEXABLE_ROUTES: RouteMeta[] = [
   ROUTE_REGISTRY['drain-sewer'],
   ROUTE_REGISTRY['new-construction'],
   ROUTE_REGISTRY['maintenance-inspection'],
+  ROUTE_REGISTRY.review,
 ];
 
 export const LEGACY_HASH_TO_PATH: Record<string, string> = {
@@ -232,19 +246,21 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
       })),
     });
   } else {
-    graph.push({
-      '@type': 'Service',
-      name: route.serviceType ?? route.label,
-      serviceType: route.serviceType ?? route.label,
-      description: route.serviceDescription ?? route.description,
-      image: serviceImageUrl,
-      provider: { '@id': businessId },
-      areaServed: {
-        '@type': 'City',
-        name: 'Patna',
-      },
-      url: pageUrl,
-    });
+    if (route.key !== 'review') {
+      graph.push({
+        '@type': 'Service',
+        name: route.serviceType ?? route.label,
+        serviceType: route.serviceType ?? route.label,
+        description: route.serviceDescription ?? route.description,
+        image: serviceImageUrl,
+        provider: { '@id': businessId },
+        areaServed: {
+          '@type': 'City',
+          name: 'Patna',
+        },
+        url: pageUrl,
+      });
+    }
 
     graph.push({
       '@type': 'BreadcrumbList',
