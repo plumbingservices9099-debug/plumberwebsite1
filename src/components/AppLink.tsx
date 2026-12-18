@@ -1,4 +1,11 @@
-import { AnchorHTMLAttributes, MouseEvent, ReactNode } from 'react';
+import {
+  AnchorHTMLAttributes,
+  FocusEvent,
+  MouseEvent,
+  ReactNode,
+  TouchEvent,
+} from 'react';
+import { prefetchSubpageForHref } from '../pageLoaders';
 
 export function navigateWithHistory(href: string) {
   if (typeof window === 'undefined') return;
@@ -10,7 +17,35 @@ interface AppLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'hr
   children: ReactNode;
 }
 
-export function AppLink({ href, onClick, children, ...rest }: AppLinkProps) {
+export function AppLink({
+  href,
+  onClick,
+  onMouseEnter,
+  onFocus,
+  onTouchStart,
+  children,
+  ...rest
+}: AppLinkProps) {
+  const triggerPrefetch = () => {
+    if (rest.target === '_blank') return;
+    prefetchSubpageForHref(href);
+  };
+
+  const handleMouseEnter = (e: MouseEvent<HTMLAnchorElement>) => {
+    onMouseEnter?.(e);
+    triggerPrefetch();
+  };
+
+  const handleFocus = (e: FocusEvent<HTMLAnchorElement>) => {
+    onFocus?.(e);
+    triggerPrefetch();
+  };
+
+  const handleTouchStart = (e: TouchEvent<HTMLAnchorElement>) => {
+    onTouchStart?.(e);
+    triggerPrefetch();
+  };
+
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e);
     if (e.defaultPrevented) return;
@@ -35,7 +70,14 @@ export function AppLink({ href, onClick, children, ...rest }: AppLinkProps) {
   };
 
   return (
-    <a href={href} onClick={handleClick} {...rest}>
+    <a
+      href={href}
+      onClick={handleClick}
+      onMouseEnter={handleMouseEnter}
+      onFocus={handleFocus}
+      onTouchStart={handleTouchStart}
+      {...rest}
+    >
       {children}
     </a>
   );

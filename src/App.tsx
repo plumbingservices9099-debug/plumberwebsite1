@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Phone, MessageCircle, ArrowRight, ChevronDown, Mail } from 'lucide-react';
 import { Header } from './components/Header';
 import { ContactForm } from './components/ContactForm';
@@ -6,11 +6,16 @@ import { StatsSection } from './components/StatsSection';
 import { ServiceAreasSection } from './components/ServiceAreasSection';
 import { AppLink } from './components/AppLink';
 import { OptimizedImage } from './components/OptimizedImage';
-import { InstallationReplacementPage } from './pages/InstallationReplacementPage';
-import { DrainSewerPage } from './pages/DrainSewerPage';
-import { NewConstructionPage } from './pages/NewConstructionPage';
-import { MaintenanceInspectionPage } from './pages/MaintenanceInspectionPage';
-import { ReviewPage } from './pages/ReviewPage';
+import {
+  SubpageComponentMap,
+  SubpageRoute,
+  attemptChunkRecoveryReload,
+  getLoadedSubpage,
+  getLoadedSubpagesSnapshot,
+  isSubpageRoute,
+  loadSubpage,
+  seedLoadedSubpages,
+} from './pageLoaders';
 import { WhyIcon, PlumberMascotSvg, WhatsAppLogoIcon } from './components/Icons';
 import {
   PageRoute,
@@ -40,11 +45,35 @@ import {
 
 interface AppProps {
   initialPath?: string;
+  initialResolvedPages?: SubpageComponentMap;
+  initialLoadErrorRoute?: SubpageRoute | null;
 }
 
-export default function App({ initialPath = '/' }: AppProps) {
+export default function App({
+  initialPath = '/',
+  initialResolvedPages,
+  initialLoadErrorRoute = null,
+}: AppProps) {
   const [currentPage, setCurrentPage] = useState<PageRoute>(
     () => getRouteByPathname(initialPath).key
+  );
+  const [resolvedPages, setResolvedPages] = useState<SubpageComponentMap>(() => {
+    if (initialResolvedPages) {
+      seedLoadedSubpages(initialResolvedPages);
+    }
+    return { ...getLoadedSubpagesSnapshot(), ...initialResolvedPages };
+  });
+  const [isNavigatingRoute, setIsNavigatingRoute] = useState(false);
+  const [chunkLoadError, setChunkLoadError] = useState<{
+    route: SubpageRoute;
+    href: string;
+  } | null>(() =>
+    initialLoadErrorRoute
+      ? {
+          route: initialLoadErrorRoute,
+          href: ROUTE_REGISTRY[initialLoadErrorRoute].path,
+        }
+      : null
   );
   const [pendingScrollId, setPendingScrollId] = useState<string | null>(null);
   const [selectedService, setSelectedService] = useState('');
@@ -52,31 +81,75 @@ export default function App({ initialPath = '/' }: AppProps) {
   const [openFaqs, setOpenFaqs] = useState<Record<number, boolean>>(() =>
     FAQ_ITEMS.reduce((acc, _, idx) => ({ ...acc, [idx]: true }), {})
   );
+  const navRequestSeqRef = useRef(0);
 
   const navigateToHref = useCallback((rawHref: string, replace = false) => {
     const [pathPart, hashPart] = rawHref.split('#');
     const targetPath = normalizePathname(pathPart || '/');
     const targetRoute = getRouteByPathname(targetPath);
     const fullUrl = hashPart ? `${targetPath}#${hashPart}` : targetPath;
+    const requestId = ++navRequestSeqRef.current;
 
-    if (typeof window !== 'undefined') {
-      const currentFull = `${normalizePathname(window.location.pathname)}${window.location.hash}`;
-      if (currentFull !== fullUrl) {
-        if (replace) {
-          window.history.replaceState(null, '', fullUrl);
-        } else {
-          window.history.pushState(null, '', fullUrl);
+    const commitNavigation = () => {
+      if (typeof window !== 'undefined') {
+        const currentFull = `${normalizePathname(window.location.pathname)}${window.location.hash}`;
+        if (currentFull !== fullUrl) {
+          if (replace) {
+            window.history.replaceState(null, '', fullUrl);
+          } else {
+            window.history.pushState(null, '', fullUrl);
+          }
         }
       }
+
+      setIsNavigatingRoute(false);
+      setChunkLoadError(null);
+      setCurrentPage(targetRoute.key);
+
+      if (hashPart) {
+        setPendingScrollId(hashPart);
+      } else if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    if (!isSubpageRoute(targetRoute.key)) {
+      commitNavigation();
+      return;
     }
 
-    setCurrentPage(targetRoute.key);
-
-    if (hashPart) {
-      setPendingScrollId(hashPart);
-    } else if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    const targetSubpage = targetRoute.key;
+    const cachedComponent = getLoadedSubpage(targetSubpage);
+    if (cachedComponent) {
+      setResolvedPages((prev) =>
+        prev[targetSubpage] === cachedComponent
+          ? prev
+          : { ...prev, [targetSubpage]: cachedComponent }
+      );
+      commitNavigation();
+      return;
     }
+
+    setChunkLoadError(null);
+    setIsNavigatingRoute(true);
+
+    void loadSubpage(targetSubpage)
+      .then((loadedComponent) => {
+        if (requestId !== navRequestSeqRef.current) return;
+        setResolvedPages((prev) =>
+          prev[targetSubpage] === loadedComponent
+            ? prev
+            : { ...prev, [targetSubpage]: loadedComponent }
+        );
+        commitNavigation();
+      })
+      .catch(() => {
+        if (requestId !== navRequestSeqRef.current) return;
+        setIsNavigatingRoute(false);
+        if (!attemptChunkRecoveryReload(fullUrl)) {
+          setChunkLoadError({ route: targetSubpage, href: fullUrl });
+        }
+      });
   }, []);
 
   // Handle legacy hash links (#/installation-replacement, etc.), section hashes, and popstate
@@ -96,13 +169,58 @@ export default function App({ initialPath = '/' }: AppProps) {
       }
 
       const matched = getRouteByPathname(window.location.pathname);
-      setCurrentPage(matched.key);
+      const requestId = ++navRequestSeqRef.current;
 
-      if (hash && hash.length > 1) {
-        setPendingScrollId(hash.slice(1));
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      const commitSync = () => {
+        setIsNavigatingRoute(false);
+        setChunkLoadError(null);
+        setCurrentPage(matched.key);
+
+        if (hash && hash.length > 1) {
+          setPendingScrollId(hash.slice(1));
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+
+      if (!isSubpageRoute(matched.key)) {
+        commitSync();
+        return;
       }
+
+      const targetSubpage = matched.key;
+      const cachedComponent = getLoadedSubpage(targetSubpage);
+      if (cachedComponent) {
+        setResolvedPages((prev) =>
+          prev[targetSubpage] === cachedComponent
+            ? prev
+            : { ...prev, [targetSubpage]: cachedComponent }
+        );
+        commitSync();
+        return;
+      }
+
+      setChunkLoadError(null);
+      setIsNavigatingRoute(true);
+
+      void loadSubpage(targetSubpage)
+        .then((loadedComponent) => {
+          if (requestId !== navRequestSeqRef.current) return;
+          setResolvedPages((prev) =>
+            prev[targetSubpage] === loadedComponent
+              ? prev
+              : { ...prev, [targetSubpage]: loadedComponent }
+          );
+          commitSync();
+        })
+        .catch(() => {
+          if (requestId !== navRequestSeqRef.current) return;
+          setIsNavigatingRoute(false);
+          const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+          if (!attemptChunkRecoveryReload(currentUrl)) {
+            setChunkLoadError({ route: targetSubpage, href: currentUrl });
+          }
+        });
     };
 
     const onCustomNavigate = (e: Event) => {
@@ -116,6 +234,7 @@ export default function App({ initialPath = '/' }: AppProps) {
     window.addEventListener('hashchange', syncFromBrowserLocation);
     window.addEventListener('fixit:navigate', onCustomNavigate);
     return () => {
+      navRequestSeqRef.current += 1;
       window.removeEventListener('popstate', syncFromBrowserLocation);
       window.removeEventListener('hashchange', syncFromBrowserLocation);
       window.removeEventListener('fixit:navigate', onCustomNavigate);
@@ -218,6 +337,36 @@ export default function App({ initialPath = '/' }: AppProps) {
     setOpenFaqs((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
 
+  const handleRetryChunkLoad = () => {
+    if (!chunkLoadError) return;
+    const { route, href } = chunkLoadError;
+    const requestId = ++navRequestSeqRef.current;
+    setChunkLoadError(null);
+    setIsNavigatingRoute(true);
+
+    void loadSubpage(route)
+      .then((loadedComponent) => {
+        if (requestId !== navRequestSeqRef.current) return;
+        setResolvedPages((prev) => ({ ...prev, [route]: loadedComponent }));
+        setIsNavigatingRoute(false);
+        navigateToHref(href, true);
+      })
+      .catch(() => {
+        if (requestId !== navRequestSeqRef.current) return;
+        setIsNavigatingRoute(false);
+        setChunkLoadError({ route, href });
+      });
+  };
+
+  const InstallationPageComponent = resolvedPages['installation-replacement'];
+  const DrainSewerPageComponent = resolvedPages['drain-sewer'];
+  const NewConstructionPageComponent = resolvedPages['new-construction'];
+  const MaintenancePageComponent = resolvedPages['maintenance-inspection'];
+  const ReviewPageComponent = resolvedPages.review;
+
+  const isMissingSubpageChunk =
+    isSubpageRoute(currentPage) && !resolvedPages[currentPage];
+
   return (
     <div className="min-h-screen flex flex-col bg-[#EBF2E7] text-[#111827] overflow-x-clip">
       <a
@@ -232,17 +381,73 @@ export default function App({ initialPath = '/' }: AppProps) {
         onActionClick={(mode) => handleActionClick(mode)}
       />
 
-      <main id="main-content" className="flex-1">
-        {currentPage === 'installation-replacement' ? (
-          <InstallationReplacementPage onActionClick={(mode) => handleActionClick(mode)} />
-        ) : currentPage === 'drain-sewer' ? (
-          <DrainSewerPage onActionClick={(mode) => handleActionClick(mode)} />
-        ) : currentPage === 'new-construction' ? (
-          <NewConstructionPage />
-        ) : currentPage === 'maintenance-inspection' ? (
-          <MaintenanceInspectionPage onActionClick={(mode) => handleActionClick(mode)} />
-        ) : currentPage === 'review' ? (
-          <ReviewPage />
+      <main
+        id="main-content"
+        className="flex-1"
+        aria-busy={isNavigatingRoute || undefined}
+      >
+        {chunkLoadError && !isMissingSubpageChunk && (
+          <div
+            role="status"
+            className="bg-[#FEF2F2] border-b border-[#FECACA] text-[#7F1D1D] px-4 py-2.5 text-center text-[13.5px] flex flex-wrap items-center justify-center gap-3"
+          >
+            <span>Unable to open that page right now. Please check your connection and try again.</span>
+            <button
+              type="button"
+              onClick={handleRetryChunkLoad}
+              className="font-semibold underline hover:text-[#450A0A] cursor-pointer"
+            >
+              Retry
+            </button>
+            <button
+              type="button"
+              onClick={() => setChunkLoadError(null)}
+              className="text-[#991B1B]/80 hover:text-[#450A0A] cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
+        {isMissingSubpageChunk ? (
+          <section className="bg-[#EBF2E7] py-20 px-5 sm:px-8 lg:px-14">
+            <div className="max-w-[760px] mx-auto bg-white rounded-[20px] p-8 sm:p-12 text-center shadow-sm border border-black/5">
+              <p className="text-[12px] font-bold tracking-[0.18em] uppercase text-[#135CB8]">
+                CONNECTION ISSUE
+              </p>
+              <h1 className="mt-3 text-[28px] sm:text-[36px] font-extrabold text-[#002B5C] tracking-tight">
+                Page Temporarily Unavailable
+              </h1>
+              <p className="mt-4 text-[15px] sm:text-[16px] text-[#475569] leading-relaxed">
+                We could not load this page right now. Please retry or return to the Home Page.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleRetryChunkLoad}
+                  className="bg-[#002B5C] text-white hover:bg-[#001F42] rounded-full px-7 py-2.5 text-[13.5px] font-semibold transition-colors cursor-pointer"
+                >
+                  Retry Page
+                </button>
+                <AppLink
+                  href="/"
+                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-6 py-2.5 text-[13.5px] font-medium transition-colors"
+                >
+                  Back to Home
+                </AppLink>
+              </div>
+            </div>
+          </section>
+        ) : currentPage === 'installation-replacement' && InstallationPageComponent ? (
+          <InstallationPageComponent onActionClick={(mode) => handleActionClick(mode)} />
+        ) : currentPage === 'drain-sewer' && DrainSewerPageComponent ? (
+          <DrainSewerPageComponent onActionClick={(mode) => handleActionClick(mode)} />
+        ) : currentPage === 'new-construction' && NewConstructionPageComponent ? (
+          <NewConstructionPageComponent />
+        ) : currentPage === 'maintenance-inspection' && MaintenancePageComponent ? (
+          <MaintenancePageComponent onActionClick={(mode) => handleActionClick(mode)} />
+        ) : currentPage === 'review' && ReviewPageComponent ? (
+          <ReviewPageComponent />
         ) : currentPage === 'not-found' ? (
           <section className="bg-[#EBF2E7] py-20 px-5 sm:px-8 lg:px-14">
             <div className="max-w-[760px] mx-auto bg-white rounded-[20px] p-8 sm:p-12 text-center shadow-sm border border-black/5">
