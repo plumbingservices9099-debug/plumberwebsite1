@@ -18,7 +18,7 @@ import {
 } from '../components/Icons';
 import type confettiFn from 'canvas-confetti';
 import { OptimizedImage } from '../components/OptimizedImage';
-import plumbingFittingsImg from '../assets/images/review_plumbing_fittings_1797065527201.jpg';
+import plumbingFittingsImg from '../assets/images/review_plumbing_fittings_1797065527201.webp';
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_TEL } from '../data/plumbingData';
 import {
   CHATGPT_ASSISTANT_URL,
@@ -635,6 +635,8 @@ export function ReviewPage() {
                     width={240}
                     height={80}
                     loading="eager"
+                    webpSrcSet="/images/logo-288.webp 288w, /images/logo.webp 528w"
+                    sizes="(max-width: 639px) 144px, 192px"
                     className="h-12 sm:h-16 w-auto object-contain animate-logo-3d-hover drop-shadow-[0_10px_14px_rgba(0,43,92,0.22)] drop-shadow-[0_2px_3px_rgba(0,43,92,0.16)]"
                   />
                 </span>
@@ -1081,8 +1083,8 @@ export function ReviewPage() {
             <img
               src={plumbingFittingsImg}
               alt="Modern precision chrome and brass plumbing tools and fittings"
-              width={1280}
-              height={720}
+              width={960}
+              height={536}
               loading="lazy"
               decoding="async"
               className="w-full h-[142px] sm:h-[168px] object-cover object-center block"

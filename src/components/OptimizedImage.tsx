@@ -6,6 +6,7 @@ interface OptimizedImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   width: number;
   height: number;
   priority?: boolean;
+  webpSrcSet?: string;
 }
 
 function toWebpSrc(src: string): string {
@@ -18,23 +19,29 @@ export function OptimizedImage({
   width,
   height,
   priority = false,
+  webpSrcSet,
+  sizes,
   loading,
   decoding,
   fetchPriority,
   ...rest
 }: OptimizedImageProps) {
   const webpSrc = toWebpSrc(src);
+  const resolvedSourceSrcSet = webpSrcSet ?? (webpSrc !== src ? webpSrc : undefined);
 
   return (
     <picture className="contents">
-      {webpSrc !== src && <source srcSet={webpSrc} type="image/webp" />}
+      {resolvedSourceSrcSet && (
+        <source srcSet={resolvedSourceSrcSet} sizes={sizes} type="image/webp" />
+      )}
       <img
         src={src}
         alt={alt}
         width={width}
         height={height}
+        sizes={sizes}
         loading={loading ?? (priority ? 'eager' : 'lazy')}
-        decoding={decoding ?? (priority ? 'sync' : 'async')}
+        decoding={decoding ?? 'async'}
         fetchPriority={fetchPriority ?? (priority ? 'high' : undefined)}
         {...rest}
       />

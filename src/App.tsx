@@ -302,6 +302,8 @@ export default function App({ initialPath = '/' }: AppProps) {
                     width={1800}
                     height={983}
                     priority
+                    webpSrcSet="/images/hero-bg-640.webp 640w, /images/hero-bg-960.webp 960w, /images/hero-bg-1280.webp 1280w, /images/hero-bg.webp 1800w"
+                    sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1552px) calc(100vw - 112px), 1440px"
                     className="absolute inset-0 w-full h-full object-cover object-center"
                   />
                   {/* Subtle left readability gradient matching warm interior lighting */}
@@ -363,6 +365,8 @@ export default function App({ initialPath = '/' }: AppProps) {
                       alt="FIXIT PLUMBER tool bag with pipe wrench, adjustable wrench, flexible hose, PTFE tape, and chrome faucet"
                       width={771}
                       height={957}
+                      webpSrcSet="/images/about-card-540.webp 540w, /images/about-card.webp 771w"
+                      sizes="(max-width: 1023px) calc(100vw - 40px), 520px"
                       className="w-full h-auto object-cover block"
                     />
                   </div>

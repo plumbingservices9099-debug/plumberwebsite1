@@ -50,6 +50,8 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
             width={240}
             height={80}
             loading="eager"
+            webpSrcSet="/images/logo-288.webp 288w, /images/logo.webp 528w"
+            sizes="(max-width: 639px) 120px, 132px"
             className="h-10 sm:h-11 w-auto object-contain"
           />
         </AppLink>

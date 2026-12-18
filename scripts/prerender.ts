@@ -95,10 +95,16 @@ function injectRouteIntoTemplate(
   );
 
   const lcpWebpPath = route.ogImage.replace(/\.(jpg|jpeg|png)$/i, '.webp');
-  const preloadLcpTag =
-    route.key === 'not-found' || route.key === 'review'
-      ? ''
-      : `<link rel="preload" as="image" href="${escapeHtmlAttr(lcpWebpPath)}" type="image/webp" fetchpriority="high" />`;
+  let preloadLcpTag = '';
+  if (route.key === 'home') {
+    const heroSrcSet =
+      '/images/hero-bg-640.webp 640w, /images/hero-bg-960.webp 960w, /images/hero-bg-1280.webp 1280w, /images/hero-bg.webp 1800w';
+    const heroSizes =
+      '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1552px) calc(100vw - 112px), 1440px';
+    preloadLcpTag = `<link rel="preload" as="image" imagesrcset="${escapeHtmlAttr(heroSrcSet)}" imagesizes="${escapeHtmlAttr(heroSizes)}" type="image/webp" fetchpriority="high" />`;
+  } else if (route.key !== 'not-found' && route.key !== 'review') {
+    preloadLcpTag = `<link rel="preload" as="image" href="${escapeHtmlAttr(lcpWebpPath)}" type="image/webp" fetchpriority="high" />`;
+  }
 
   html = html.replace('<!--preload-lcp-->', preloadLcpTag);
   html = html.replace('<!--structured-data-->', jsonLdTag);
