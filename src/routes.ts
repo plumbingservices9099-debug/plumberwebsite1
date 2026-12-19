@@ -6,6 +6,7 @@ import {
   HOME_SERVICE_AREAS,
   PLUMBING_SERVICES,
 } from './data/plumbingData';
+import { NEW_CONSTRUCTION_FAQS } from './data/newConstructionFaqs';
 
 export type PageRoute =
   | 'home'
@@ -298,6 +299,20 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
           name: 'Patna',
         },
         url: pageUrl,
+      });
+    }
+
+    if (route.key === 'new-construction') {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: NEW_CONSTRUCTION_FAQS.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
       });
     }
 
