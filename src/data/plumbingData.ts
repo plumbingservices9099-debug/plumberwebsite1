@@ -240,7 +240,7 @@ export const CATEGORY_CARDS: CategoryCardItem[] = [
   },
   {
     id: 'maintenance',
-    title: 'Comprehensive Plumbing Maintenance & Inspection Programs',
+    title: 'Plumbing Maintenance & Inspection Services',
     description:
       'Keep your plumbing system in good condition with regular inspections and preventive maintenance. We help identify potential plumbing issues early, maintain proper water flow and reduce the risk of unexpected repairs.',
     targetServiceId: 'leak-detection',

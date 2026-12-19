@@ -290,7 +290,7 @@ export function NewConstructionPage() {
                 href={ROUTE_REGISTRY['maintenance-inspection'].path}
                 className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
               >
-                plumbing maintenance &amp; inspection program
+                plumbing maintenance &amp; inspection services
               </AppLink>{' '}
               and{' '}
               <AppLink

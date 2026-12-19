@@ -107,7 +107,7 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
   'maintenance-inspection': {
     key: 'maintenance-inspection',
     path: '/plumbing-maintenance-inspection',
-    label: 'Comprehensive Plumbing Maintenance and Inspection Program',
+    label: 'Plumbing Maintenance & Inspection Services',
     shortLabel: 'Plumbing Maintenance & Inspection',
     title: 'Maintenance & Inspection in Patna | FIXIT PLUMBER',
     description:
@@ -119,7 +119,7 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
     robots: 'index, follow',
     serviceType: 'Plumbing Maintenance & Inspection',
     serviceDescription:
-      'Annual plumbing checkups, preventive maintenance plans, seasonal pipe and drainage inspections, and commercial plumbing maintenance in Patna, Bihar.',
+      'Residential and commercial plumbing checkups, preventive plumbing maintenance, and seasonal pipe and drainage inspections in Patna, Bihar.',
   },
   review: {
     key: 'review',

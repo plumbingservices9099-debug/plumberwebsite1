@@ -167,7 +167,7 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
                         : 'text-[#1F2937] hover:bg-[#EBF2E7] hover:text-[#002B5C]'
                     }`}
                   >
-                    Comprehensive Plumbing Maintenance and Inspection Program
+                    Plumbing Maintenance &amp; Inspection Services
                   </AppLink>
                 </div>
               </div>
@@ -312,7 +312,7 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
                       : 'text-[#1F2937] hover:bg-white/70'
                   }`}
                 >
-                  Comprehensive Plumbing Maintenance and Inspection Program
+                  Plumbing Maintenance &amp; Inspection Services
                 </AppLink>
               </div>
             )}
