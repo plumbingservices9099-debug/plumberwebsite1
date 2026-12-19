@@ -78,6 +78,14 @@ function injectRouteIntoTemplate(
     `<meta property="og:image" content="${escapeHtmlAttr(ogImageUrl)}" />`
   );
   html = html.replace(
+    /<meta\s+property="og:image:width"[\s\S]*?\/>/,
+    `<meta property="og:image:width" content="${route.ogImageWidth}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:image:height"[\s\S]*?\/>/,
+    `<meta property="og:image:height" content="${route.ogImageHeight}" />`
+  );
+  html = html.replace(
     /<meta\s+property="og:image:alt"[\s\S]*?\/>/,
     `<meta property="og:image:alt" content="${escapeHtmlAttr(route.ogImageAlt)}" />`
   );

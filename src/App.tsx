@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Phone, MessageCircle, ArrowRight, ChevronDown, Mail } from 'lucide-react';
+import { Phone, MessageCircle, ArrowRight, ChevronDown, Mail, MapPin, ExternalLink } from 'lucide-react';
 import { Header } from './components/Header';
 import { ContactForm } from './components/ContactForm';
 import { StatsSection } from './components/StatsSection';
@@ -34,6 +34,8 @@ import {
   BUSINESS_PHONE_TEL,
   BUSINESS_WHATSAPP_LINK,
   BUSINESS_WHATSAPP_URL,
+  GOOGLE_REVIEW_URL,
+  JUSTDIAL_REVIEW_URL,
   HERO_FEATURES,
   WHY_CHOOSE_CARDS,
   PLUMBING_SERVICES,
@@ -274,6 +276,8 @@ export default function App({
     }
     setMetaTag('property', 'og:url', canonicalHref);
     setMetaTag('property', 'og:image', ogImageHref);
+    setMetaTag('property', 'og:image:width', String(meta.ogImageWidth));
+    setMetaTag('property', 'og:image:height', String(meta.ogImageHeight));
     setMetaTag('property', 'og:image:alt', meta.ogImageAlt);
     setMetaTag('name', 'twitter:image', ogImageHref);
 
@@ -415,23 +419,23 @@ export default function App({
               <p className="text-[12px] font-bold tracking-[0.18em] uppercase text-[#135CB8]">
                 CONNECTION ISSUE
               </p>
-              <h1 className="mt-3 text-[28px] sm:text-[36px] font-extrabold text-[#002B5C] tracking-tight">
+              <h1 className="mt-3 text-[30px] md:text-[38px] lg:text-[44px] font-extrabold text-[#002B5C] leading-[1.14] tracking-tight">
                 Page Temporarily Unavailable
               </h1>
-              <p className="mt-4 text-[15px] sm:text-[16px] text-[#475569] leading-relaxed">
+              <p className="mt-4 text-[16px] font-[450] text-[#475569] leading-[1.6] max-w-[600px] mx-auto">
                 We could not load this page right now. Please retry or return to the Home Page.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={handleRetryChunkLoad}
-                  className="bg-[#002B5C] text-white hover:bg-[#001F42] rounded-full px-7 py-2.5 text-[13.5px] font-semibold transition-colors cursor-pointer"
+                  className="bg-[#002B5C] text-white hover:bg-[#001F42] rounded-full px-7 py-2.5 text-[13.5px] sm:text-[14px] font-semibold transition-colors cursor-pointer"
                 >
                   Retry Page
                 </button>
                 <AppLink
                   href="/"
-                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-6 py-2.5 text-[13.5px] font-medium transition-colors"
+                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-6 py-2.5 text-[13.5px] sm:text-[14px] font-semibold transition-colors"
                 >
                   Back to Home
                 </AppLink>
@@ -454,41 +458,41 @@ export default function App({
               <p className="text-[12px] font-bold tracking-[0.18em] uppercase text-[#135CB8]">
                 404 ERROR
               </p>
-              <h1 className="mt-3 text-[32px] sm:text-[42px] font-extrabold text-[#002B5C] tracking-tight">
+              <h1 className="mt-3 text-[30px] md:text-[38px] lg:text-[44px] font-extrabold text-[#002B5C] leading-[1.14] tracking-tight">
                 Page Not Found
               </h1>
-              <p className="mt-4 text-[15px] sm:text-[16px] text-[#475569] leading-relaxed">
+              <p className="mt-4 text-[16px] font-[450] text-[#475569] leading-[1.6] max-w-[600px] mx-auto">
                 The page you requested could not be found. Browse our plumbing services in Patna
                 or return to the Home Page.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <AppLink
                   href="/"
-                  className="bg-[#002B5C] text-white hover:bg-[#001F42] rounded-full px-7 py-2.5 text-[13.5px] font-semibold transition-colors"
+                  className="bg-[#002B5C] text-white hover:bg-[#001F42] rounded-full px-7 py-2.5 text-[13.5px] sm:text-[14px] font-semibold transition-colors"
                 >
                   Back to Home
                 </AppLink>
                 <AppLink
                   href="/installation-replacement"
-                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors"
+                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold transition-colors"
                 >
                   Installation &amp; Replacement
                 </AppLink>
                 <AppLink
                   href="/drain-sewer-services"
-                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors"
+                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold transition-colors"
                 >
                   Drain &amp; Sewer Services
                 </AppLink>
                 <AppLink
                   href="/new-construction-remodeling"
-                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors"
+                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold transition-colors"
                 >
                   New Construction &amp; Remodeling
                 </AppLink>
                 <AppLink
                   href="/plumbing-maintenance-inspection"
-                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-5 py-2.5 text-[13px] font-medium transition-colors"
+                  className="bg-[#EBF2E7] text-[#002B5C] hover:bg-[#DCE7D5] rounded-full px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold transition-colors"
                 >
                   Maintenance &amp; Inspection
                 </AppLink>
@@ -518,16 +522,14 @@ export default function App({
                   />
 
                   <div className="relative z-10 w-full px-5 sm:px-12 lg:px-14 py-12 sm:py-14 max-w-[780px]">
-                    <h1 className="text-white font-extrabold text-[32px] min-[360px]:text-[38px] sm:text-[56px] lg:text-[68px] leading-[1.05] sm:leading-[1.03] tracking-tight">
-                      Residential{' '}
+                    <h1 className="font-['Plus_Jakarta_Sans',sans-serif] text-white font-extrabold text-[32px] min-[360px]:text-[36px] md:text-[44px] lg:text-[56px] leading-[1.08] tracking-tight">
+                      Plumber{' '}
                       <br />
-                      Plumbing{' '}
-                      <br />
-                      Services in{' '}
+                      Service in{' '}
                       <br />
                       Patna
                     </h1>
-                    <p className="mt-5 text-white/95 text-[15px] sm:text-[17px] leading-[1.55] max-w-[540px] font-normal">
+                    <p className="mt-5 text-white/95 text-[15.5px] sm:text-[16px] leading-[1.6] max-w-[540px] font-[450]">
                       Reliable Plumbing Solutions for Your Home. Expert Repairs, Quality
                       <br className="hidden sm:inline" /> Installation and 24/7 Emergency Plumbing
                       Support in Patna.
@@ -536,7 +538,7 @@ export default function App({
                     <div className="mt-7 flex flex-wrap items-center gap-3">
                       <a
                         href={BUSINESS_PHONE_TEL}
-                        className="bg-black text-white hover:bg-neutral-800 rounded-full px-6 sm:px-7 py-2.5 min-h-[44px] text-[13px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center"
+                        className="bg-black text-white hover:bg-neutral-800 rounded-full px-6 sm:px-7 py-2.5 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold transition-colors cursor-pointer inline-flex items-center justify-center"
                       >
                         Call Now
                       </a>
@@ -544,13 +546,13 @@ export default function App({
                         href={BUSINESS_WHATSAPP_LINK}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-white text-[#111827] hover:bg-neutral-100 rounded-full px-6 sm:px-7 py-2.5 min-h-[44px] text-[13px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center"
+                        className="bg-white text-[#111827] hover:bg-neutral-100 rounded-full px-6 sm:px-7 py-2.5 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold transition-colors cursor-pointer inline-flex items-center justify-center"
                       >
                         WhatsApp Us
                       </a>
                       <AppLink
                         href="/#services"
-                        className="bg-white text-[#111827] hover:bg-neutral-100 rounded-full px-6 sm:px-7 py-2.5 min-h-[44px] text-[13px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center"
+                        className="bg-white text-[#111827] hover:bg-neutral-100 rounded-full px-6 sm:px-7 py-2.5 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold transition-colors cursor-pointer inline-flex items-center justify-center"
                       >
                         Explore All Services
                       </AppLink>
@@ -578,14 +580,14 @@ export default function App({
                 </div>
 
                 <div className="lg:col-span-7">
-                  <p className="text-[12px] font-medium tracking-[0.2em] uppercase text-[#1F2937]">
+                  <p className="text-[12px] font-semibold tracking-[0.18em] uppercase text-[#1F2937]">
                     ABOUT FIXIT PLUMBER
                   </p>
-                  <h2 className="mt-2.5 text-[28px] min-[375px]:text-[34px] sm:text-[44px] lg:text-[48px] font-extrabold text-[#111827] tracking-tight leading-[1.08]">
+                  <h2 className="mt-2.5 text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#111827] tracking-tight leading-[1.18]">
                     RISHABH KUMAR &mdash; LEAD PLUMBER
                   </h2>
 
-                  <div className="mt-6 space-y-5 text-[16px] sm:text-[17px] leading-[1.6] text-[#1F2937] max-w-[660px]">
+                  <div className="mt-6 space-y-5 text-[16px] font-[450] leading-[1.6] text-[#1F2937] max-w-[660px]">
                     <p>
                       Expertise &amp; Dedication. FIXIT PLUMBER provides reliable and professional
                       plumbing solutions in Patna and surrounding areas. Led by Rishabh Kumar, with
@@ -596,14 +598,14 @@ export default function App({
                       From everyday plumbing repairs to{' '}
                       <AppLink
                         href={ROUTE_REGISTRY['installation-replacement'].path}
-                        className="text-[#002B5C] font-medium underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
+                        className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
                       >
                         installation, replacement
                       </AppLink>{' '}
                       and{' '}
                       <AppLink
                         href={ROUTE_REGISTRY['maintenance-inspection'].path}
-                        className="text-[#002B5C] font-medium underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
+                        className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
                       >
                         maintenance
                       </AppLink>{' '}
@@ -612,7 +614,7 @@ export default function App({
                     </p>
                   </div>
 
-                  <ul className="mt-7 space-y-2 text-[15.5px] sm:text-[16.5px] text-[#1F2937]">
+                  <ul className="mt-7 space-y-2 text-[15px] sm:text-[16px] font-[450] leading-[1.55] text-[#1F2937]">
                     {HERO_FEATURES.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
                         <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#111827] shrink-0" />
@@ -631,10 +633,10 @@ export default function App({
             <section className="bg-[#EBF2E7] pt-10 pb-20 px-5 sm:px-8 lg:px-14">
               <div className="max-w-[1060px] mx-auto">
                 <div className="text-center max-w-[640px] mx-auto">
-                  <h2 className="text-[30px] sm:text-[36px] lg:text-[40px] font-extrabold text-[#002B5C] tracking-tight">
+                  <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
                     Why Choose FIXIT PLUMBER?
                   </h2>
-                  <p className="mt-3 text-[14.5px] sm:text-[15.5px] text-[#475569] leading-relaxed">
+                  <p className="mt-3 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] text-[#475569] leading-[1.55]">
                     We focus on providing dependable plumbing solutions with professional
                     workmanship and customer-focused service.
                   </p>
@@ -647,8 +649,8 @@ export default function App({
                       className="bg-[#C3D2BA] rounded-[16px] py-9 px-8 text-center shadow-[0_6px_18px_rgba(0,0,0,0.09)] border border-black/5"
                     >
                       <WhyIcon type={card.id} />
-                      <h3 className="text-[17px] font-bold text-[#002B5C] mb-2">{card.title}</h3>
-                      <p className="text-[13.5px] text-[#475569] leading-relaxed max-w-[340px] mx-auto">
+                      <h3 className="text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#002B5C] leading-[1.3] mb-2">{card.title}</h3>
+                      <p className="text-[14px] lg:text-[14.5px] font-normal text-[#374151] leading-[1.55] max-w-[360px] mx-auto">
                         {card.description}
                       </p>
                     </div>
@@ -661,15 +663,45 @@ export default function App({
             <section id="services" className="bg-white pt-20 pb-14 px-5 sm:px-8 lg:px-14 scroll-mt-[84px]">
               <div className="max-w-[1160px] mx-auto">
                 <div className="text-center">
-                  <h2 className="text-[28px] sm:text-[34px] lg:text-[38px] font-extrabold text-[#002B5C] uppercase leading-[1.2] tracking-tight">
-                    OUR PROFESSIONAL
-                    <br />
-                    PLUMBING SERVICES
+                  <div className="mb-4 flex justify-center">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F3E4] border border-[#166534]/15 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.02em] text-[#14532D]">
+                      <MapPin className="w-3.5 h-3.5 shrink-0 text-[#166534]" aria-hidden="true" />
+                      <span>Serving Patna, Bihar</span>
+                    </span>
+                  </div>
+                  <h2 className="text-[30px] md:text-[38px] lg:text-[44px] font-extrabold text-[#002B5C] leading-[1.14] tracking-tight">
+                    Residential Plumbing Services in Patna
                   </h2>
-                  <p className="mt-10 text-[14.5px] sm:text-[15.5px] text-[#475569] max-w-[600px] mx-auto leading-relaxed">
-                    Reliable and Professional Plumbing Solutions for Your Home. Quality Workmanship
-                    and Trusted Plumbing Services in Patna.
-                  </p>
+                  <h3 className="mt-2.5 text-[20px] md:text-[24px] lg:text-[26px] font-bold text-[#135CB8] leading-[1.25] tracking-tight">
+                    Plumber Mistri Near You
+                  </h3>
+                  <div className="mt-6 max-w-[720px] mx-auto text-left space-y-4 text-[16px] font-[450] text-[#334155] leading-[1.62]">
+                    <p>
+                      Looking for a reliable plumber in Patna? FIXIT PLUMBER provides doorstep
+                      assistance for everyday plumbing problems, repairs and installation work
+                      across Patna and nearby service areas.
+                    </p>
+                    <p>
+                      Whether you need help with a leaking tap, damaged water pipe, blocked drain,
+                      bathroom fitting or water tank connection, our team is ready to help with
+                      practical solutions for your home.
+                    </p>
+                    <p>
+                      Finding an experienced plumber mistri near you should not be difficult. We
+                      focus on understanding the problem, explaining the required work clearly and
+                      completing the job with proper attention to detail.
+                    </p>
+                    <p>
+                      With 12+ years of experience, 445+ happy customers and 250+ completed
+                      projects, FIXIT PLUMBER is committed to dependable residential plumbing
+                      assistance—whether you need planned maintenance or an emergency plumber in
+                      Patna.
+                    </p>
+                    <p>
+                      Need a plumber in Patna? Contact FIXIT PLUMBER for doorstep service and
+                      assistance.
+                    </p>
+                  </div>
                 </div>
 
                 <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
@@ -682,7 +714,7 @@ export default function App({
                       <AppLink
                         href="/#contact"
                         onClick={() => handleActionClick('request', srv.title)}
-                        className="block p-5 text-center rounded-[18px] h-full focus:outline-none focus:ring-2 focus:ring-[#135CB8]"
+                        className="block p-5 text-left rounded-[18px] h-full focus:outline-none focus:ring-2 focus:ring-[#135CB8]"
                       >
                         <div className="rounded-[12px] overflow-hidden mb-4 aspect-[525/349] bg-[#DDE6D7]">
                           <OptimizedImage
@@ -693,10 +725,10 @@ export default function App({
                             className="w-full h-full object-cover"
                           />
                         </div>
-                        <h3 className="text-[17px] font-bold text-[#002B5C] leading-snug mb-2">
+                        <h3 className="text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#002B5C] leading-[1.3] mb-2">
                           {srv.title}
                         </h3>
-                        <p className="text-[13.5px] text-[#475569] leading-relaxed px-2">
+                        <p className="text-[14px] lg:text-[14.5px] font-normal text-[#374151] leading-[1.55]">
                           {srv.description}
                         </p>
                       </AppLink>
@@ -731,26 +763,20 @@ export default function App({
                       >
                         <div>
                           <h3
-                            className={`font-bold text-[#111827] leading-snug mb-2.5 ${
+                            className={`font-bold text-[#111827] leading-[1.3] mb-2.5 ${
                               cat.id === 'maintenance'
-                                ? 'text-[17px] sm:text-[18.5px]'
-                                : 'text-[20px] sm:text-[22px]'
+                                ? 'text-[17px] md:text-[18px] lg:text-[19px]'
+                                : 'text-[18px] md:text-[19px] lg:text-[20px]'
                             }`}
                           >
                             {cat.title}
                           </h3>
-                          <p
-                            className={`text-[#1F2937] underline decoration-1 underline-offset-2 mb-5 ${
-                              cat.id === 'maintenance'
-                                ? 'text-[13.5px] leading-[1.45]'
-                                : 'text-[14.5px] leading-[1.55]'
-                            }`}
-                          >
+                          <p className="text-[14px] lg:text-[14.5px] font-normal leading-[1.55] text-[#1F2937] underline decoration-1 underline-offset-2 mb-5">
                             {cat.description}
                           </p>
                         </div>
 
-                        <span className="w-full bg-white border border-[#1F2937]/45 hover:bg-neutral-50 text-[#111827] rounded-full py-2.5 px-6 text-[12px] font-medium tracking-wider uppercase flex items-center justify-center gap-2 transition-colors">
+                        <span className="w-full bg-white border border-[#1F2937]/45 hover:bg-neutral-50 text-[#111827] rounded-full py-2.5 px-6 text-[13.5px] sm:text-[14px] font-semibold tracking-[0.04em] uppercase flex items-center justify-center gap-2 transition-colors">
                           <span>EXPLORE SERVICES</span>
                           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </span>
@@ -767,17 +793,17 @@ export default function App({
             {/* 8. Service Enquiry CTA Section */}
             <section className="bg-white pt-4 pb-16 px-5 sm:px-8 lg:px-14">
               <div className="max-w-[1160px] mx-auto bg-[#5C6B55] rounded-[24px] py-12 px-6 sm:px-12 text-center shadow-[0_14px_30px_rgba(0,0,0,0.14)]">
-                <h2 className="text-[28px] sm:text-[34px] font-extrabold text-white tracking-tight">
+                <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-white leading-[1.18] tracking-tight">
                   Need Professional Plumbing Services?
                 </h2>
-                <p className="mt-3 text-white/85 text-[14.5px] sm:text-[15.5px] max-w-[580px] mx-auto leading-relaxed">
+                <p className="mt-3 text-white/90 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] max-w-[580px] mx-auto leading-[1.58]">
                   Looking for reliable residential plumbing services or 24/7 emergency assistance in
                   Patna? Call or WhatsApp FIXIT PLUMBER directly—we are ready to help.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
                   <a
                     href={BUSINESS_PHONE_TEL}
-                    className="bg-black text-white hover:bg-neutral-900 rounded-md px-8 py-3 min-h-[44px] text-[12.5px] font-semibold tracking-wider uppercase inline-flex items-center gap-2 transition-colors cursor-pointer min-w-[180px] justify-center"
+                    className="bg-black text-white hover:bg-neutral-900 rounded-md px-8 py-3 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold tracking-wider uppercase inline-flex items-center gap-2 transition-colors cursor-pointer min-w-[180px] justify-center"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>CALL NOW</span>
@@ -786,7 +812,7 @@ export default function App({
                     href={BUSINESS_WHATSAPP_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-[#8EB279] text-[#0F2306] hover:bg-[#7FA569] rounded-md px-8 py-3 min-h-[44px] text-[12.5px] font-semibold tracking-wider uppercase inline-flex items-center gap-2 transition-colors cursor-pointer min-w-[180px] justify-center"
+                    className="bg-[#8EB279] text-[#0F2306] hover:bg-[#7FA569] rounded-md px-8 py-3 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold tracking-wider uppercase inline-flex items-center gap-2 transition-colors cursor-pointer min-w-[180px] justify-center"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>WHATSAPP US</span>
@@ -798,7 +824,7 @@ export default function App({
             {/* 9. How Our Plumbing Service Works */}
             <section className="bg-white pt-10 pb-20 px-5 sm:px-8 lg:px-14">
               <div className="max-w-[1220px] mx-auto">
-                <h2 className="text-center text-[28px] sm:text-[34px] lg:text-[38px] font-extrabold text-[#002B5C] tracking-tight mb-12">
+                <h2 className="text-center text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight mb-12">
                   How Our Plumbing Service Works
                 </h2>
 
@@ -808,10 +834,10 @@ export default function App({
                       <div className="text-[24px] font-extrabold text-[#1C6ED5] tabular-nums mb-3">
                         {step.number}
                       </div>
-                      <h3 className="text-[16.5px] font-bold text-[#002B5C] leading-snug mb-2.5">
+                      <h3 className="text-[17px] md:text-[18px] font-bold text-[#002B5C] leading-[1.3] mb-2.5">
                         {step.title}
                       </h3>
-                      <p className="text-[13.5px] text-[#475569] leading-relaxed">
+                      <p className="text-[14px] lg:text-[14.5px] font-normal text-[#374151] leading-[1.55]">
                         {step.description}
                       </p>
                     </div>
@@ -831,10 +857,10 @@ export default function App({
                 className="absolute inset-0 w-full h-full object-cover object-center"
               />
               <div className="relative z-10 text-center px-6 py-12">
-                <p className="text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.2em] uppercase text-white/90 mb-3">
+                <p className="text-[12px] font-semibold tracking-[0.18em] uppercase text-white/95 mb-3">
                   OUR SERVICE COMMITMENT
                 </p>
-                <h2 className="text-[30px] sm:text-[38px] lg:text-[44px] font-extrabold text-white tracking-tight">
+                <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-white leading-[1.16] tracking-tight">
                   Our Commitment to Every Customer
                 </h2>
                 <div className="w-14 h-[3px] bg-[#1C6ED5] mx-auto mt-4" />
@@ -844,7 +870,7 @@ export default function App({
             {/* 11. Customer Reviews Section */}
             <section className="bg-white py-20 px-5 sm:px-8 lg:px-14">
               <div className="max-w-[1100px] mx-auto text-center">
-                <h2 className="text-[28px] sm:text-[34px] lg:text-[38px] font-extrabold text-[#002B5C] tracking-tight mb-10">
+                <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight mb-10">
                   What Our Customers Say
                 </h2>
 
@@ -852,16 +878,45 @@ export default function App({
                   <div className="text-[34px] font-bold text-[#002B5C] leading-none mb-4 select-none">
                     &ldquo;
                   </div>
-                  <p className="text-[17px] font-semibold text-[#1E293B] mb-3">
+                  <p className="text-[17px] sm:text-[18px] font-semibold text-[#1E293B] mb-3">
                     Customer Feedback &amp; Honest Reviews
                   </p>
-                  <p className="text-[13.5px] text-[#1E293B] max-w-[490px] mx-auto leading-relaxed">
+                  <p className="text-[14px] sm:text-[14.5px] font-normal text-[#1E293B] max-w-[490px] mx-auto leading-[1.6]">
                     We appreciate honest feedback from homeowners and businesses across Patna who
                     have used FIXIT PLUMBER. If our team recently assisted you, please share your
                     experience with us directly—verified customer reviews are published here as they
                     are received.
                   </p>
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-[13.5px] font-semibold">
+                  <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                    <a
+                      href={GOOGLE_REVIEW_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#002B5C] px-6 py-2.5 min-h-[44px] text-[14px] font-semibold text-white shadow-sm hover:bg-[#0B3C75] transition-colors"
+                    >
+                      <span>Review Us on Google</span>
+                      <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={JUSTDIAL_REVIEW_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 min-h-[44px] text-[14px] font-semibold text-[#002B5C] shadow-sm border border-[#002B5C]/15 hover:bg-[#F3F6F1] transition-colors"
+                    >
+                      <span>Review Us on Justdial</span>
+                      <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
+                  <div className="mt-5 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13.5px] font-semibold">
+                    <AppLink
+                      href={ROUTE_REGISTRY.review.path}
+                      className="text-[#002B5C] underline decoration-[#002B5C]/45 underline-offset-4 hover:text-[#0F2306] transition-colors py-1"
+                    >
+                      Write a Review Easily
+                    </AppLink>
+                    <span className="hidden sm:inline text-[#1E293B]/60" aria-hidden="true">
+                      &bull;
+                    </span>
                     <a
                       href={`${BUSINESS_WHATSAPP_URL}?text=${encodeURIComponent(
                         'Hello FIXIT PLUMBER, I would like to share feedback on my plumbing service.'
@@ -872,7 +927,7 @@ export default function App({
                     >
                       Share Feedback on WhatsApp
                     </a>
-                    <span className="text-[#1E293B]/60" aria-hidden="true">
+                    <span className="hidden sm:inline text-[#1E293B]/60" aria-hidden="true">
                       &bull;
                     </span>
                     <a
@@ -889,10 +944,10 @@ export default function App({
             {/* 12. Frequently Asked Questions */}
             <section className="bg-[#EBF2E7] py-20 px-5 sm:px-8 lg:px-14">
               <div className="max-w-[980px] mx-auto">
-                <p className="text-[11.5px] font-bold tracking-[0.15em] uppercase text-[#135CB8] mb-2">
+                <p className="text-[12px] font-semibold tracking-[0.15em] uppercase text-[#135CB8] mb-2">
                   FAQ
                 </p>
-                <h2 className="text-[30px] sm:text-[36px] lg:text-[40px] font-extrabold text-[#002B5C] tracking-tight mb-9">
+                <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight mb-9">
                   Frequently Asked Questions
                 </h2>
 
@@ -901,15 +956,15 @@ export default function App({
                     const isOpen = !!openFaqs[idx];
                     return (
                       <div key={faq.question}>
-                        <h3 className="m-0">
+                        <h3 className="m-0 font-bold">
                           <button
                             type="button"
                             onClick={() => toggleFaq(idx)}
                             aria-expanded={isOpen}
                             aria-controls={`faq-panel-${idx}`}
-                            className="w-full px-6 sm:px-8 pt-6 pb-4 text-left flex items-center justify-between gap-4 hover:bg-black/[0.015] transition-colors cursor-pointer"
+                            className="w-full px-6 sm:px-8 pt-6 pb-4 text-left flex items-center justify-between gap-4 font-bold hover:bg-black/[0.015] transition-colors cursor-pointer"
                           >
-                            <span className="text-[16px] sm:text-[17px] font-bold text-[#002B5C]">
+                            <span className="text-[16px] sm:text-[17px] font-bold text-[#002B5C] leading-[1.35]">
                               {faq.question}
                             </span>
                             <ChevronDown
@@ -922,7 +977,7 @@ export default function App({
                         {isOpen && (
                           <div
                             id={`faq-panel-${idx}`}
-                            className="px-6 sm:px-8 pb-6 text-[14.5px] text-[#475569] leading-relaxed"
+                            className="px-6 sm:px-8 pb-6 text-[15px] sm:text-[15.5px] font-[450] text-[#374151] leading-[1.6] max-w-[720px]"
                           >
                             {faq.answer}
                           </div>
@@ -940,10 +995,10 @@ export default function App({
               <div className="bg-[#5C6B55] py-14 px-5 sm:px-8 lg:px-14">
                 <div className="max-w-[1220px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                   <div>
-                    <h2 className="text-[28px] sm:text-[34px] lg:text-[38px] font-extrabold text-white tracking-tight">
+                    <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-white leading-[1.18] tracking-tight">
                       Need a Reliable Plumber in Patna?
                     </h2>
-                    <p className="mt-2.5 text-white/85 text-[14.5px] sm:text-[15.5px] max-w-[540px] leading-relaxed">
+                    <p className="mt-2.5 text-white/90 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] max-w-[540px] leading-[1.58]">
                       Don&apos;t let plumbing problems disrupt your daily routine. Contact FIXIT
                       PLUMBER for planned plumbing work or 24/7 emergency plumbing support in Patna.
                     </p>
@@ -951,7 +1006,7 @@ export default function App({
                   <div className="flex flex-wrap items-center gap-4 md:shrink-0">
                     <a
                       href={BUSINESS_PHONE_TEL}
-                      className="bg-[#1D63C9] hover:bg-[#1752A8] text-white rounded-lg px-7 py-3 min-h-[44px] text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-md transition-colors cursor-pointer"
+                      className="bg-[#1D63C9] hover:bg-[#1752A8] text-white rounded-lg px-7 py-3 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center gap-2 shadow-md transition-colors cursor-pointer"
                     >
                       <Phone className="w-4 h-4" />
                       <span>Call Now</span>
@@ -960,7 +1015,7 @@ export default function App({
                       href={BUSINESS_WHATSAPP_LINK}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-[#137A39] hover:bg-[#0E632D] text-white rounded-lg px-7 py-3 min-h-[44px] text-[13.5px] font-semibold inline-flex items-center gap-2 shadow-md transition-colors cursor-pointer"
+                      className="bg-[#137A39] hover:bg-[#0E632D] text-white rounded-lg px-7 py-3 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center gap-2 shadow-md transition-colors cursor-pointer"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>WhatsApp Us</span>
@@ -979,7 +1034,7 @@ export default function App({
                         <Phone className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[17px] font-extrabold text-[#002B5C] leading-snug">
+                        <h3 className="text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#002B5C] leading-[1.3]">
                           Call Us
                         </h3>
                         <p className="mt-1 text-[15px] font-semibold text-[#111827] tabular-nums">
@@ -987,7 +1042,7 @@ export default function App({
                         </p>
                         <a
                           href={BUSINESS_PHONE_TEL}
-                          className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#135CB8] hover:text-[#002B5C] transition-colors"
+                          className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#135CB8] hover:text-[#002B5C] transition-colors"
                         >
                           <span>Call Now</span>
                           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1001,7 +1056,7 @@ export default function App({
                         <WhatsAppLogoIcon className="w-5 h-5" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[17px] font-extrabold text-[#002B5C] leading-snug">
+                        <h3 className="text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#002B5C] leading-[1.3]">
                           WhatsApp Us
                         </h3>
                         <p className="mt-1 text-[15px] font-semibold text-[#111827] tabular-nums">
@@ -1011,7 +1066,7 @@ export default function App({
                           href={BUSINESS_WHATSAPP_LINK}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#137A39] hover:text-[#0E632D] transition-colors"
+                          className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#137A39] hover:text-[#0E632D] transition-colors"
                         >
                           <span>Chat on WhatsApp</span>
                           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1025,7 +1080,7 @@ export default function App({
                         <Mail className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="text-[17px] font-extrabold text-[#002B5C] leading-snug">
+                        <h3 className="text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#002B5C] leading-[1.3]">
                           Email Us
                         </h3>
                         <p className="mt-1 text-[14.5px] font-semibold text-[#111827] break-all">
@@ -1038,7 +1093,7 @@ export default function App({
                         </p>
                         <a
                           href={BUSINESS_EMAIL_LINK}
-                          className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#135CB8] hover:text-[#002B5C] transition-colors"
+                          className="mt-2.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#135CB8] hover:text-[#002B5C] transition-colors"
                         >
                           <span>Send Email</span>
                           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1079,22 +1134,22 @@ export default function App({
         <div className="max-w-[1220px] mx-auto space-y-10">
           {/* Brand Summary */}
           <div>
-            <p className="text-[17px] font-bold tracking-wide text-white uppercase">
+            <p className="font-['Plus_Jakarta_Sans',sans-serif] text-[17px] font-bold tracking-wide text-white uppercase">
               FIXIT PLUMBER
             </p>
-            <p className="mt-3 text-[13.5px] text-white/80 max-w-[760px] leading-relaxed">
+            <p className="mt-3 text-[14px] font-normal text-white/85 max-w-[720px] leading-[1.6]">
               FIXIT PLUMBER provides household plumbing solutions in Patna, focusing on reliable
               service, quality workmanship and customer satisfaction.
             </p>
-            <p className="mt-3 text-[13.5px] text-white/90">
+            <p className="mt-3 text-[14px] text-white/90 leading-[1.6]">
               <span className="font-bold">Rishabh Kumar</span> · 12+ Years of Experience
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h2 className="text-[15.5px] font-bold text-white mb-3">Quick Links</h2>
-            <ul className="space-y-1 text-[13.5px] text-white/80">
+            <h2 className="text-[16px] font-bold text-white leading-[1.35] mb-3">Quick Links</h2>
+            <ul className="space-y-1 text-[14px] font-normal leading-[1.6] text-white/85">
               <li>
                 <AppLink
                   href="/"
@@ -1163,8 +1218,8 @@ export default function App({
 
           {/* Our Plumbing Services */}
           <div>
-            <h2 className="text-[15.5px] font-bold text-white mb-3">Our Plumbing Services</h2>
-            <ul className="space-y-1 text-[13.5px] text-white/80">
+            <h2 className="text-[16px] font-bold text-white leading-[1.35] mb-3">Our Plumbing Services</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 text-[14px] font-normal leading-[1.6] text-white/85">
               {FOOTER_SERVICES.map((item) => (
                 <li key={item.id}>
                   <AppLink
@@ -1181,10 +1236,10 @@ export default function App({
 
           {/* Contact Information */}
           <div>
-            <h2 className="text-[15.5px] font-bold text-white mb-3">Contact Information</h2>
-            <div className="space-y-2 text-[13.5px] text-white/80 leading-relaxed">
+            <h2 className="text-[16px] font-bold text-white leading-[1.35] mb-3">Contact Information</h2>
+            <div className="space-y-2 text-[14px] font-normal text-white/85 leading-[1.6] max-w-[720px]">
               <p className="font-bold text-white">FIXIT PLUMBER</p>
-              <p>Pure Ganga Vihar Colony, Patna, Bihar, India.</p>
+              <p>Patna, Bihar, India.</p>
               <p>Rishabh Kumar</p>
               <p>
                 Phone:{' '}

@@ -658,10 +658,10 @@ export function ReviewPage() {
               </div>
             </div>
 
-            <h1 className="mt-2.5 sm:mt-3 text-[20px] sm:text-[25px] font-extrabold text-[#002B5C] leading-tight tracking-tight [text-wrap:balance]">
+            <h1 className="mt-2.5 sm:mt-3 text-[22px] sm:text-[26px] font-extrabold text-[#002B5C] leading-tight tracking-tight [text-wrap:balance]">
               {t.heading}
             </h1>
-            <p className="mt-1 sm:mt-1.5 text-[12.5px] sm:text-[13.5px] text-[#283F57] leading-[1.45] sm:leading-[1.5] max-w-[390px]">
+            <p className="mt-1 sm:mt-1.5 text-[13.5px] sm:text-[14px] font-[450] text-[#283F57] leading-[1.5] max-w-[390px]">
               {t.subtitle}
             </p>
 
@@ -675,7 +675,7 @@ export function ReviewPage() {
                 type="button"
                 onClick={() => handleLanguageChange('en')}
                 aria-pressed={language === 'en'}
-                className={`px-3.5 sm:px-4 py-1.5 min-h-[38px] rounded-full text-[11.5px] sm:text-[12px] font-semibold transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.95] touch-manipulation select-none cursor-pointer whitespace-nowrap ${
+                className={`px-3.5 sm:px-4 py-1.5 min-h-[38px] rounded-full text-[12px] font-semibold transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.95] touch-manipulation select-none cursor-pointer whitespace-nowrap ${
                   language === 'en'
                     ? 'bg-[#002B5C] text-white shadow-[0_3px_10px_rgba(0,43,92,0.22)] ring-1 ring-[#F59E0B]/40'
                     : 'text-[#1F2937] hover:text-[#002B5C] hover:bg-[#F3F7F0]'
@@ -687,7 +687,7 @@ export function ReviewPage() {
                 type="button"
                 onClick={() => handleLanguageChange('hi')}
                 aria-pressed={language === 'hi'}
-                className={`px-3.5 sm:px-4 py-1.5 min-h-[38px] rounded-full text-[11.5px] sm:text-[12px] font-semibold transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.95] touch-manipulation select-none cursor-pointer whitespace-nowrap ${
+                className={`px-3.5 sm:px-4 py-1.5 min-h-[38px] rounded-full text-[12px] font-semibold transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.95] touch-manipulation select-none cursor-pointer whitespace-nowrap ${
                   language === 'hi'
                     ? 'bg-[#002B5C] text-white shadow-[0_3px_10px_rgba(0,43,92,0.22)] ring-1 ring-[#F59E0B]/40'
                     : 'text-[#1F2937] hover:text-[#002B5C] hover:bg-[#F3F7F0]'
@@ -701,7 +701,7 @@ export function ReviewPage() {
           {/* 2-Column Side-by-Side Box Grid (All 10 Options with Spring, Glow & Shimmer Animations) */}
           <div>
             <div className="flex items-center justify-between gap-2 mb-2 sm:mb-2.5">
-              <h2 className="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#002B5C] tracking-tight">
+              <h2 className="text-[14px] sm:text-[15px] font-bold text-[#002B5C] tracking-tight">
                 {t.step1Label}
               </h2>
               {selectedChipIds.length > 0 && (
@@ -725,7 +725,7 @@ export function ReviewPage() {
                     type="button"
                     onClick={() => handleChipToggle(chip.id)}
                     aria-pressed={active}
-                    className={`group relative overflow-hidden w-full rounded-[12px] px-2.5 sm:px-3 py-2 sm:py-2.5 min-h-[46px] sm:min-h-[48px] text-left text-[11.5px] sm:text-[12.5px] font-semibold leading-snug border flex items-center gap-1.5 sm:gap-2 transition-all duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[1.5px] active:scale-[0.96] touch-manipulation select-none cursor-pointer ${
+                    className={`group relative overflow-hidden w-full rounded-[12px] px-2.5 sm:px-3 py-2 sm:py-2.5 min-h-[46px] sm:min-h-[48px] text-left text-[12px] sm:text-[12.5px] font-semibold leading-snug border flex items-center gap-1.5 sm:gap-2 transition-all duration-250 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-[1.5px] active:scale-[0.96] touch-manipulation select-none cursor-pointer ${
                       active
                         ? 'bg-gradient-to-r from-[#002B5C] via-[#063E7A] to-[#002B5C] text-white border-[#D97706]/80 shadow-[0_5px_14px_rgba(0,43,92,0.22)] ring-1 ring-[#F59E0B]/45'
                         : 'bg-[#F1F5EE] text-[#0F2306] border-[#96A292]/80 hover:bg-[#E4EDE0] hover:border-[#002B5C]/35 hover:shadow-xs'
@@ -763,7 +763,7 @@ export function ReviewPage() {
           {/* Style Options + Circular Refresh + Chat/Review Box (with ★★★★★ right at end of message) */}
           <div>
             <div className="flex items-center justify-between gap-2 mb-2 sm:mb-2.5">
-              <h2 className="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#002B5C] tracking-tight">
+              <h2 className="text-[14px] sm:text-[15px] font-bold text-[#002B5C] tracking-tight">
                 {t.step2Label}
               </h2>
 
@@ -797,7 +797,7 @@ export function ReviewPage() {
                     type="button"
                     onClick={() => handleStyleChange(styleKey)}
                     aria-pressed={isSelected}
-                    className={`px-1.5 sm:px-2 py-2 min-h-[40px] rounded-[9px] text-[11px] sm:text-[12px] font-semibold transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.96] touch-manipulation select-none cursor-pointer text-center leading-tight ${
+                    className={`px-1.5 sm:px-2 py-2 min-h-[40px] rounded-[9px] text-[12px] font-semibold transition-all duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] active:scale-[0.96] touch-manipulation select-none cursor-pointer text-center leading-tight ${
                       isSelected
                         ? 'bg-white text-[#002B5C] shadow-[0_2px_8px_rgba(0,43,92,0.12)] ring-1 ring-[#D97706]/35'
                         : 'text-[#1E354D] hover:text-[#002B5C] hover:bg-white/45'
@@ -817,7 +817,7 @@ export function ReviewPage() {
                 >
                   {t.textareaLabel}
                 </label>
-                <span className="text-[11.5px] text-[#334155] font-medium tabular-nums">
+                <span className="text-[12px] text-[#334155] font-medium tabular-nums">
                   {cleanReviewText.length} {t.charSuffix}
                 </span>
               </div>
@@ -838,7 +838,7 @@ export function ReviewPage() {
                     }
                   }}
                   placeholder={t.textareaPlaceholder}
-                  className="w-full min-h-[104px] sm:min-h-[112px] p-2.5 sm:p-3 rounded-[10px] bg-white border border-[#065F96] ring-2 ring-[#065F96]/25 text-[13.5px] sm:text-[14px] text-[#111827] leading-[1.6] placeholder:text-[#525B66] focus:outline-none resize-y"
+                  className="w-full min-h-[104px] sm:min-h-[112px] p-2.5 sm:p-3 rounded-[10px] bg-white border border-[#065F96] ring-2 ring-[#065F96]/25 text-[14px] sm:text-[14.5px] font-[450] text-[#111827] leading-[1.6] placeholder:text-[#525B66] focus:outline-none resize-y"
                 />
               ) : (
                 <div
@@ -852,7 +852,7 @@ export function ReviewPage() {
                     }
                   }}
                   aria-label={`${t.textareaLabel}: ${t.editBtn}`}
-                  className="w-full min-h-[104px] sm:min-h-[112px] p-2.5 sm:p-3 rounded-[10px] bg-white border border-[#64748B] text-[13.5px] sm:text-[14px] text-[#111827] leading-[1.6] cursor-text hover:border-[#065F96] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#065F96]"
+                  className="w-full min-h-[104px] sm:min-h-[112px] p-2.5 sm:p-3 rounded-[10px] bg-white border border-[#64748B] text-[14px] sm:text-[14.5px] font-[450] text-[#111827] leading-[1.6] cursor-text hover:border-[#065F96] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#065F96]"
                 >
                   {cleanReviewText ? (
                     <p className="whitespace-pre-wrap break-words">
@@ -918,7 +918,7 @@ export function ReviewPage() {
                   <div
                     role="status"
                     aria-live="polite"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F2306] text-white text-[11.5px] font-semibold shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F2306] text-white text-[12px] font-semibold shadow-xs"
                   >
                     <Check className="w-3 h-3 text-[#8EB279] shrink-0" aria-hidden="true" />
                     <span>{toastMessage}</span>
@@ -996,7 +996,7 @@ export function ReviewPage() {
 
           {/* Direct Call, WhatsApp & AI Chat Action Buttons with Metallic Gold Borders & Live Motions */}
           <div className="border-t border-black/[0.08] pt-3.5 sm:pt-4">
-            <p className="text-[11.5px] sm:text-[12px] font-bold tracking-[0.08em] uppercase text-[#334155] text-center mb-2.5 sm:mb-3">
+            <p className="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#334155] text-center mb-2.5 sm:mb-3">
               {t.supportHeading}
             </p>
             <div className="grid grid-cols-1 min-[460px]:grid-cols-3 gap-2.5">
@@ -1021,7 +1021,7 @@ export function ReviewPage() {
                       <Phone className="relative w-4 h-4 text-[#002B5C] animate-call-ring" aria-hidden="true" />
                     </span>
                     <span className="relative flex flex-col text-left leading-tight">
-                      <span className="text-[11px] font-bold uppercase tracking-wide">
+                      <span className="text-[12px] font-bold uppercase tracking-wide">
                         {t.callLabel}
                       </span>
                       <span className="text-[12.5px] font-extrabold tabular-nums">
@@ -1097,7 +1097,7 @@ export function ReviewPage() {
               <div className="w-full h-[1.5px] bg-gradient-to-r from-transparent via-[#D97706]/75 to-transparent" />
               <span className="absolute w-2.5 h-2.5 rotate-45 bg-gradient-to-br from-[#FDE047] via-[#D97706] to-[#92400E] border border-white/80 shadow-xs" />
             </div>
-            <p className="text-[11.5px] sm:text-[12px] font-semibold tracking-[0.06em] text-[#334155]">
+            <p className="text-[12px] font-semibold tracking-[0.06em] text-[#334155]">
               {language === 'hi'
                 ? 'शाही भरोसे के साथ • पटना में बेहतरीन प्लंबिंग सेवा'
                 : 'Crafted Comfort • Reliable Plumbing Care in Patna'}

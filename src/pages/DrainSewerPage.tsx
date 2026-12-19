@@ -63,16 +63,16 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
       <section className="bg-[#FEFFFB] pt-10 sm:pt-12 pb-6 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1320px] mx-auto">
           <div className="text-center">
-            <p className="text-[11px] sm:text-[11.5px] font-bold text-[#0F2306] tracking-wide">
+            <p className="text-[12px] font-semibold text-[#0F2306] tracking-[0.06em]">
               Drain &amp; Sewer Services in Patna
             </p>
-            <h1 className="mt-5 text-[34px] sm:text-[46px] lg:text-[54px] font-extrabold text-[#0F2306] leading-[1.1] tracking-tight">
-              Drainage &amp; Sewer Line
+            <h1 className="mt-5 text-[30px] md:text-[38px] lg:text-[44px] font-extrabold text-[#0F2306] leading-[1.14] tracking-tight text-center">
+              Drainage &amp; Sewer Line{' '}
               <br className="hidden sm:inline" /> Services in Patna
             </h1>
           </div>
 
-          <div className="mt-7 max-w-[1120px] mx-auto space-y-5 text-[15.5px] sm:text-[17px] text-[#0F2306]/90 leading-[1.55]">
+          <div className="mt-7 max-w-[720px] mx-auto text-left space-y-5 text-[16px] font-[450] text-[#0F2306]/90 leading-[1.6]">
             {DRAIN_SEWER_INTRO_PARAGRAPHS.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -83,7 +83,7 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
       {/* 2. Expert Drainage System Installation Service */}
       <section id="drainage-installation" className="bg-[#FEFFFB] pt-5 pb-12 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1320px] mx-auto">
-          <h2 className="text-[32px] sm:text-[44px] lg:text-[52px] font-extrabold text-[#0F2306] leading-[1.08] tracking-tight text-center">
+          <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#0F2306] leading-[1.18] tracking-tight text-center">
             {DRAINAGE_INSTALLATION_DATA.mainTitleLine1}
             <br className="hidden sm:inline" /> {DRAINAGE_INSTALLATION_DATA.mainTitleLine2}
           </h2>
@@ -101,22 +101,22 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
             </div>
 
             <div className="lg:col-span-7">
-              <h3 className="text-[26px] sm:text-[32px] lg:text-[36px] font-extrabold text-[#0F2306] leading-[1.14] tracking-tight">
+              <h3 className="text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#0F2306] leading-[1.3] tracking-tight text-left">
                 {DRAINAGE_INSTALLATION_DATA.subHeadingLine1}
                 <br className="hidden sm:inline" /> {DRAINAGE_INSTALLATION_DATA.subHeadingLine2}
               </h3>
 
-              <div className="mt-6 space-y-5 text-[15.5px] sm:text-[17px] text-[#0F2306]/90 leading-[1.55] max-w-[580px]">
+              <div className="mt-5 space-y-4 text-[16px] font-[450] text-[#0F2306]/90 leading-[1.6] max-w-[600px]">
                 {DRAINAGE_INSTALLATION_DATA.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
 
-              <p className="mt-7 text-[18px] sm:text-[20px] font-normal text-[#0F2306]">
+              <p className="mt-6 text-[15px] sm:text-[16px] font-semibold text-[#0F2306]">
                 {DRAINAGE_INSTALLATION_DATA.includesTitle}
               </p>
 
-              <ul className="mt-5 pl-6 sm:pl-10 list-disc space-y-1 text-[15.5px] sm:text-[17px] text-[#0F2306] leading-[1.5]">
+              <ul className="mt-4 pl-6 list-disc space-y-1.5 text-[15px] sm:text-[15.5px] font-[450] text-[#0F2306] leading-[1.58]">
                 {DRAINAGE_INSTALLATION_DATA.bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}
@@ -124,10 +124,10 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
             </div>
           </div>
 
-          <p className="mt-10 text-center text-[12px] sm:text-[13px] text-[#0F2306]">
+          <p className="mt-10 text-center text-[12.5px] sm:text-[13px] font-normal text-[#0F2306]">
             {DRAINAGE_INSTALLATION_DATA.captionTitle}
           </p>
-          <p className="mt-5 text-left text-[11px] sm:text-[11.5px] text-[#0F2306]">
+          <p className="mt-4 text-center text-[12px] sm:text-[12.5px] font-normal text-[#334155] max-w-[720px] mx-auto leading-[1.5]">
             {DRAINAGE_INSTALLATION_DATA.captionNote}
           </p>
         </div>
@@ -136,7 +136,7 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
       {/* 3. Expert Sewer Line Repair & Replacement Service */}
       <section id="sewer-repair" className="bg-[#FEFFFB] pt-10 pb-14 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1320px] mx-auto">
-          <h2 className="text-[32px] sm:text-[44px] lg:text-[52px] font-extrabold text-[#0F2306] leading-[1.08] tracking-tight text-center">
+          <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#0F2306] leading-[1.18] tracking-tight text-center">
             {SEWER_REPAIR_DATA.mainTitleLine1}
             <br className="hidden sm:inline" /> {SEWER_REPAIR_DATA.mainTitleLine2}
           </h2>
@@ -153,22 +153,22 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
             </div>
 
             <div className="lg:col-span-7">
-              <h3 className="text-[26px] sm:text-[32px] lg:text-[36px] font-extrabold text-[#0F2306] leading-[1.14] tracking-tight text-left lg:text-center max-w-[580px]">
+              <h3 className="text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#0F2306] leading-[1.3] tracking-tight text-left max-w-[600px]">
                 {SEWER_REPAIR_DATA.subHeadingLine1}
                 <br className="hidden sm:inline" /> {SEWER_REPAIR_DATA.subHeadingLine2}
               </h3>
 
-              <div className="mt-6 space-y-5 text-[15.5px] sm:text-[17px] text-[#0F2306]/90 leading-[1.55] max-w-[580px]">
+              <div className="mt-5 space-y-4 text-[16px] font-[450] text-[#0F2306]/90 leading-[1.6] max-w-[600px]">
                 {SEWER_REPAIR_DATA.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
 
-              <p className="mt-7 text-[18px] sm:text-[20px] font-normal text-[#0F2306]">
+              <p className="mt-6 text-[15px] sm:text-[16px] font-semibold text-[#0F2306]">
                 {SEWER_REPAIR_DATA.includesTitle}
               </p>
 
-              <ul className="mt-5 pl-6 sm:pl-10 list-disc space-y-1 text-[15.5px] sm:text-[17px] text-[#0F2306] leading-[1.5]">
+              <ul className="mt-4 pl-6 list-disc space-y-1.5 text-[15px] sm:text-[15.5px] font-[450] text-[#0F2306] leading-[1.58]">
                 {SEWER_REPAIR_DATA.bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
                 ))}
@@ -176,10 +176,10 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
             </div>
           </div>
 
-          <p className="mt-10 text-center text-[12px] sm:text-[13px] text-[#0F2306]">
+          <p className="mt-10 text-center text-[12.5px] sm:text-[13px] font-normal text-[#0F2306]">
             {SEWER_REPAIR_DATA.captionTitle}
           </p>
-          <p className="mt-5 text-center text-[11px] sm:text-[11.5px] text-[#0F2306]">
+          <p className="mt-4 text-center text-[12px] sm:text-[12.5px] font-normal text-[#334155] max-w-[720px] mx-auto leading-[1.5]">
             {SEWER_REPAIR_DATA.captionNote}
           </p>
         </div>
@@ -189,11 +189,11 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
       <section className="bg-[#FEFFFB] py-10 sm:py-14 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[980px] mx-auto bg-[#C3D2BA] rounded-[16px] px-6 sm:px-14 lg:px-20 py-12 sm:py-16">
           <div className="text-center">
-            <h2 className="text-[28px] sm:text-[38px] lg:text-[42px] font-extrabold text-[#0F2306] leading-[1.12] tracking-tight">
+            <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#0F2306] leading-[1.18] tracking-tight">
               Why Choose FIXIT PLUMBER
               <br className="hidden sm:inline" /> for Drain &amp; Sewer Services?
             </h2>
-            <p className="mt-4 text-[14px] sm:text-[15px] text-[#263B52] max-w-[560px] mx-auto leading-[1.55]">
+            <p className="mt-4 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] text-[#263B52] max-w-[580px] mx-auto leading-[1.55]">
               A well-functioning drainage and sewer system keeps your home safe, clean and
               comfortable. Here is why the right expertise makes a difference.
             </p>
@@ -204,10 +204,10 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
               <div key={item.id} className="flex items-start gap-5 sm:gap-6 text-left">
                 <WhyDrainIcon type={item.id} />
                 <div className="pt-0.5">
-                  <h3 className="text-[16px] sm:text-[17px] font-bold text-[#002B5C] leading-snug">
+                  <h3 className="text-[17px] md:text-[18px] font-bold text-[#002B5C] leading-[1.3]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-[13.5px] sm:text-[14.5px] text-[#263B52] leading-[1.55]">
+                  <p className="mt-1.5 text-[14px] lg:text-[14.5px] font-normal text-[#263B52] leading-[1.55]">
                     {item.description}
                   </p>
                 </div>
@@ -220,12 +220,12 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
       {/* 5. Need Drainage or Sewer Line Services in Patna? */}
       <section className="bg-[#FEFFFB] pt-6 pb-20 sm:pb-32 lg:pb-40 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1320px] mx-auto bg-[#EBF2E7] rounded-[24px] px-6 sm:px-14 lg:px-20 py-12 sm:py-16">
-          <h2 className="text-[28px] sm:text-[40px] lg:text-[46px] font-extrabold text-[#0F2306] leading-[1.12] tracking-tight text-center">
+          <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#0F2306] leading-[1.18] tracking-tight text-center">
             Need Drainage or Sewer Line Services in
             <br className="hidden sm:inline" /> Patna?
           </h2>
 
-          <div className="mt-8 sm:mt-10 max-w-[780px] mx-auto text-left space-y-10 text-[15.5px] sm:text-[17.5px] text-[#0F2306] leading-[1.55]">
+          <div className="mt-8 sm:mt-10 max-w-[720px] mx-auto text-left space-y-6 text-[16px] font-[450] text-[#0F2306] leading-[1.6]">
             <p>
               Whether you need a new drainage system,{' '}
               <AppLink

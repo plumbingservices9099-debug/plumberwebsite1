@@ -36,6 +36,10 @@ export const BUSINESS_WHATSAPP_LINK = `${BUSINESS_WHATSAPP_URL}?text=${encodeURI
 )}`;
 export const BUSINESS_EMAIL = 'plumbingservices9099@gmail.com';
 export const BUSINESS_EMAIL_LINK = 'mailto:plumbingservices9099@gmail.com';
+export const GOOGLE_BUSINESS_PROFILE_URL = 'https://share.google/PXa6Rzv0qBblVUmGO';
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/CVp7czNyD30rEBM/review';
+export const JUSTDIAL_REVIEW_URL =
+  'https://www.justdial.com/Patna/Fixit-Plumber-Beur/0612PX612-X612-261124175915-R6R5_BZDET/writereview?&utm_campaign=LBQR&utm_medium=referral&utm_source=QR_Code&via=scode';
 
 export const WHATSAPP_REQUEST_SERVICES = [
   'General Plumbing Service',
@@ -351,9 +355,16 @@ export const HOME_SERVICE_AREAS = [
 export const FOOTER_SERVICES = [
   { label: 'Leak Detection & Repair', id: 'leak-detection' },
   { label: 'Water Pipe Repair', id: 'water-pipe' },
+  { label: 'New Water Pipeline Installation', id: 'new-pipeline' },
+  { label: 'Tap & Faucet Repair', id: 'tap-faucet' },
   { label: 'Bathroom Plumbing', id: 'bathroom-fittings' },
   { label: 'Kitchen Plumbing', id: 'kitchen-sink' },
   { label: 'Toilet & Flush Tank Services', id: 'toilet-flush' },
+  { label: 'Wash Basin Installation & Repair', id: 'wash-basin' },
+  { label: 'Shower Installation & Repair', id: 'shower' },
+  { label: 'Water Tank Installation & Connection', id: 'water-tank' },
   { label: 'Water Motor & Pump Services', id: 'water-motor' },
   { label: 'Drainage & Blockage Cleaning', id: 'drainage' },
+  { label: 'Geyser & Water Heater Services', id: 'geyser' },
+  { label: 'Emergency Plumbing Services', id: 'emergency' },
 ];

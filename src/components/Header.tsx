@@ -59,7 +59,7 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
         {/* Center Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-4 xl:gap-9 text-[12px] font-semibold tracking-[0.06em] text-[#111827]"
+          className="hidden lg:flex items-center gap-4 xl:gap-9 text-[12.5px] font-semibold tracking-[0.06em] text-[#111827]"
         >
           <AppLink
             href="/"
@@ -199,7 +199,7 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setServicesOpen(false)}
-            className="bg-white border border-[#475569] text-[#111827] hover:bg-neutral-50 rounded-full px-4 xl:px-6 py-2 text-[12.5px] font-medium transition-colors whitespace-nowrap cursor-pointer"
+            className="bg-white border border-[#475569] text-[#111827] hover:bg-neutral-50 rounded-full px-4 xl:px-5 py-2 text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
           >
             WhatsApp
           </a>
@@ -209,7 +209,7 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
               closeAllMenus();
               onActionClick('request');
             }}
-            className="bg-black text-white hover:bg-neutral-800 rounded-full px-4 xl:px-6 py-2 text-[12.5px] font-medium transition-colors whitespace-nowrap cursor-pointer"
+            className="bg-black text-white hover:bg-neutral-800 rounded-full px-4 xl:px-5 py-2 text-[13.5px] xl:text-[14px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
           >
             Request Plumbing Service
           </AppLink>
@@ -341,7 +341,7 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeAllMenus}
-              className="w-full bg-white border border-[#475569] text-[#111827] rounded-full py-2.5 text-sm font-medium text-center cursor-pointer"
+              className="w-full bg-white border border-[#475569] text-[#111827] rounded-full py-2.5 text-[13.5px] font-semibold text-center cursor-pointer"
             >
               WhatsApp
             </a>
@@ -351,7 +351,7 @@ export function Header({ currentPage, onActionClick }: HeaderProps) {
                 closeAllMenus();
                 onActionClick('request');
               }}
-              className="w-full bg-black text-white rounded-full py-2.5 text-sm font-medium text-center cursor-pointer"
+              className="w-full bg-black text-white rounded-full py-2.5 text-[13.5px] font-semibold text-center cursor-pointer"
             >
               Request Plumbing Service
             </AppLink>

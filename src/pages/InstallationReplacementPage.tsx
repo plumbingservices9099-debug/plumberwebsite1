@@ -70,19 +70,19 @@ export function InstallationReplacementPage({
       {/* 1. Hero / Intro Section */}
       <section className="bg-white pt-12 sm:pt-14 pb-10 px-5 sm:px-8 lg:px-14 text-center">
         <div className="max-w-[1040px] mx-auto">
-          <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#135CB8]">
+          <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#135CB8]">
             OUR SERVICES
           </p>
-          <h1 className="mt-3 text-[30px] sm:text-[38px] lg:text-[42px] font-extrabold text-[#002B5C] leading-[1.16] tracking-tight">
-            Plumbing Installation &amp;
+          <h1 className="mt-3 text-[30px] md:text-[38px] lg:text-[44px] font-extrabold text-[#002B5C] leading-[1.14] tracking-tight text-center">
+            Plumbing Installation &amp;{' '}
             <br className="hidden sm:inline" /> Replacement Services in Patna
           </h1>
-          <p className="mt-4 text-[14.5px] sm:text-[15.5px] text-[#475569] max-w-[540px] mx-auto leading-relaxed">
+          <p className="mt-4 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] text-[#475569] max-w-[600px] mx-auto leading-[1.58] text-center">
             Plumbing-focused installation, replacement and connection work for homes in Patna,
             Bihar.
           </p>
 
-          <div className="mt-8 space-y-1.5 text-[14px] sm:text-[15px] text-[#2F465E] max-w-[960px] mx-auto leading-[1.7]">
+          <div className="mt-8 space-y-4 text-left text-[16px] font-[450] text-[#2F465E] max-w-[720px] mx-auto leading-[1.6]">
             <p>
               Looking for reliable plumbing installation or replacement services in Patna? FIXIT
               PLUMBER provides practical plumbing solutions for residential properties, helping
@@ -107,11 +107,11 @@ export function InstallationReplacementPage({
               id={section.id}
               className="bg-[#D5DDD1] rounded-[24px] px-6 sm:px-10 lg:px-12 py-9 sm:py-11 shadow-[0_8px_22px_rgba(0,0,0,0.08)]"
             >
-              <h2 className="text-[28px] sm:text-[36px] lg:text-[40px] font-extrabold text-[#111827] text-center tracking-tight leading-tight">
+              <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#111827] text-center tracking-tight leading-[1.18]">
                 {section.title}
               </h2>
 
-              <h3 className="mt-5 mb-7 text-[20px] sm:text-[24px] lg:text-[27px] font-extrabold text-[#111827] tracking-tight leading-snug">
+              <h3 className="mt-5 mb-7 text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#111827] tracking-tight leading-[1.3]">
                 {section.subtitle}
               </h3>
 
@@ -127,7 +127,7 @@ export function InstallationReplacementPage({
                   />
                 </div>
 
-                <div className="lg:col-span-7 text-[15px] sm:text-[15.5px] text-[#1F2937] leading-[1.6]">
+                <div className="lg:col-span-7 text-[16px] font-[450] text-[#1F2937] leading-[1.6] max-w-[720px]">
                   <div className="space-y-4">
                     {section.paragraphs.map((para) => (
                       <p key={para}>{para}</p>
@@ -145,7 +145,7 @@ export function InstallationReplacementPage({
                 </div>
               </div>
 
-              <p className="mt-8 text-center text-[12.5px] sm:text-[13px] text-[#2F465E]">
+              <p className="mt-8 text-center text-[12.5px] sm:text-[13px] font-normal text-[#2F465E]">
                 {section.caption}
               </p>
             </article>
@@ -157,13 +157,13 @@ export function InstallationReplacementPage({
       <section className="bg-white pt-16 pb-14 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1160px] mx-auto">
           <div className="text-center">
-            <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#135CB8]">
+            <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#135CB8]">
               EXPERT ADVICE
             </p>
-            <h2 className="mt-2 text-[28px] sm:text-[34px] font-extrabold text-[#002B5C] tracking-tight">
+            <h2 className="mt-2 text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
               Helpful Plumbing Tips &amp; Expert Advice
             </h2>
-            <p className="mt-3 text-[14.5px] text-[#475569] max-w-[540px] mx-auto leading-relaxed">
+            <p className="mt-3 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] text-[#475569] max-w-[580px] mx-auto leading-[1.58]">
               Practical guidance to help you recognise plumbing issues early and make informed
               decisions about installations.
             </p>
@@ -182,10 +182,10 @@ export function InstallationReplacementPage({
                   height={185}
                   className="w-28 h-28 rounded-[10px] object-cover mb-5"
                 />
-                <h3 className="text-[17px] font-bold text-[#002B5C] leading-snug mb-3">
+                <h3 className="text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#002B5C] leading-[1.3] mb-3">
                   {tip.title}
                 </h3>
-                <p className="text-[13.5px] text-[#475569] leading-[1.6]">{tip.description}</p>
+                <p className="text-[14px] lg:text-[14.5px] font-normal text-[#374151] leading-[1.55]">{tip.description}</p>
               </article>
             ))}
           </div>
@@ -196,15 +196,15 @@ export function InstallationReplacementPage({
       <section className="bg-white pt-10 pb-14 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1160px] mx-auto">
           <div className="text-center">
-            <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#135CB8]">
+            <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#135CB8]">
               OUR APPROACH
             </p>
-            <h2 className="mt-2 text-[28px] sm:text-[34px] font-extrabold text-[#002B5C] leading-[1.2] tracking-tight">
-              Why Choose Our Installation
+            <h2 className="mt-2 text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
+              Why Choose Our Installation{' '}
               <br />
               Experts?
             </h2>
-            <p className="mt-3 text-[14.5px] text-[#475569] max-w-[540px] mx-auto leading-relaxed">
+            <p className="mt-3 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] text-[#475569] max-w-[560px] mx-auto leading-[1.58]">
               We focus on careful, well-communicated work that keeps your home&apos;s plumbing
               running smoothly.
             </p>
@@ -217,10 +217,10 @@ export function InstallationReplacementPage({
                 className="bg-[#C3D2BA] rounded-[16px] p-6 sm:p-7 shadow-[0_6px_16px_rgba(0,0,0,0.08)] text-left"
               >
                 <ApproachIcon type={card.id} />
-                <h3 className="text-[12.5px] font-extrabold tracking-wide uppercase text-[#002B5C] mb-2">
+                <h3 className="text-[15px] lg:text-[16px] font-bold tracking-[0.02em] uppercase text-[#002B5C] leading-[1.35] mb-2">
                   {card.title}
                 </h3>
-                <p className="text-[13.5px] text-[#475569] leading-[1.6]">{card.description}</p>
+                <p className="text-[14px] lg:text-[14.5px] font-normal text-[#374151] leading-[1.55]">{card.description}</p>
               </div>
             ))}
           </div>
@@ -230,12 +230,13 @@ export function InstallationReplacementPage({
       {/* 5. Why Choose FIXIT PLUMBER for Installation & Replacement Services? */}
       <section className="bg-white pt-10 pb-14 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1160px] mx-auto">
-          <h2 className="text-center text-[28px] sm:text-[36px] lg:text-[40px] font-extrabold text-[#111827] leading-[1.18] tracking-tight mb-10">
-            Why Choose FIXIT PLUMBER for Installation &amp;
+          <h2 className="text-center text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#111827] leading-[1.18] tracking-tight mb-10">
+            Why Choose FIXIT PLUMBER for Installation &amp;{' '}
             <br className="hidden sm:inline" /> Replacement Services?
           </h2>
 
-          <div className="space-y-5 text-[15px] sm:text-[16px] text-[#1F2937] leading-[1.65]">
+          <div className="max-w-[720px] mx-auto">
+            <div className="space-y-5 text-[16px] font-[450] text-[#1F2937] leading-[1.6]">
             <p>
               Choosing the right plumbing service is important for the reliability of your
               home&apos;s water system. Poor pipe connections or incorrect installation can lead to
@@ -269,15 +270,16 @@ export function InstallationReplacementPage({
             </p>
           </div>
 
-          <h3 className="mt-7 mb-4 text-[20px] sm:text-[22px] font-medium text-[#111827]">
-            Our Service Approach
-          </h3>
+            <h3 className="mt-7 mb-4 text-[17px] md:text-[18px] lg:text-[20px] font-bold text-[#111827] leading-[1.3]">
+              Our Service Approach
+            </h3>
 
-          <ol className="list-decimal pl-5 space-y-1.5 text-[15px] sm:text-[16px] text-[#1F2937] leading-[1.65]">
-            {SERVICE_APPROACH_STEPS.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
+            <ol className="list-decimal pl-5 space-y-2 text-[16px] font-[450] text-[#1F2937] leading-[1.6]">
+              {SERVICE_APPROACH_STEPS.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -285,10 +287,10 @@ export function InstallationReplacementPage({
       <section className="bg-white pt-10 pb-20 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1160px] mx-auto">
           <div className="text-center mb-10">
-            <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#135CB8]">
+            <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#135CB8]">
               OUR PROCESS
             </p>
-            <h2 className="mt-2 text-[28px] sm:text-[34px] font-extrabold text-[#002B5C] tracking-tight">
+            <h2 className="mt-2 text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
               How Our Installation Service Works
             </h2>
           </div>
@@ -314,8 +316,8 @@ export function InstallationReplacementPage({
                   </div>
                 </div>
 
-                <h3 className="mt-3 text-[16px] font-bold text-[#002B5C]">{step.title}</h3>
-                <p className="mt-1.5 text-[13.5px] text-[#475569]">{step.description}</p>
+                <h3 className="mt-3 text-[17px] md:text-[18px] font-bold text-[#002B5C] leading-[1.3]">{step.title}</h3>
+                <p className="mt-1.5 text-[14px] lg:text-[14.5px] font-normal text-[#374151] leading-[1.55]">{step.description}</p>
               </div>
             ))}
           </div>
@@ -325,13 +327,13 @@ export function InstallationReplacementPage({
       {/* 7. Need Plumbing Installation or Replacement in Patna? CTA Banner */}
       <section className="bg-[#5C6B55] py-16 px-5 sm:px-8 lg:px-14 text-center">
         <div className="max-w-[760px] mx-auto">
-          <h2 className="text-[28px] sm:text-[36px] lg:text-[40px] font-extrabold text-white leading-[1.15] tracking-tight">
-            Need Plumbing Installation or
+          <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-white leading-[1.18] tracking-tight">
+            Need Plumbing Installation or{' '}
             <br />
             Replacement in Patna?
           </h2>
 
-          <div className="mt-5 space-y-4 text-[14.5px] sm:text-[15.5px] text-white/90 leading-relaxed">
+          <div className="mt-5 space-y-4 text-[14px] md:text-[14.5px] lg:text-[15.5px] font-[450] text-white/90 leading-[1.58]">
             <p>
               Whether you need new water pipes, water heater connections or pump installation
               assistance, FIXIT PLUMBER is ready to discuss your plumbing requirements.
@@ -352,7 +354,7 @@ export function InstallationReplacementPage({
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <a
               href={BUSINESS_PHONE_TEL}
-              className="bg-black text-white hover:bg-neutral-900 rounded-md px-8 py-3 min-h-[44px] text-[13px] font-semibold min-w-[135px] transition-colors cursor-pointer inline-flex items-center justify-center"
+              className="bg-black text-white hover:bg-neutral-900 rounded-md px-8 py-3 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold min-w-[135px] transition-colors cursor-pointer inline-flex items-center justify-center"
             >
               Call Now
             </a>
@@ -360,14 +362,14 @@ export function InstallationReplacementPage({
               href={BUSINESS_WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#8EB279] text-[#0F2306] hover:bg-[#7FA569] rounded-md px-8 py-3 min-h-[44px] text-[13px] font-semibold min-w-[155px] transition-colors cursor-pointer inline-flex items-center justify-center"
+              className="bg-[#8EB279] text-[#0F2306] hover:bg-[#7FA569] rounded-md px-8 py-3 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold min-w-[155px] transition-colors cursor-pointer inline-flex items-center justify-center"
             >
               WhatsApp Us
             </a>
             <AppLink
               href="/#contact"
               onClick={() => onActionClick('request')}
-              className="bg-white text-[#002B5C] hover:bg-neutral-100 rounded-md px-8 py-3 min-h-[44px] text-[13px] font-semibold min-w-[170px] transition-colors cursor-pointer inline-flex items-center justify-center"
+              className="bg-white text-[#002B5C] hover:bg-neutral-100 rounded-md px-8 py-3 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold min-w-[170px] transition-colors cursor-pointer inline-flex items-center justify-center"
             >
               Request a Service
             </AppLink>

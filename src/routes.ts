@@ -2,7 +2,9 @@ import {
   BUSINESS_EMAIL,
   BUSINESS_PHONE_TEL,
   FAQ_ITEMS,
+  GOOGLE_BUSINESS_PROFILE_URL,
   HOME_SERVICE_AREAS,
+  PLUMBING_SERVICES,
 } from './data/plumbingData';
 
 export type PageRoute =
@@ -23,6 +25,8 @@ export interface RouteMeta {
   description: string;
   ogImage: string;
   ogImageAlt: string;
+  ogImageWidth: number;
+  ogImageHeight: number;
   robots: string;
   serviceType?: string;
   serviceDescription?: string;
@@ -41,6 +45,8 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
       'FIXIT PLUMBER provides residential leak repair, pipe fitting, bathroom fittings, drainage, tank and pump services in Patna, Bihar. Call +91 9507611252.',
     ogImage: '/images/hero-bg.jpg',
     ogImageAlt: 'FIXIT PLUMBER residential plumbing services in Patna',
+    ogImageWidth: 1800,
+    ogImageHeight: 983,
     robots: 'index, follow',
   },
   'installation-replacement': {
@@ -53,6 +59,8 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
       'Get water pipe installation and replacement, water heater, sump pump, and heat pump plumbing connections in Patna from FIXIT PLUMBER. Call +91 9507611252.',
     ogImage: '/images/ir-pipe-installation.jpg',
     ogImageAlt: 'Water pipe installation and replacement in Patna by FIXIT PLUMBER',
+    ogImageWidth: 517,
+    ogImageHeight: 388,
     robots: 'index, follow',
     serviceType: 'Plumbing Installation & Replacement',
     serviceDescription:
@@ -68,6 +76,8 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
       'Drainage system installation and sewer line repair or replacement for Patna homes by FIXIT PLUMBER, helping prevent leaks and blockages. Call +91 9507611252.',
     ogImage: '/images/ds-drainage-installation.jpg',
     ogImageAlt: 'Drainage system installation and sewer line repair in Patna by FIXIT PLUMBER',
+    ogImageWidth: 756,
+    ogImageHeight: 567,
     robots: 'index, follow',
     serviceType: 'Drain & Sewer Plumbing Services',
     serviceDescription:
@@ -83,6 +93,8 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
       'Complete plumbing for new homes, full home re-piping, and bathroom or kitchen remodeling in Patna, Bihar by FIXIT PLUMBER. Call +91 9507611252.',
     ogImage: '/images/nc-new-construction.jpg',
     ogImageAlt: 'New construction and home remodeling plumbing in Patna by FIXIT PLUMBER',
+    ogImageWidth: 474,
+    ogImageHeight: 353,
     robots: 'index, follow',
     serviceType: 'New Construction & Remodeling Plumbing',
     serviceDescription:
@@ -93,11 +105,13 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
     path: '/plumbing-maintenance-inspection',
     label: 'Comprehensive Plumbing Maintenance and Inspection Program',
     shortLabel: 'Plumbing Maintenance & Inspection',
-    title: 'Plumbing Maintenance & Inspection in Patna | FIXIT PLUMBER',
+    title: 'Maintenance & Inspection in Patna | FIXIT PLUMBER',
     description:
       'Annual plumbing checkups, preventive plans, seasonal inspections, and commercial maintenance in Patna by FIXIT PLUMBER. Call +91 9507611252.',
     ogImage: '/images/pm-annual-checkup.jpg',
     ogImageAlt: 'Plumbing maintenance and inspection services in Patna by FIXIT PLUMBER',
+    ogImageWidth: 554,
+    ogImageHeight: 414,
     robots: 'index, follow',
     serviceType: 'Plumbing Maintenance & Inspection',
     serviceDescription:
@@ -113,6 +127,8 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
       'Write and share your customer review for FIXIT PLUMBER in English or Hindi on Google Review or Justdial Review, or contact us directly at +91 9507611252.',
     ogImage: '/images/hero-bg.jpg',
     ogImageAlt: 'FIXIT PLUMBER customer review assistant in Patna',
+    ogImageWidth: 1800,
+    ogImageHeight: 983,
     robots: 'index, follow',
   },
   'not-found': {
@@ -125,6 +141,8 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
       'The requested page could not be found on FIXIT PLUMBER. Explore our plumbing services in Patna or contact us on +91 9507611252.',
     ogImage: '/images/hero-bg.jpg',
     ogImageAlt: 'FIXIT PLUMBER Patna plumbing services',
+    ogImageWidth: 1800,
+    ogImageHeight: 983,
     robots: 'noindex, nofollow',
   },
 };
@@ -218,17 +236,38 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
       '@type': 'Person',
       name: 'Rishabh Kumar',
     },
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Pure Ganga Vihar Colony',
-      addressLocality: 'Patna',
-      addressRegion: 'Bihar',
-      addressCountry: 'IN',
+    sameAs: [GOOGLE_BUSINESS_PROFILE_URL],
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '00:00',
+      closes: '23:59',
     },
     areaServed: HOME_SERVICE_AREAS.map((area) => ({
       '@type': 'Place',
       name: area === 'Patna' ? 'Patna, Bihar, India' : `${area}, Patna, Bihar, India`,
     })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Plumbing Services in Patna',
+      itemListElement: PLUMBING_SERVICES.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.title,
+          description: service.description,
+          url: `${homeUrl}#service-${service.id}`,
+        },
+      })),
+    },
   };
 
   const graph: Record<string, unknown>[] = [plumberEntity];

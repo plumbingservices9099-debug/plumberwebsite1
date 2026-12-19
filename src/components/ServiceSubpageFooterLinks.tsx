@@ -63,17 +63,17 @@ export function ServicePageConnectAndRelated({
         {showContactCtas && (
           <div className="bg-[#5C6B55] rounded-[20px] py-8 px-6 sm:px-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-sm">
             <div>
-              <h2 className="text-[22px] sm:text-[26px] font-extrabold text-white tracking-tight">
+              <h2 className="text-[22px] sm:text-[26px] lg:text-[28px] font-extrabold text-white leading-[1.2] tracking-tight">
                 Request Plumbing Service in Patna
               </h2>
-              <p className="mt-1.5 text-[14px] sm:text-[15px] text-white/90">
+              <p className="mt-1.5 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] text-white/90 leading-[1.58]">
                 Contact FIXIT PLUMBER directly by phone, WhatsApp, or send a service request.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
               <a
                 href={BUSINESS_PHONE_TEL}
-                className="bg-black text-white hover:bg-neutral-900 rounded-md px-6 py-2.5 min-h-[44px] text-[13px] font-semibold inline-flex items-center gap-2 transition-colors"
+                className="bg-black text-white hover:bg-neutral-900 rounded-md px-6 py-2.5 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center gap-2 transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Call Now</span>
@@ -82,14 +82,14 @@ export function ServicePageConnectAndRelated({
                 href={BUSINESS_WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#137A39] text-white hover:bg-[#0E632D] rounded-md px-6 py-2.5 min-h-[44px] text-[13px] font-semibold inline-flex items-center gap-2 transition-colors"
+                className="bg-[#137A39] text-white hover:bg-[#0E632D] rounded-md px-6 py-2.5 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center gap-2 transition-colors"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp Us</span>
               </a>
               <AppLink
                 href="/#contact"
-                className="bg-white text-[#002B5C] hover:bg-neutral-100 rounded-md px-6 py-2.5 min-h-[44px] text-[13px] font-semibold inline-flex items-center justify-center transition-colors"
+                className="bg-white text-[#002B5C] hover:bg-neutral-100 rounded-md px-6 py-2.5 min-h-[44px] text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center justify-center transition-colors"
               >
                 Request a Service
               </AppLink>
@@ -99,7 +99,7 @@ export function ServicePageConnectAndRelated({
 
         <div>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
-            <h2 className="text-[20px] sm:text-[22px] font-extrabold text-[#002B5C] tracking-tight">
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#002B5C] leading-[1.28] tracking-tight">
               Explore Other Plumbing Services in Patna
             </h2>
             <AppLink
@@ -121,14 +121,14 @@ export function ServicePageConnectAndRelated({
                   className="bg-white border border-[#002B5C]/12 rounded-[14px] p-5 shadow-sm hover:-translate-y-0.5 hover:shadow-md hover:border-[#135CB8]/50 transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <h3 className="text-[15.5px] font-bold text-[#002B5C] leading-snug">
+                    <h3 className="text-[16px] sm:text-[17px] font-bold text-[#002B5C] leading-[1.3]">
                       {item.label}
                     </h3>
-                    <p className="mt-1.5 text-[13px] text-[#475569] leading-relaxed">
+                    <p className="mt-1.5 text-[14px] font-normal text-[#475569] leading-[1.55]">
                       {item.serviceDescription}
                     </p>
                   </div>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#135CB8]">
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#135CB8]">
                     <span>Explore Service</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>

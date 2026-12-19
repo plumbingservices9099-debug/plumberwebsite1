@@ -62,11 +62,11 @@ export function ServiceAreasSection() {
         >
           <h2
             id="service-areas-heading"
-            className="text-[28px] sm:text-[34px] lg:text-[38px] font-extrabold text-[#002B5C] tracking-tight"
+            className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight"
           >
             Our Service Areas in Patna
           </h2>
-          <p className="mt-3 text-[14.5px] sm:text-[15.5px] text-[#475569] leading-relaxed">
+          <p className="mt-3 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] text-[#475569] leading-[1.6]">
             FIXIT PLUMBER provides professional plumbing installation, repair and maintenance
             services across Patna and nearby areas.{' '}
             <AppLink

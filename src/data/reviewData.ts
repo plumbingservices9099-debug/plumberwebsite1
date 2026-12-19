@@ -10,9 +10,7 @@ export interface ReviewChipOption {
   phraseHi: string;
 }
 
-export const GOOGLE_REVIEW_URL = 'https://g.page/r/CVp7czNyD30rEBM/review';
-export const JUSTDIAL_REVIEW_URL =
-  'https://www.justdial.com/Patna/Fixit-Plumber-Beur/0612PX612-X612-261124175915-R6R5_BZDET/writereview?&utm_campaign=LBQR&utm_medium=referral&utm_source=QR_Code&via=scode';
+export { GOOGLE_REVIEW_URL, JUSTDIAL_REVIEW_URL } from './plumbingData';
 export const CHATGPT_ASSISTANT_URL = 'https://chatgpt.com/b/fixit-plumber';
 export const REVIEW_PAGE_WHATSAPP_LINK = 'https://wa.me/919507611252';
 

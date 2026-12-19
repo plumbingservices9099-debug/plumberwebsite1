@@ -83,10 +83,10 @@ export function ContactForm({ selectedService }: ContactFormProps) {
   return (
     <div className="bg-[#EEF2EB] border border-[#96A292] rounded-[18px] p-6 sm:p-8 shadow-sm">
       <div className="mb-6">
-        <h3 className="text-[22px] sm:text-[26px] font-extrabold text-[#002B5C] leading-snug tracking-tight">
+        <h3 className="text-[20px] sm:text-[22px] lg:text-[24px] font-bold text-[#002B5C] leading-[1.25] tracking-tight">
           Send a WhatsApp Message Request
         </h3>
-        <p className="mt-2 text-[13.5px] sm:text-[14.5px] text-[#374151] leading-relaxed">
+        <p className="mt-2 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] text-[#374151] leading-[1.58]">
           Need plumbing assistance? Fill out the form below and send your service request directly
           to FIXIT PLUMBER on WhatsApp.
         </p>
@@ -222,7 +222,7 @@ export function ContactForm({ selectedService }: ContactFormProps) {
 
         <button
           type="submit"
-          className="w-full bg-[#137A39] hover:bg-[#0E632D] text-white rounded-full py-3.5 px-6 text-[13.5px] font-semibold inline-flex items-center justify-center gap-2.5 shadow-sm transition-colors cursor-pointer"
+          className="w-full bg-[#137A39] hover:bg-[#0E632D] text-white rounded-full py-3.5 px-6 text-[13.5px] sm:text-[14px] font-semibold inline-flex items-center justify-center gap-2.5 shadow-sm transition-colors cursor-pointer"
         >
           <WhatsAppLogoIcon className="w-4 h-4 shrink-0" />
           <span>Send Request on WhatsApp</span>
