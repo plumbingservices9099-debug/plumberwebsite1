@@ -1,7 +1,11 @@
-import { Check, Home, RotateCw } from 'lucide-react';
+import { ArrowRight, Check, CloudRain, Home, RotateCw } from 'lucide-react';
 import {
+  DRAIN_DETAIL_CARDS,
+  DRAIN_SEWER_FAQS,
   DRAIN_SEWER_INTRO_PARAGRAPHS,
+  DRAIN_VS_SEWER_COMPARISON,
   DRAINAGE_INSTALLATION_DATA,
+  MONSOON_DRAINAGE_TIPS,
   SEWER_REPAIR_DATA,
   WHY_CHOOSE_DRAIN_SEWER_ITEMS,
   DrainSewerFeatureItem,
@@ -9,6 +13,7 @@ import {
 import { OptimizedImage } from '../components/OptimizedImage';
 import { AppLink } from '../components/AppLink';
 import { ROUTE_REGISTRY } from '../routes';
+import { ServiceFaqSection } from '../components/ServiceFaqSection';
 import {
   ServiceBreadcrumb,
   ServicePageConnectAndRelated,
@@ -185,6 +190,165 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
         </div>
       </section>
 
+      {/* 3b. Blocked Drain Clearing & Kitchen/Bathroom Drainage */}
+      <section className="bg-[#F6F9F4] border-y border-black/[0.04] py-14 sm:py-16 px-5 sm:px-8 lg:px-14">
+        <div className="max-w-[1320px] mx-auto">
+          <div className="text-center max-w-[760px] mx-auto">
+            <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
+              Drain Cleaning, Choke Clearing &amp; Household Drainage
+            </h2>
+            <p className="mt-3 text-[15px] font-[450] text-[#475569] leading-[1.6]">
+              From a choked kitchen sink or slow bathroom floor drain to damaged sewer outlets, we
+              focus on diagnosing the cause first and applying the right level of work.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+            {DRAIN_DETAIL_CARDS.map((card) => (
+              <article
+                key={card.id}
+                id={card.id}
+                className="bg-white rounded-[18px] p-6 sm:p-8 border border-[#E2E8F0] shadow-[0_6px_18px_rgba(15,23,42,0.04)] flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="text-[19px] lg:text-[21px] font-bold text-[#002B5C] leading-[1.28]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2.5 text-[14.5px] text-[#334155] leading-[1.6]">
+                    {card.summary}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-[14px] lg:text-[14.5px] text-[#374151] leading-[1.55]">
+                    {card.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#135CB8] shrink-0" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-5 pt-4 border-t border-black/[0.06]">
+                  <AppLink
+                    href={card.linkHref}
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#135CB8] hover:text-[#002B5C] transition-colors"
+                  >
+                    <span>{card.linkLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </AppLink>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Clear distinction: Routine Clearing vs Sewer Repair vs New Installation */}
+          <div className="mt-10 bg-white rounded-[18px] p-6 sm:p-8 border border-[#E2E8F0]">
+            <h3 className="text-[20px] sm:text-[22px] font-bold text-[#002B5C] text-center mb-6">
+              Routine Drain Clearing vs. Major Sewer Repair &amp; New Installation
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {DRAIN_VS_SEWER_COMPARISON.map((item) => (
+                <div
+                  key={item.id}
+                  className="bg-[#EBF2E7] rounded-[14px] p-5 border border-black/[0.04]"
+                >
+                  <span className="inline-block rounded-full bg-[#002B5C] text-white text-[12px] font-semibold px-3 py-1 mb-3">
+                    {item.badge}
+                  </span>
+                  <h4 className="text-[17px] font-bold text-[#002B5C] leading-[1.3] mb-2">
+                    {item.title}
+                  </h4>
+                  <p className="text-[13.5px] text-[#1E293B] leading-[1.55]">
+                    <span className="font-semibold">Typical need:</span> {item.bestFor}
+                  </p>
+                  <p className="mt-2 text-[13.5px] text-[#374151] leading-[1.55]">
+                    <span className="font-semibold">Scope:</span> {item.scope}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className="mt-7 text-center text-[14px] text-[#334155] leading-[1.6]">
+            Related bathroom fixtures:{' '}
+            <AppLink
+              href="/#service-wash-basin"
+              className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+            >
+              wash basin outlets
+            </AppLink>
+            ,{' '}
+            <AppLink
+              href="/#service-toilet-flush"
+              className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+            >
+              toilet &amp; flush tank services
+            </AppLink>{' '}
+            and{' '}
+            <AppLink
+              href="/#service-bathroom-fittings"
+              className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+            >
+              bathroom plumbing &amp; fittings
+            </AppLink>
+            .
+          </p>
+        </div>
+      </section>
+
+      {/* 3c. Monsoon Drainage Prevention for Patna Homes */}
+      <section className="bg-[#FEFFFB] py-14 px-5 sm:px-8 lg:px-14">
+        <div className="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <div className="bg-[#EBF2E7] rounded-[18px] p-6 sm:p-8 border border-black/[0.04]">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-10 h-10 rounded-full bg-[#002B5C] text-white inline-flex items-center justify-center shrink-0">
+                <CloudRain className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <h2 className="text-[20px] sm:text-[22px] font-bold text-[#002B5C] leading-[1.25]">
+                Common Monsoon Drainage Issues in Patna
+              </h2>
+            </div>
+            <ul className="space-y-2.5 text-[14px] lg:text-[14.5px] text-[#374151] leading-[1.55]">
+              {MONSOON_DRAINAGE_TIPS.commonIssues.map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#002B5C] shrink-0" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-white rounded-[18px] p-6 sm:p-8 border border-[#E2E8F0] shadow-sm">
+            <h2 className="text-[20px] sm:text-[22px] font-bold text-[#002B5C] leading-[1.25] mb-4">
+              Practical Monsoon Prevention Tips
+            </h2>
+            <ul className="space-y-2.5 text-[14px] lg:text-[14.5px] text-[#374151] leading-[1.55]">
+              {MONSOON_DRAINAGE_TIPS.preventionSteps.map((step) => (
+                <li key={step} className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#166534] mt-1 shrink-0" aria-hidden="true" />
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[13.5px] text-[#475569] leading-[1.55]">
+              Need basement water removal? Explore{' '}
+              <AppLink
+                href="/installation-replacement#sump-pump-installation"
+                className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+              >
+                sump pump installation
+              </AppLink>{' '}
+              or schedule a pre-monsoon{' '}
+              <AppLink
+                href={ROUTE_REGISTRY['maintenance-inspection'].path}
+                className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+              >
+                plumbing inspection
+              </AppLink>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 4. Why Choose FIXIT PLUMBER for Drain & Sewer Services? */}
       <section className="bg-[#FEFFFB] py-10 sm:py-14 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[980px] mx-auto bg-[#C3D2BA] rounded-[16px] px-6 sm:px-14 lg:px-20 py-12 sm:py-16">
@@ -217,8 +381,16 @@ export function DrainSewerPage(_props: DrainSewerPageProps) {
         </div>
       </section>
 
+      {/* 4b. Drain & Sewer FAQs */}
+      <ServiceFaqSection
+        idPrefix="ds"
+        heading="Drain & Sewer Services FAQs"
+        faqs={DRAIN_SEWER_FAQS}
+        backgroundClassName="bg-[#F6F9F4]"
+      />
+
       {/* 5. Need Drainage or Sewer Line Services in Patna? */}
-      <section className="bg-[#FEFFFB] pt-6 pb-20 sm:pb-32 lg:pb-40 px-5 sm:px-8 lg:px-14">
+      <section className="bg-[#FEFFFB] pt-14 pb-20 sm:pb-24 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1320px] mx-auto bg-[#EBF2E7] rounded-[24px] px-6 sm:px-14 lg:px-20 py-12 sm:py-16">
           <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#0F2306] leading-[1.18] tracking-tight text-center">
             Need Drainage or Sewer Line Services in

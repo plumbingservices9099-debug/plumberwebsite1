@@ -1,10 +1,15 @@
+import { ArrowRight, Building2, Check } from 'lucide-react';
 import {
-  MAINTENANCE_INTRO_PARAGRAPHS,
+  COMMERCIAL_MAINTENANCE_POINTS,
   MAINTENANCE_CARDS,
+  MAINTENANCE_DETAIL_CARDS,
+  MAINTENANCE_FAQS,
+  MAINTENANCE_INTRO_PARAGRAPHS,
 } from '../data/maintenanceData';
 import { AppLink } from '../components/AppLink';
 import { ROUTE_REGISTRY } from '../routes';
 import { OptimizedImage } from '../components/OptimizedImage';
+import { ServiceFaqSection } from '../components/ServiceFaqSection';
 import {
   ServiceBreadcrumb,
   ServicePageConnectAndRelated,
@@ -106,8 +111,97 @@ export function MaintenanceInspectionPage({
         </div>
       </section>
 
+      {/* 2b. Detailed Inspection & Preventive Maintenance Guide */}
+      <section className="bg-[#F6F9F4] border-y border-black/[0.04] mt-12 py-14 sm:py-16 px-5 sm:px-8 lg:px-14">
+        <div className="max-w-[1260px] mx-auto">
+          <div className="text-center max-w-[760px] mx-auto">
+            <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
+              What a Plumbing Inspection &amp; Preventive Check Covers
+            </h2>
+            <p className="mt-3 text-[15px] font-[450] text-[#475569] leading-[1.6]">
+              Whether you need a single home plumbing inspection in Patna or periodic preventive
+              checks for taps (nal), water tanks (tanki) and drains, early observation helps avoid
+              unexpected water damage.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+            {MAINTENANCE_DETAIL_CARDS.map((card) => (
+              <article
+                key={card.id}
+                id={card.id}
+                className="bg-white rounded-[18px] p-6 sm:p-8 border border-[#E2E8F0] shadow-[0_6px_18px_rgba(15,23,42,0.04)] flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="text-[19px] lg:text-[21px] font-bold text-[#002B5C] leading-[1.28]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2.5 text-[14.5px] text-[#334155] leading-[1.6]">
+                    {card.summary}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-[14px] lg:text-[14.5px] text-[#374151] leading-[1.55]">
+                    {card.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#135CB8] shrink-0" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-5 pt-4 border-t border-black/[0.06]">
+                  <AppLink
+                    href={card.linkHref}
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#135CB8] hover:text-[#002B5C] transition-colors"
+                  >
+                    <span>{card.linkLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </AppLink>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Commercial maintenance summary */}
+          <div className="mt-8 bg-white rounded-[18px] p-6 sm:p-8 border border-[#E2E8F0]">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="w-10 h-10 rounded-full bg-[#E6EFFB] text-[#002B5C] inline-flex items-center justify-center shrink-0">
+                <Building2 className="w-5 h-5" aria-hidden="true" />
+              </span>
+              <h3 className="text-[19px] sm:text-[21px] font-bold text-[#002B5C]">
+                Commercial Plumbing Maintenance in Patna
+              </h3>
+            </div>
+            <ul className="mt-3 space-y-2 text-[14px] lg:text-[14.5px] text-[#374151] leading-[1.55]">
+              {COMMERCIAL_MAINTENANCE_POINTS.map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#166534] mt-1 shrink-0" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-[13.5px] text-[#475569] leading-[1.55]">
+              Need urgent leak or overflow support right now? See our{' '}
+              <AppLink
+                href="/#service-emergency"
+                className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+              >
+                24/7 emergency plumbing services
+              </AppLink>{' '}
+              or{' '}
+              <AppLink
+                href="/#service-water-motor"
+                className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+              >
+                water motor &amp; pump services
+              </AppLink>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 3. Why Choose FIXIT PLUMBER for Plumbing Maintenance? */}
-      <section className="bg-white pt-10 pb-16 sm:pb-24 px-5 sm:px-8 lg:px-14">
+      <section className="bg-white pt-12 pb-14 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1260px] mx-auto bg-[#F1F7FC]">
           <div className="bg-[#D6E1D0] py-6 px-6 sm:px-10 text-center">
             <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
@@ -171,6 +265,14 @@ export function MaintenanceInspectionPage({
           </div>
         </div>
       </section>
+
+      {/* 4. Maintenance & Inspection FAQs */}
+      <ServiceFaqSection
+        idPrefix="pm"
+        heading="Plumbing Maintenance & Inspection FAQs"
+        faqs={MAINTENANCE_FAQS}
+        backgroundClassName="bg-[#EBF2E7]"
+      />
 
       <ServicePageConnectAndRelated currentPage="maintenance-inspection" showContactCtas={true} />
     </div>

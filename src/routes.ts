@@ -7,6 +7,9 @@ import {
   PLUMBING_SERVICES,
 } from './data/plumbingData';
 import { NEW_CONSTRUCTION_FAQS } from './data/newConstructionFaqs';
+import { INSTALLATION_FAQS } from './data/installationFaqs';
+import { DRAIN_SEWER_FAQS } from './data/drainSewerFaqs';
+import { MAINTENANCE_FAQS } from './data/maintenanceFaqs';
 
 export type PageRoute =
   | 'home'
@@ -57,7 +60,7 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
     shortLabel: 'Installation & Replacement',
     title: 'Installation & Replacement in Patna | FIXIT PLUMBER',
     description:
-      'Get water pipe installation and replacement, water heater, sump pump, and heat pump plumbing connections in Patna from FIXIT PLUMBER. Call +91 9507611252.',
+      'Water pipe installation, pipe leakage repair, geyser, water tank and pump connections in Patna, Bihar by FIXIT PLUMBER. Call +91 9507611252.',
     ogImage: '/images/ir-pipe-installation.jpg',
     ogImageAlt: 'Water pipe installation and replacement in Patna by FIXIT PLUMBER',
     ogImageWidth: 517,
@@ -74,7 +77,7 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
     shortLabel: 'Drain & Sewer Services',
     title: 'Drain & Sewer Services in Patna | FIXIT PLUMBER',
     description:
-      'Drainage system installation and sewer line repair or replacement for Patna homes by FIXIT PLUMBER, helping prevent leaks and blockages. Call +91 9507611252.',
+      'Drain cleaning, blocked sink and bathroom drainage clearing, drainage installation and sewer line repair in Patna by FIXIT PLUMBER. Call +91 9507611252.',
     ogImage: '/images/ds-drainage-installation.jpg',
     ogImageAlt: 'Drainage system installation and sewer line repair in Patna by FIXIT PLUMBER',
     ogImageWidth: 756,
@@ -108,7 +111,7 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
     shortLabel: 'Plumbing Maintenance & Inspection',
     title: 'Maintenance & Inspection in Patna | FIXIT PLUMBER',
     description:
-      'Annual plumbing checkups, preventive plans, seasonal inspections, and commercial maintenance in Patna by FIXIT PLUMBER. Call +91 9507611252.',
+      'Home plumbing inspection, leakage checks, preventive maintenance, seasonal tank and drain care in Patna by FIXIT PLUMBER. Call +91 9507611252.',
     ogImage: '/images/pm-annual-checkup.jpg',
     ogImageAlt: 'Plumbing maintenance and inspection services in Patna by FIXIT PLUMBER',
     ogImageWidth: 554,
@@ -302,10 +305,21 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
       });
     }
 
-    if (route.key === 'new-construction') {
+    const routeFaqs =
+      route.key === 'new-construction'
+        ? NEW_CONSTRUCTION_FAQS
+        : route.key === 'installation-replacement'
+          ? INSTALLATION_FAQS
+          : route.key === 'drain-sewer'
+            ? DRAIN_SEWER_FAQS
+            : route.key === 'maintenance-inspection'
+              ? MAINTENANCE_FAQS
+              : null;
+
+    if (routeFaqs) {
       graph.push({
         '@type': 'FAQPage',
-        mainEntity: NEW_CONSTRUCTION_FAQS.map((item) => ({
+        mainEntity: routeFaqs.map((item) => ({
           '@type': 'Question',
           name: item.question,
           acceptedAnswer: {

@@ -7,9 +7,14 @@ import {
   Shield,
   Phone,
   Check,
+  ArrowRight,
+  Layers,
 } from 'lucide-react';
 import {
   INSTALLATION_SERVICES,
+  INSTALLATION_DETAIL_CARDS,
+  INSTALLATION_PIPE_MATERIALS,
+  INSTALLATION_FAQS,
   EXPERT_TIPS,
   EXPERT_APPROACH_CARDS,
   SERVICE_APPROACH_STEPS,
@@ -21,6 +26,7 @@ import { BUSINESS_PHONE_TEL, BUSINESS_WHATSAPP_LINK } from '../data/plumbingData
 import { ROUTE_REGISTRY } from '../routes';
 import { AppLink } from '../components/AppLink';
 import { OptimizedImage } from '../components/OptimizedImage';
+import { ServiceFaqSection } from '../components/ServiceFaqSection';
 import {
   ServiceBreadcrumb,
   ServicePageConnectAndRelated,
@@ -153,8 +159,127 @@ export function InstallationReplacementPage({
         </div>
       </section>
 
+      {/* 2b. Detailed Coverage: Water Pipes, Geyser, Water Tank (Tanki) & Leak Repair */}
+      <section className="bg-[#F6F9F4] border-y border-black/[0.04] mt-12 py-14 sm:py-16 px-5 sm:px-8 lg:px-14">
+        <div className="max-w-[1160px] mx-auto">
+          <div className="text-center max-w-[740px] mx-auto">
+            <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
+              Detailed Installation &amp; Replacement Coverage
+            </h2>
+            <p className="mt-3 text-[15px] font-[450] text-[#475569] leading-[1.6]">
+              From a single leaking joint or nal fitting to geyser plumbing and rooftop water tank
+              (tanki) lines, our plumber mistri team handles everyday residential pipe fitting across
+              Patna, Bihar.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7">
+            {INSTALLATION_DETAIL_CARDS.map((card) => (
+              <article
+                key={card.id}
+                id={card.id}
+                className="bg-white rounded-[18px] p-6 sm:p-8 border border-[#E2E8F0] shadow-[0_6px_18px_rgba(15,23,42,0.04)] flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="text-[19px] lg:text-[21px] font-bold text-[#002B5C] leading-[1.28]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2.5 text-[14.5px] font-normal text-[#334155] leading-[1.6]">
+                    {card.summary}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-[14px] lg:text-[14.5px] text-[#374151] leading-[1.55]">
+                    {card.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2.5">
+                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#135CB8] shrink-0" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-5 pt-4 border-t border-black/[0.06]">
+                  <AppLink
+                    href={card.linkHref}
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#135CB8] hover:text-[#002B5C] transition-colors"
+                  >
+                    <span>{card.linkLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </AppLink>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-8 text-center text-[14px] text-[#334155] leading-[1.6] max-w-[780px] mx-auto">
+            Also connecting domestic supply pumps or bathroom fixtures? See{' '}
+            <AppLink
+              href="/#service-water-motor"
+              className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+            >
+              water motor &amp; pump services
+            </AppLink>
+            ,{' '}
+            <AppLink
+              href="/#service-new-pipeline"
+              className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+            >
+              new water pipeline installation
+            </AppLink>{' '}
+            and{' '}
+            <AppLink
+              href="/#service-tap-faucet"
+              className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+            >
+              tap &amp; faucet repair
+            </AppLink>
+            .
+          </p>
+        </div>
+      </section>
+
+      {/* 2c. Pipe Materials: CPVC, UPVC, PVC & GI */}
+      <section className="bg-white pt-14 pb-6 px-5 sm:px-8 lg:px-14">
+        <div className="max-w-[1160px] mx-auto">
+          <div className="text-center max-w-[740px] mx-auto">
+            <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
+              Pipe Materials for Home Installations
+            </h2>
+            <p className="mt-3 text-[15px] font-[450] text-[#475569] leading-[1.6]">
+              Different lines carry hot water, cold supply or drainage. We install CPVC, UPVC, PVC
+              and GI pipes matched to the practical demands of each residential connection.
+            </p>
+          </div>
+
+          <div className="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {INSTALLATION_PIPE_MATERIALS.map((pipe) => (
+              <div
+                key={pipe.code}
+                className="bg-[#EBF2E7] rounded-[16px] p-6 border border-black/[0.04] flex flex-col"
+              >
+                <div className="inline-flex items-center gap-2 mb-2.5">
+                  <span className="w-8 h-8 rounded-full bg-[#002B5C] text-white inline-flex items-center justify-center shrink-0">
+                    <Layers className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-[19px] font-extrabold text-[#002B5C] tracking-tight">
+                    {pipe.code}
+                  </h3>
+                </div>
+                <p className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#14532D] mb-2">
+                  {pipe.fullName}
+                </p>
+                <p className="text-[14px] font-medium text-[#1E293B] leading-[1.55]">
+                  {pipe.useCase}
+                </p>
+                <p className="mt-2.5 text-[13.5px] text-[#374151] leading-[1.55]">
+                  {pipe.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 3. Helpful Plumbing Tips & Expert Advice */}
-      <section className="bg-white pt-16 pb-14 px-5 sm:px-8 lg:px-14">
+      <section className="bg-white pt-14 pb-14 px-5 sm:px-8 lg:px-14">
         <div className="max-w-[1160px] mx-auto">
           <div className="text-center">
             <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#135CB8]">
@@ -323,6 +448,14 @@ export function InstallationReplacementPage({
           </div>
         </div>
       </section>
+
+      {/* 6b. Frequently Asked Questions */}
+      <ServiceFaqSection
+        idPrefix="ir"
+        heading="Installation & Replacement FAQs"
+        faqs={INSTALLATION_FAQS}
+        backgroundClassName="bg-[#EBF2E7]"
+      />
 
       {/* 7. Need Plumbing Installation or Replacement in Patna? CTA Banner */}
       <section className="bg-[#5C6B55] py-16 px-5 sm:px-8 lg:px-14 text-center">

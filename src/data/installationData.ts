@@ -58,18 +58,18 @@ export const INSTALLATION_SERVICES: InstallationServiceSection[] = [
     image: '/images/ir-water-heater.jpg',
     imageAlt: 'Technician connecting braided steel inlet and outlet pipes under a wall-mounted digital water heater',
     paragraphs: [
-      'A properly installed water heater helps provide convenient hot water for everyday household needs. FIXIT PLUMBER offers water heater installation and replacement assistance, with attention to plumbing connections and the requirements of your space.',
-      'Whether you are installing a new water heater or replacing an existing unit, proper inlet and outlet connections are important for dependable operation.',
+      'A properly installed geyser helps provide convenient hot water for everyday household needs. FIXIT PLUMBER provides geyser installation and replacement, focusing on secure water inlet and outlet plumbing connections and the requirements of your space.',
+      'Whether you are installing a new geyser or replacing an existing unit, proper inlet and outlet plumbing connections are important for dependable operation. FIXIT PLUMBER handles plumbing work only—we do not provide electrical wiring, MCB installation, electrical circuit work, electrical socket work, or AC installation, repair or servicing. Any electrical work must be handled by a separate qualified electrician.',
     ],
     bullets: [
-      'Water heater plumbing connections',
-      'Installation and replacement assistance',
-      'Proper inlet and outlet pipe fitting',
-      'Careful checking of water connections',
+      'Geyser installation and replacement (plumbing scope)',
+      'Water inlet and outlet pipe fitting',
+      'Angle-valve and braided connector hose connections',
+      'Careful checking of water connections for visible leakage',
       'Neat and organised installation',
     ],
     caption:
-      'Water heater installation and replacement, including water connections and related plumbing work.',
+      'Geyser installation and replacement, including water inlet and outlet plumbing connections (electrical work must be handled by a separate qualified electrician).',
   },
   {
     id: 'sump-pump-installation',
@@ -191,25 +191,144 @@ export const INSTALLATION_PROCESS_STEPS: InstallationProcessStep[] = [
   {
     number: '01',
     icon: 'phone',
-    title: 'Contact Us',
-    description: 'The customer contacts FIXIT PLUMBER.',
+    title: 'Initial Discussion',
+    description:
+      'Call or WhatsApp FIXIT PLUMBER to describe the pipe fitting, leakage, geyser, water tank (tanki) or pump connection work you need in Patna.',
   },
   {
     number: '02',
     icon: 'search',
-    title: 'Problem Inspection',
-    description: 'Understand the installation or replacement requirement.',
+    title: 'Site Inspection Where Required',
+    description:
+      'We inspect the existing pipeline, fittings, wall space or tank layout when needed to understand site conditions accurately.',
   },
   {
     number: '03',
     icon: 'wrench',
-    title: 'Installation & Replacement',
-    description: 'Carry out the agreed plumbing work.',
+    title: 'Material & Work-Scope Discussion',
+    description:
+      'Before work starts, we discuss suitable pipe options (such as GI, CPVC, UPVC or PVC), fittings and the agreed plumbing scope.',
   },
   {
     number: '04',
+    icon: 'wrench',
+    title: 'Installation or Replacement',
+    description:
+      'Pipes, valves, geyser connectors, tank lines or pumps are fitted neatly with proper alignment and secure joints.',
+  },
+  {
+    number: '05',
     icon: 'check',
-    title: 'Final Inspection',
-    description: 'Check the completed work and connections.',
+    title: 'Final Water-Flow & Leakage Checks',
+    description:
+      'After fitting, connections are checked for visible leakage and steady water flow. Formal pressure-gauge or pump testing can also be arranged where job requirements call for it.',
   },
 ];
+
+export interface InstallationDetailCard {
+  id: string;
+  title: string;
+  summary: string;
+  points: string[];
+  linkLabel: string;
+  linkHref: string;
+}
+
+export const INSTALLATION_DETAIL_CARDS: InstallationDetailCard[] = [
+  {
+    id: 'water-pipe-details',
+    title: 'Water Pipe Installation & Replacement',
+    summary:
+      'Whether laying a new residential supply line or replacing corroded, leaking pipes, proper pipe sizing and neatly fitted joints keep daily water supply dependable in Patna homes.',
+    points: [
+      'New cold and hot water pipelines for extensions, floors and utility areas',
+      'Targeted replacement of cracked, leaking or rusted supply-line sections',
+      'Secure jointing, valve placement and clean wall-point alignment for taps (nal)',
+      'Careful checking of existing risers and transitions to reduce future joint seepage',
+    ],
+    linkLabel: 'View Water Pipe Repair & Replacement',
+    linkHref: '/#service-water-pipe',
+  },
+  {
+    id: 'geyser-connection-details',
+    title: 'Geyser & Water Heater Connections',
+    summary:
+      'Reliable geyser installation in Patna depends on leak-free inlet and outlet plumbing, secure mounting and accessible shutoff valves for safe everyday hot-water use.',
+    points: [
+      'Cold-water inlet and hot-water outlet pipe fitting with braided connector hoses',
+      'Angle-valve installation so the geyser can be isolated easily during servicing',
+      'Leakage checks across wall unions, washers and threaded inlet/outlet connections',
+      'Plumbing scope only—electrical wiring, MCB installation, electrical circuit work, electrical socket work, and AC installation, repair or servicing are not provided; electrical work must be handled by a separate qualified electrician',
+    ],
+    linkLabel: 'View Geyser & Water Heater Services',
+    linkHref: '/#service-geyser',
+  },
+  {
+    id: 'water-tank-details',
+    title: 'Water Tank (Tanki) Installation & Connections',
+    summary:
+      'Proper rooftop tanki connections prevent overflow wastage, low outlet pressure and dampness on terrace slabs.',
+    points: [
+      'Overhead water tank inlet line connections from domestic water motors or risers',
+      'Outlet distribution lines connected cleanly to bathroom and kitchen supply headers',
+      'Overflow pipe routing and accessible gate/ball valves for tank cleaning and isolation',
+      'Water-flow and joint leakage checks across tank nipples, unions and flanges',
+    ],
+    linkLabel: 'View Water Tank Installation & Connection',
+    linkHref: '/#service-water-tank',
+  },
+  {
+    id: 'leak-fitting-details',
+    title: 'Pipe Leakage Repair & Fitting Replacement',
+    summary:
+      'Small dripping joints, worn tap cartridges and loose connectors waste water and can cause wall dampness over time. Prompt fitting replacement helps protect surrounding finishes.',
+    points: [
+      'Repairing visible pipe leakage at joints, elbows, unions and wall couplings',
+      'Replacing dripping taps (nal), angle valves, flexible hoses and shower connections',
+      'Aligning wash basin, sink and toilet inlet connectors for steady, drip-free supply',
+      'Advising when repeated leaks indicate a section needs pipeline replacement instead of patching',
+    ],
+    linkLabel: 'View Leak Detection & Repair',
+    linkHref: '/#service-leak-detection',
+  },
+];
+
+export interface InstallationPipeMaterial {
+  code: string;
+  fullName: string;
+  useCase: string;
+  detail: string;
+}
+
+export const INSTALLATION_PIPE_MATERIALS: InstallationPipeMaterial[] = [
+  {
+    code: 'CPVC',
+    fullName: 'Chlorinated Polyvinyl Chloride',
+    useCase: 'Hot and cold potable water lines, geyser points and concealed bathroom or kitchen supply.',
+    detail:
+      'Handles typical residential hot-water temperatures well and resists internal scaling and corrosion.',
+  },
+  {
+    code: 'UPVC',
+    fullName: 'Unplasticized Polyvinyl Chloride',
+    useCase: 'Cold-water distribution lines, rooftop tanki risers, headers and outdoor cold supply.',
+    detail:
+      'A practical choice for cold-water piping where hot water is not carried; shield exposed outdoor sections from harsh sunlight where needed.',
+  },
+  {
+    code: 'PVC',
+    fullName: 'Polyvinyl Chloride',
+    useCase: 'Drainage, wastewater, kitchen sink outlets, floor traps and rainwater discharge pipes.',
+    detail:
+      'Designed for non-pressurized drainage rather than drinking-water supply, installed with consistent downward slope.',
+  },
+  {
+    code: 'GI',
+    fullName: 'Galvanized Iron',
+    useCase: 'Exposed high-impact lines, threaded mechanical transitions and matching existing GI systems.',
+    detail:
+      'FIXIT PLUMBER installs GI pipes where required alongside modern CPVC, UPVC and PVC systems, and also replaces corroded legacy GI lines.',
+  },
+];
+
+export { INSTALLATION_FAQS, type ServiceFaqItem } from './installationFaqs';

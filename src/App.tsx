@@ -1210,7 +1210,7 @@ export default function App({
                   className="inline-flex items-center gap-2 py-1 hover:text-white transition-colors"
                 >
                   <span className="w-1 h-1 rounded-full bg-white/70 shrink-0" />
-                  <span>Maintenance &amp; Inspection Program</span>
+                  <span>Maintenance &amp; Inspection</span>
                 </AppLink>
               </li>
             </ul>

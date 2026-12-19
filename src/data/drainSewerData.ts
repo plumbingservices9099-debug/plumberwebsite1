@@ -88,3 +88,90 @@ export const WHY_CHOOSE_DRAIN_SEWER_ITEMS: DrainSewerFeatureItem[] = [
       'From new drainage connections to sewer pipeline replacement, we provide dependable solutions tailored to residential needs.',
   },
 ];
+
+export interface DrainDetailCard {
+  id: string;
+  title: string;
+  summary: string;
+  points: string[];
+  linkLabel: string;
+  linkHref: string;
+}
+
+export const DRAIN_DETAIL_CARDS: DrainDetailCard[] = [
+  {
+    id: 'blocked-drain-clearing',
+    title: 'Blocked Drain & Choke Clearing',
+    summary:
+      'Slow-draining sinks, standing bathroom water and gurgling outlets usually signal a blockage somewhere along the trap or branch line.',
+    points: [
+      'Common causes include cooking grease, food scraps, hair, soap scum and fine silt',
+      'Inspecting the floor trap, bottle trap or cleanout first before clearing the choke',
+      'Suitable mechanical or manual clearing methods chosen to protect pipe joints',
+      'Practical advice on preventing repeated buildup in busy household drains',
+    ],
+    linkLabel: 'View Drainage & Blockage Cleaning',
+    linkHref: '/#service-drainage',
+  },
+  {
+    id: 'kitchen-bathroom-drainage',
+    title: 'Kitchen & Bathroom Drainage Connections',
+    summary:
+      'Clean drainage connections behind kitchen counters and beneath bathroom floors keep odours, dampness and overflow away from living spaces.',
+    points: [
+      'Kitchen sink waste pipes, couplings and bottle traps aligned cleanly with floor outlets',
+      'Wash basin drain traps and wall outlets fitted to reduce under-sink seepage',
+      'Bathroom floor drain grates, traps and connecting pipes checked for proper runoff',
+      'Repairing loose or leaking waste joints that cause dampness under counters or tiles',
+    ],
+    linkLabel: 'View Kitchen Plumbing & Sink Services',
+    linkHref: '/#service-kitchen-sink',
+  },
+];
+
+export const DRAIN_VS_SEWER_COMPARISON = [
+  {
+    id: 'routine',
+    badge: 'Routine Clearing',
+    title: 'Blocked Drain Cleaning',
+    bestFor:
+      'Localized chokes in kitchen sinks, washbasins, shower traps or short bathroom outlet pipes.',
+    scope:
+      'Clearing trapped debris, grease or hair from accessible traps and branch lines without altering the main pipeline.',
+  },
+  {
+    id: 'major',
+    badge: 'Structural Repair',
+    title: 'Sewer Line Repair & Replacement',
+    bestFor:
+      'Damaged, leaking, sagging or severely restricted main sewer pipes and outdoor chamber connections.',
+    scope:
+      'Assessing pipeline condition, repairing or replacing damaged sections, resealing connections and checking wastewater flow.',
+  },
+  {
+    id: 'new',
+    badge: 'New Layout',
+    title: 'Drainage Pipeline Installation',
+    bestFor:
+      'New homes, floor additions, bathroom or kitchen renovations, and redirecting poorly sloped drain runs.',
+    scope:
+      'Installing new drainage pipes (commonly PVC) with proper downward slope, accessible traps, secure joints and flow checks.',
+  },
+];
+
+export const MONSOON_DRAINAGE_TIPS = {
+  commonIssues: [
+    'Waterlogging outside main drain outlets reducing downward flow from ground-floor bathrooms',
+    'Terrace rainwater pipes choked with leaves, dust and construction debris',
+    'Silt entering outdoor chambers and slowing connected kitchen or bathroom lines',
+    'Unpleasant odours or water rising from floor traps during heavy rainstorms',
+  ],
+  preventionSteps: [
+    'Clear leaves and grit from rooftop rainwater outlets, balconies and floor-trap grates before the rains begin',
+    'Watch for warning signs early—slow runoff, bubbling sounds after flushing or dampness near outdoor pipes',
+    'Avoid pouring cooking oil, tea leaves or solid waste down kitchen sinks throughout the year',
+    'Check accessible drain joints, chamber covers and low-lying sump pump arrangements ahead of peak monsoon',
+  ],
+};
+
+export { DRAIN_SEWER_FAQS, type ServiceFaqItem } from './drainSewerFaqs';
