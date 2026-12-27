@@ -11,7 +11,8 @@ export type SubpageRoute =
   | 'drain-sewer'
   | 'new-construction'
   | 'maintenance-inspection'
-  | 'review';
+  | 'review'
+  | 'privacy-policy';
 
 export interface SubpagePropsMap {
   'installation-replacement': {
@@ -26,6 +27,7 @@ export interface SubpagePropsMap {
     onActionClick?: (mode: 'call' | 'whatsapp' | 'request') => void;
   };
   review: Record<string, never>;
+  'privacy-policy': Record<string, never>;
 }
 
 export type SubpageComponentMap = {
@@ -50,6 +52,8 @@ const SUBPAGE_LOADERS: {
       (mod) => mod.MaintenanceInspectionPage
     ),
   review: () => import('./pages/ReviewPage').then((mod) => mod.ReviewPage),
+  'privacy-policy': () =>
+    import('./pages/PrivacyPolicyPage').then((mod) => mod.PrivacyPolicyPage),
 };
 
 const loadedSubpages: SubpageComponentMap = {};
@@ -66,7 +70,8 @@ export function isSubpageRoute(route: PageRoute): route is SubpageRoute {
     route === 'drain-sewer' ||
     route === 'new-construction' ||
     route === 'maintenance-inspection' ||
-    route === 'review'
+    route === 'review' ||
+    route === 'privacy-policy'
   );
 }
 
@@ -121,15 +126,18 @@ export function loadSubpage<K extends SubpageRoute>(
 export function resolveSubpageRouteFromHref(rawHref: string): SubpageRoute | null {
   if (!rawHref) return null;
   const trimmed = rawHref.trim();
+  const lower = trimmed.toLowerCase();
   if (
     !trimmed ||
-    trimmed.startsWith('#') && !LEGACY_HASH_TO_PATH[trimmed] ||
-    trimmed.startsWith('http://') ||
-    trimmed.startsWith('https://') ||
+    (trimmed.startsWith('#') && !LEGACY_HASH_TO_PATH[trimmed]) ||
+    lower.startsWith('http://') ||
+    lower.startsWith('https://') ||
     trimmed.startsWith('//') ||
-    trimmed.startsWith('tel:') ||
-    trimmed.startsWith('mailto:') ||
-    trimmed.startsWith('javascript:')
+    lower.startsWith('tel:') ||
+    lower.startsWith('mailto:') ||
+    lower.startsWith('javascript:') ||
+    lower.startsWith('data:') ||
+    lower.startsWith('vbscript:')
   ) {
     if (trimmed.startsWith('#') && LEGACY_HASH_TO_PATH[trimmed]) {
       const legacyRoute = getRouteByPathname(LEGACY_HASH_TO_PATH[trimmed]);
@@ -176,7 +184,17 @@ export function prefetchSubpageForHref(rawHref: string): void {
 export function attemptChunkRecoveryReload(targetUrl: string): boolean {
   if (typeof window === 'undefined') return false;
 
-  const normalizedTarget = targetUrl || window.location.href;
+  let normalizedTarget = targetUrl || window.location.href;
+  try {
+    const resolved = new URL(normalizedTarget, window.location.origin);
+    if (resolved.origin !== window.location.origin) {
+      normalizedTarget = window.location.href;
+    } else {
+      normalizedTarget = `${resolved.pathname}${resolved.search}${resolved.hash}`;
+    }
+  } catch {
+    normalizedTarget = window.location.href;
+  }
   const now = Date.now();
 
   try {

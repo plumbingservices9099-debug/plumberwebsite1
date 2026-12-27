@@ -15,11 +15,15 @@ function prerenderPreviewPlugin(): Plugin {
         if (path.extname(urlPath)) return next();
 
         const cleanPath = urlPath.replace(/^\/+|\/+$/g, '');
-        const candidateHtml = cleanPath
-          ? path.join(distDir, cleanPath, 'index.html')
-          : path.join(distDir, 'index.html');
+        const candidateHtml = path.resolve(
+          distDir,
+          cleanPath ? path.join(cleanPath, 'index.html') : 'index.html'
+        );
 
-        if (fs.existsSync(candidateHtml)) {
+        if (
+          candidateHtml.startsWith(distDir + path.sep) &&
+          fs.existsSync(candidateHtml)
+        ) {
           res.statusCode = 200;
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           res.end(fs.readFileSync(candidateHtml, 'utf-8'));

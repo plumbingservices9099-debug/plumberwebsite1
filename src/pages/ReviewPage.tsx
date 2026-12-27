@@ -146,8 +146,9 @@ function copyTextReliably(text: string, restoreFocusTo?: HTMLElement | null): bo
   }
 
   if (typeof document === 'undefined') return false;
+  let textarea: HTMLTextAreaElement | null = null;
   try {
-    const textarea = document.createElement('textarea');
+    textarea = document.createElement('textarea');
     textarea.value = text;
     textarea.setAttribute('readonly', '');
     textarea.style.position = 'fixed';
@@ -160,13 +161,16 @@ function copyTextReliably(text: string, restoreFocusTo?: HTMLElement | null): bo
     textarea.select();
     textarea.setSelectionRange(0, text.length);
     const ok = document.execCommand('copy');
-    document.body.removeChild(textarea);
-    if (restoreFocusTo && typeof restoreFocusTo.focus === 'function') {
-      restoreFocusTo.focus({ preventScroll: true });
-    }
     return ok;
   } catch {
     return false;
+  } finally {
+    if (textarea && textarea.parentNode) {
+      textarea.parentNode.removeChild(textarea);
+    }
+    if (restoreFocusTo && typeof restoreFocusTo.focus === 'function') {
+      restoreFocusTo.focus({ preventScroll: true });
+    }
   }
 }
 
@@ -362,12 +366,25 @@ export function ReviewPage() {
     }, 1500);
   };
 
+  const isSafeExternalOrTelUrl = (rawUrl: string): boolean => {
+    try {
+      const parsed = new URL(rawUrl);
+      return parsed.protocol === 'https:' || parsed.protocol === 'tel:';
+    } catch {
+      return false;
+    }
+  };
+
   const scheduleDelayedNavigation = (
     e: MouseEvent<HTMLAnchorElement>,
     url: string,
     openInNewTab: boolean
   ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    if (!isSafeExternalOrTelUrl(url)) {
+      e.preventDefault();
       return;
     }
     e.preventDefault();
@@ -832,6 +849,7 @@ export function ReviewPage() {
                   id="review-draft-textarea"
                   name="reviewDraft"
                   rows={4}
+                  maxLength={2000}
                   value={reviewText}
                   onChange={(e) => {
                     userTouchedRef.current = true;

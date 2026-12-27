@@ -378,6 +378,7 @@ export default function App({
   const NewConstructionPageComponent = resolvedPages['new-construction'];
   const MaintenancePageComponent = resolvedPages['maintenance-inspection'];
   const ReviewPageComponent = resolvedPages.review;
+  const PrivacyPolicyPageComponent = resolvedPages['privacy-policy'];
 
   const isMissingSubpageChunk =
     isSubpageRoute(currentPage) && !resolvedPages[currentPage];
@@ -463,6 +464,8 @@ export default function App({
           <MaintenancePageComponent onActionClick={(mode) => handleActionClick(mode)} />
         ) : currentPage === 'review' && ReviewPageComponent ? (
           <ReviewPageComponent />
+        ) : currentPage === 'privacy-policy' && PrivacyPolicyPageComponent ? (
+          <PrivacyPolicyPageComponent />
         ) : currentPage === 'not-found' ? (
           <section className="bg-[#EBF2E7] py-20 px-5 sm:px-8 lg:px-14">
             <div className="max-w-[760px] mx-auto bg-white rounded-[20px] p-8 sm:p-12 text-center shadow-sm border border-black/5">
@@ -1341,6 +1344,16 @@ export default function App({
                   <span>Maintenance &amp; Inspection</span>
                 </AppLink>
               </li>
+              <li>
+                <AppLink
+                  href={ROUTE_REGISTRY['privacy-policy'].path}
+                  aria-current={currentPage === 'privacy-policy' ? 'page' : undefined}
+                  className="inline-flex items-center gap-2 py-1 hover:text-white transition-colors"
+                >
+                  <span className="w-1 h-1 rounded-full bg-white/70 shrink-0" />
+                  <span>Privacy Policy</span>
+                </AppLink>
+              </li>
             </ul>
           </div>
 
@@ -1413,13 +1426,22 @@ export default function App({
           {/* Copyright & Back to Top */}
           <div className="border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12.5px] text-white/75">
             <p>&copy; 2026 FIXIT PLUMBER. All Rights Reserved.</p>
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: getScrollBehavior() })}
-              className="py-1.5 px-2 hover:text-white transition-colors cursor-pointer"
-            >
-              Back to Top ↑
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              <AppLink
+                href={ROUTE_REGISTRY['privacy-policy'].path}
+                aria-current={currentPage === 'privacy-policy' ? 'page' : undefined}
+                className="py-1.5 px-1 hover:text-white underline-offset-4 hover:underline transition-colors"
+              >
+                Privacy Policy
+              </AppLink>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: getScrollBehavior() })}
+                className="py-1.5 px-2 hover:text-white transition-colors cursor-pointer"
+              >
+                Back to Top ↑
+              </button>
+            </div>
           </div>
         </div>
       </footer>

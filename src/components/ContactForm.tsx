@@ -70,9 +70,9 @@ export function ContactForm({ selectedService }: ContactFormProps) {
     }
 
     const digitsOnly = trimmedMobile.replace(/\D/g, '');
-    if (digitsOnly.length < 10) {
+    if (digitsOnly.length < 10 || digitsOnly.length > 15) {
       setInvalidFields({ mobileNumber: true });
-      setError('Please enter a valid 10-digit mobile number.');
+      setError('Please enter a valid mobile number (10 to 15 digits).');
       setLastWhatsAppUrl('');
       if (typeof document !== 'undefined') {
         document.getElementById('mobileNumber')?.focus();
@@ -100,6 +100,11 @@ export function ContactForm({ selectedService }: ContactFormProps) {
     ].join('\n');
 
     const whatsappUrl = `${BUSINESS_WHATSAPP_URL}?text=${encodeURIComponent(formattedMessage)}`;
+    if (!whatsappUrl.startsWith('https://wa.me/')) {
+      setError('Unable to prepare the WhatsApp request link. Please call us directly.');
+      setLastWhatsAppUrl('');
+      return;
+    }
     setLastWhatsAppUrl(whatsappUrl);
 
     const anchor = document.createElement('a');
@@ -146,6 +151,7 @@ export function ContactForm({ selectedService }: ContactFormProps) {
             name="fullName"
             type="text"
             autoComplete="name"
+            maxLength={100}
             required
             aria-required="true"
             aria-invalid={invalidFields.fullName ? 'true' : undefined}
@@ -176,6 +182,7 @@ export function ContactForm({ selectedService }: ContactFormProps) {
               type="tel"
               inputMode="tel"
               autoComplete="tel-national"
+              maxLength={20}
               required
               aria-required="true"
               aria-invalid={invalidFields.mobileNumber ? 'true' : undefined}
@@ -254,6 +261,7 @@ export function ContactForm({ selectedService }: ContactFormProps) {
             name="customerLocation"
             type="text"
             autoComplete="address-level2"
+            maxLength={150}
             required
             aria-required="true"
             aria-invalid={invalidFields.customerLocation ? 'true' : undefined}
@@ -287,6 +295,7 @@ export function ContactForm({ selectedService }: ContactFormProps) {
           <textarea
             id="problemDescription"
             name="problemDescription"
+            maxLength={1500}
             required
             aria-required="true"
             aria-invalid={invalidFields.problemDescription ? 'true' : undefined}

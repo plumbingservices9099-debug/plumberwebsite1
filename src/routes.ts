@@ -19,6 +19,7 @@ export type PageRoute =
   | 'new-construction'
   | 'maintenance-inspection'
   | 'review'
+  | 'privacy-policy'
   | 'not-found';
 
 export interface RouteMeta {
@@ -136,6 +137,20 @@ export const ROUTE_REGISTRY: Record<PageRoute, RouteMeta> = {
     ogImageHeight: 983,
     robots: 'index, follow',
   },
+  'privacy-policy': {
+    key: 'privacy-policy',
+    path: '/privacy-policy',
+    label: 'Privacy Policy',
+    shortLabel: 'Privacy Policy',
+    title: 'Privacy Policy | FIXIT PLUMBER',
+    description:
+      'Learn how FIXIT PLUMBER handles contact form details, WhatsApp communication, review drafts, browser session storage, and external links on fixitplumber.in.',
+    ogImage: '/images/hero-bg.jpg',
+    ogImageAlt: 'FIXIT PLUMBER privacy policy for Patna plumbing services',
+    ogImageWidth: 1800,
+    ogImageHeight: 983,
+    robots: 'index, follow',
+  },
   'not-found': {
     key: 'not-found',
     path: '/404',
@@ -159,6 +174,7 @@ export const INDEXABLE_ROUTES: RouteMeta[] = [
   ROUTE_REGISTRY['new-construction'],
   ROUTE_REGISTRY['maintenance-inspection'],
   ROUTE_REGISTRY.review,
+  ROUTE_REGISTRY['privacy-policy'],
 ];
 
 export const LEGACY_HASH_TO_PATH: Record<string, string> = {
@@ -170,7 +186,7 @@ export const LEGACY_HASH_TO_PATH: Record<string, string> = {
 
 export function normalizePathname(rawPathname: string): string {
   const pathOnly = rawPathname.split('?')[0].split('#')[0];
-  let cleaned = pathOnly.replace(/\/index\.html$/i, '/');
+  let cleaned = pathOnly.replace(/\/index\.html$/i, '/').replace(/^\/+/, '/');
   if (cleaned.length > 1 && cleaned.endsWith('/')) {
     cleaned = cleaned.slice(0, -1);
   }
@@ -198,6 +214,7 @@ export function resolveProductionSiteUrl(rawSiteUrl?: string): string {
     const parsed = new URL(trimmed);
     const host = parsed.hostname.toLowerCase();
     if (
+      parsed.protocol !== 'https:' ||
       host.endsWith('.run.app') ||
       host === 'localhost' ||
       host === '127.0.0.1' ||
@@ -216,7 +233,7 @@ export function buildAbsoluteOrPathUrl(siteUrl: string, path: string): string {
 }
 
 export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): string {
-  if (route.key === 'not-found') {
+  if (route.key === 'not-found' || route.key === 'privacy-policy') {
     return '';
   }
 
@@ -383,5 +400,5 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': graph,
-  });
+  }).replace(/</g, '\\u003c');
 }

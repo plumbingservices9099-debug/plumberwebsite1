@@ -110,7 +110,7 @@ function injectRouteIntoTemplate(
     const heroSizes =
       '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 64px), (max-width: 1552px) calc(100vw - 112px), 1440px';
     preloadLcpTag = `<link rel="preload" as="image" imagesrcset="${escapeHtmlAttr(heroSrcSet)}" imagesizes="${escapeHtmlAttr(heroSizes)}" type="image/webp" fetchpriority="high" />`;
-  } else if (route.key !== 'not-found' && route.key !== 'review') {
+  } else if (route.key !== 'not-found' && route.key !== 'review' && route.key !== 'privacy-policy') {
     preloadLcpTag = `<link rel="preload" as="image" href="${escapeHtmlAttr(lcpWebpPath)}" type="image/webp" fetchpriority="high" />`;
   }
 
@@ -164,7 +164,8 @@ async function run() {
   const sitemapBaseUrl = siteUrl || 'https://www.fixitplumber.in';
   const sitemapEntries = INDEXABLE_ROUTES.map((route) => {
     const loc = escapeXml(buildAbsoluteOrPathUrl(sitemapBaseUrl, route.path));
-    const priority = route.path === '/' ? '1.0' : '0.8';
+    const priority =
+      route.path === '/' ? '1.0' : route.key === 'privacy-policy' ? '0.5' : '0.8';
     return `  <url>\n    <loc>${loc}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   }).join('\n');
 
