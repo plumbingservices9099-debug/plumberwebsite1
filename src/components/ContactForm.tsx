@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from 'react';
+import { useState, useEffect, useRef, FormEvent } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import {
   BUSINESS_WHATSAPP_URL,
@@ -13,6 +13,13 @@ interface ContactFormProps {
   contactIntent: 'call' | 'whatsapp' | 'request' | null;
 }
 
+type ContactFieldKey =
+  | 'fullName'
+  | 'mobileNumber'
+  | 'plumbingService'
+  | 'customerLocation'
+  | 'problemDescription';
+
 export function ContactForm({ selectedService }: ContactFormProps) {
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -20,7 +27,9 @@ export function ContactForm({ selectedService }: ContactFormProps) {
   const [location, setLocation] = useState('');
   const [problem, setProblem] = useState('');
   const [error, setError] = useState('');
+  const [invalidFields, setInvalidFields] = useState<Partial<Record<ContactFieldKey, boolean>>>({});
   const [lastWhatsAppUrl, setLastWhatsAppUrl] = useState('');
+  const errorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (selectedService) {
@@ -37,19 +46,41 @@ export function ContactForm({ selectedService }: ContactFormProps) {
     const trimmedLocation = location.trim();
     const trimmedProblem = problem.trim();
 
-    if (!trimmedName || !trimmedMobile || !trimmedService || !trimmedLocation || !trimmedProblem) {
+    const missing: Partial<Record<ContactFieldKey, boolean>> = {};
+    if (!trimmedName) missing.fullName = true;
+    if (!trimmedMobile) missing.mobileNumber = true;
+    if (!trimmedService) missing.plumbingService = true;
+    if (!trimmedLocation) missing.customerLocation = true;
+    if (!trimmedProblem) missing.problemDescription = true;
+
+    if (Object.keys(missing).length > 0) {
+      setInvalidFields(missing);
       setError('Please fill in all required (*) fields before sending your request on WhatsApp.');
       setLastWhatsAppUrl('');
+      const firstInvalidId = Object.keys(missing)[0];
+      if (firstInvalidId && typeof document !== 'undefined') {
+        const target = document.getElementById(firstInvalidId);
+        if (target) {
+          target.focus();
+        } else {
+          errorRef.current?.focus();
+        }
+      }
       return;
     }
 
     const digitsOnly = trimmedMobile.replace(/\D/g, '');
     if (digitsOnly.length < 10) {
+      setInvalidFields({ mobileNumber: true });
       setError('Please enter a valid 10-digit mobile number.');
       setLastWhatsAppUrl('');
+      if (typeof document !== 'undefined') {
+        document.getElementById('mobileNumber')?.focus();
+      }
       return;
     }
 
+    setInvalidFields({});
     setError('');
 
     const formattedMessage = [
@@ -95,7 +126,10 @@ export function ContactForm({ selectedService }: ContactFormProps) {
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         {error && (
           <div
+            ref={errorRef}
+            id="contact-form-error"
             role="alert"
+            tabIndex={-1}
             className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs sm:text-[13px] text-red-700 font-medium"
           >
             {error}
@@ -109,10 +143,18 @@ export function ContactForm({ selectedService }: ContactFormProps) {
           </label>
           <input
             id="fullName"
+            name="fullName"
             type="text"
+            autoComplete="name"
             required
+            aria-required="true"
+            aria-invalid={invalidFields.fullName ? 'true' : undefined}
+            aria-describedby={invalidFields.fullName && error ? 'contact-form-error' : undefined}
             value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
+            onChange={(e) => {
+              setFullName(e.target.value);
+              if (invalidFields.fullName) setInvalidFields((prev) => ({ ...prev, fullName: false }));
+            }}
             placeholder="Enter your full name"
             className="w-full h-11 px-3 rounded-md bg-white/85 border border-[#64748B] text-sm text-[#111827] placeholder:text-[#525B66] focus:outline-none focus:ring-2 focus:ring-[#065F96]"
           />
@@ -130,10 +172,21 @@ export function ContactForm({ selectedService }: ContactFormProps) {
             </span>
             <input
               id="mobileNumber"
+              name="mobileNumber"
               type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
               required
+              aria-required="true"
+              aria-invalid={invalidFields.mobileNumber ? 'true' : undefined}
+              aria-describedby={invalidFields.mobileNumber && error ? 'contact-form-error' : undefined}
               value={mobile}
-              onChange={(e) => setMobile(e.target.value)}
+              onChange={(e) => {
+                setMobile(e.target.value);
+                if (invalidFields.mobileNumber) {
+                  setInvalidFields((prev) => ({ ...prev, mobileNumber: false }));
+                }
+              }}
               placeholder="Enter your mobile number"
               className="w-full bg-transparent text-sm text-[#111827] placeholder:text-[#525B66] focus:outline-none"
             />
@@ -151,9 +204,18 @@ export function ContactForm({ selectedService }: ContactFormProps) {
           <div className="relative">
             <select
               id="plumbingService"
+              name="plumbingService"
               required
+              aria-required="true"
+              aria-invalid={invalidFields.plumbingService ? 'true' : undefined}
+              aria-describedby={invalidFields.plumbingService && error ? 'contact-form-error' : undefined}
               value={service}
-              onChange={(e) => setService(e.target.value)}
+              onChange={(e) => {
+                setService(e.target.value);
+                if (invalidFields.plumbingService) {
+                  setInvalidFields((prev) => ({ ...prev, plumbingService: false }));
+                }
+              }}
               className="w-full h-11 pl-3 pr-9 rounded-md bg-white/85 border border-[#64748B] text-sm text-[#111827] appearance-none focus:outline-none focus:ring-2 focus:ring-[#065F96]"
             >
               <option value="">Choose a plumbing service</option>
@@ -172,7 +234,10 @@ export function ContactForm({ selectedService }: ContactFormProps) {
                 ))}
               </optgroup>
             </select>
-            <ChevronDown className="w-4 h-4 text-[#475569] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <ChevronDown
+              aria-hidden="true"
+              className="w-4 h-4 text-[#475569] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            />
           </div>
         </div>
 
@@ -186,11 +251,21 @@ export function ContactForm({ selectedService }: ContactFormProps) {
           </label>
           <input
             id="customerLocation"
+            name="customerLocation"
             type="text"
+            autoComplete="address-level2"
             required
+            aria-required="true"
+            aria-invalid={invalidFields.customerLocation ? 'true' : undefined}
+            aria-describedby={invalidFields.customerLocation && error ? 'contact-form-error' : undefined}
             list="patna-area-options"
             value={location}
-            onChange={(e) => setLocation(e.target.value)}
+            onChange={(e) => {
+              setLocation(e.target.value);
+              if (invalidFields.customerLocation) {
+                setInvalidFields((prev) => ({ ...prev, customerLocation: false }));
+              }
+            }}
             placeholder="e.g., Boring Road, Kankarbagh, Patna"
             className="w-full h-11 px-3 rounded-md bg-white/85 border border-[#64748B] text-sm text-[#111827] placeholder:text-[#525B66] focus:outline-none focus:ring-2 focus:ring-[#065F96]"
           />
@@ -211,10 +286,19 @@ export function ContactForm({ selectedService }: ContactFormProps) {
           </label>
           <textarea
             id="problemDescription"
+            name="problemDescription"
             required
+            aria-required="true"
+            aria-invalid={invalidFields.problemDescription ? 'true' : undefined}
+            aria-describedby={invalidFields.problemDescription && error ? 'contact-form-error' : undefined}
             rows={4}
             value={problem}
-            onChange={(e) => setProblem(e.target.value)}
+            onChange={(e) => {
+              setProblem(e.target.value);
+              if (invalidFields.problemDescription) {
+                setInvalidFields((prev) => ({ ...prev, problemDescription: false }));
+              }
+            }}
             placeholder="Please describe your plumbing issue..."
             className="w-full p-3 rounded-md bg-white/85 border border-[#64748B] text-sm text-[#111827] placeholder:text-[#525B66] focus:outline-none focus:ring-2 focus:ring-[#065F96] resize-y"
           />
@@ -238,7 +322,7 @@ export function ContactForm({ selectedService }: ContactFormProps) {
               className="font-semibold text-[#002B5C] underline inline-flex items-center gap-1 hover:text-[#135CB8]"
             >
               <span>Click here to open WhatsApp</span>
-              <ExternalLink className="w-3 h-3" />
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
           </div>
         )}

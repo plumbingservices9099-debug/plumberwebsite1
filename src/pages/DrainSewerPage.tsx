@@ -53,7 +53,7 @@ function WhyDrainIcon({ type }: { type: DrainSewerFeatureItem['id'] }) {
           <path d="M12 8.5v3.8l2.5 1.5" />
         </svg>
       )}
-      {type === 'workmanship' && <Check className="w-5 h-5 text-[#0F2306] stroke-[2.6]" />}
+      {type === 'workmanship' && <Check className="w-5 h-5 text-white stroke-[2.6]" />}
       {type === 'residential' && <Home className="w-5 h-5 text-white stroke-[2]" />}
     </div>
   );

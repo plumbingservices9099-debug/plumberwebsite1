@@ -52,6 +52,16 @@ interface AppProps {
   initialLoadErrorRoute?: SubpageRoute | null;
 }
 
+function getScrollBehavior(): ScrollBehavior {
+  if (
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return 'auto';
+  }
+  return 'smooth';
+}
+
 export default function App({
   initialPath = '/',
   initialResolvedPages,
@@ -112,7 +122,7 @@ export default function App({
       if (hashPart) {
         setPendingScrollId(hashPart);
       } else if (typeof window !== 'undefined') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: getScrollBehavior() });
       }
     };
 
@@ -182,7 +192,7 @@ export default function App({
         if (hash && hash.length > 1) {
           setPendingScrollId(hash.slice(1));
         } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: getScrollBehavior() });
         }
       };
 
@@ -301,11 +311,11 @@ export default function App({
       const targetId = pendingScrollId;
       const timer = setTimeout(() => {
         if (targetId === 'home') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: getScrollBehavior() });
         } else {
           const el = document.getElementById(targetId);
           if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            el.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
           }
         }
         setPendingScrollId(null);
@@ -332,7 +342,7 @@ export default function App({
     } else {
       const contactEl = document.getElementById('contact');
       if (contactEl) {
-        contactEl.scrollIntoView({ behavior: 'smooth' });
+        contactEl.scrollIntoView({ behavior: getScrollBehavior() });
         setTimeout(focusContactField, 450);
       }
     }
@@ -1048,6 +1058,7 @@ export default function App({
                               {faq.question}
                             </span>
                             <ChevronDown
+                              aria-hidden="true"
                               className={`w-4 h-4 text-[#002B5C]/70 shrink-0 transition-transform duration-150 ${
                                 isOpen ? 'rotate-180' : ''
                               }`}
@@ -1404,7 +1415,7 @@ export default function App({
             <p>&copy; 2026 FIXIT PLUMBER. All Rights Reserved.</p>
             <button
               type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              onClick={() => window.scrollTo({ top: 0, behavior: getScrollBehavior() })}
               className="py-1.5 px-2 hover:text-white transition-colors cursor-pointer"
             >
               Back to Top ↑

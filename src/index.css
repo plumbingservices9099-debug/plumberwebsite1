@@ -45,6 +45,15 @@
   h1, h2, h3, h4 {
     font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
   }
+
+  :focus-visible {
+    outline: 2px solid #065F96;
+    outline-offset: 2px;
+  }
+
+  footer :focus-visible {
+    outline-color: #FFFFFF;
+  }
 }
 
 @keyframes plumberLogo3DFloat {
@@ -375,6 +384,10 @@
 .top-confetti-piece:nth-child(24) { left: 96%; --sway: -28px; --fall-dur: 1750ms; animation-delay: 15ms; }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-logo-3d,
   .group:hover .animate-logo-3d-hover,
   .group:active .animate-logo-3d-hover,

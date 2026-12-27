@@ -574,7 +574,10 @@ export function ReviewPage() {
 
       {/* Centered Compact Mobile-Style Card */}
       <section className="py-4 sm:py-10 px-3 sm:px-6">
-        <div className="relative max-w-[500px] w-full mx-auto bg-white rounded-[22px] sm:rounded-[26px] p-3.5 sm:p-6 shadow-[0_18px_42px_rgba(0,43,92,0.12)] border border-[#8EA388]/45 space-y-4 sm:space-y-5">
+        <div
+          lang={language === 'hi' ? 'hi' : 'en'}
+          className="relative max-w-[500px] w-full mx-auto bg-white rounded-[22px] sm:rounded-[26px] p-3.5 sm:p-6 shadow-[0_18px_42px_rgba(0,43,92,0.12)] border border-[#8EA388]/45 space-y-4 sm:space-y-5"
+        >
           {/* Side Celebration Confetti & Sparkle Overlay (Triggered on Review Action Clicks) */}
           {sideBurstKey > 0 && (
             <>
@@ -812,7 +815,8 @@ export function ReviewPage() {
             <div className="bg-[#EEF3EB] border border-[#8EA388] rounded-[14px] sm:rounded-[16px] p-3 sm:p-3.5">
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <label
-                  htmlFor="review-draft-textarea"
+                  id="review-draft-label"
+                  htmlFor={isEditing ? 'review-draft-textarea' : undefined}
                   className="text-[12px] font-semibold text-[#1F2937]"
                 >
                   {t.textareaLabel}
@@ -826,6 +830,7 @@ export function ReviewPage() {
                 <textarea
                   ref={textareaRef}
                   id="review-draft-textarea"
+                  name="reviewDraft"
                   rows={4}
                   value={reviewText}
                   onChange={(e) => {
@@ -914,16 +919,23 @@ export function ReviewPage() {
                   </button>
                 </div>
 
-                {toastMessage && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F2306] text-white text-[12px] font-semibold shadow-xs"
-                  >
-                    <Check className="w-3 h-3 text-[#8EB279] shrink-0" aria-hidden="true" />
-                    <span>{toastMessage}</span>
-                  </div>
-                )}
+                <div
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                  className={
+                    toastMessage
+                      ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F2306] text-white text-[12px] font-semibold shadow-xs'
+                      : 'sr-only'
+                  }
+                >
+                  {toastMessage ? (
+                    <>
+                      <Check className="w-3 h-3 text-[#8EB279] shrink-0" aria-hidden="true" />
+                      <span>{toastMessage}</span>
+                    </>
+                  ) : null}
+                </div>
               </div>
             </div>
           </div>
