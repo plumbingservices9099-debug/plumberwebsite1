@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { STATS_CARDS } from '../data/plumbingData';
 import {
   TrophyStatIcon,
@@ -41,73 +41,75 @@ const ANIMATION_DURATION_MS = 1850;
 
 export function StatsSection() {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const valueRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const hasAnimatedRef = useRef(false);
-
-  const [counts, setCounts] = useState<Record<string, number>>(() => {
-    const initial: Record<string, number> = {};
-    for (const stat of PARSED_STATS) {
-      if (stat.parsed.isNumericCountUp) {
-        initial[stat.id] = stat.parsed.target;
-      }
-    }
-    return initial;
-  });
 
   useEffect(() => {
     const targetEl = containerRef.current;
     if (!targetEl || hasAnimatedRef.current) return;
 
     let rafId: number | null = null;
+    let observer: IntersectionObserver | null = null;
+    let isDisposed = false;
+    let isCompleted = false;
 
     const setFinalValues = () => {
-      const finals: Record<string, number> = {};
       for (const stat of PARSED_STATS) {
         if (stat.parsed.isNumericCountUp) {
-          finals[stat.id] = stat.parsed.target;
+          const el = valueRefs.current[stat.id];
+          if (el) {
+            el.textContent = `${stat.parsed.target}${stat.parsed.suffix}`;
+          }
         }
       }
-      setCounts(finals);
     };
 
     const startAnimation = () => {
-      if (hasAnimatedRef.current) return;
+      if (isDisposed || hasAnimatedRef.current) return;
       hasAnimatedRef.current = true;
 
       if (
         typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ) {
+        isCompleted = true;
         setFinalValues();
         return;
       }
 
-      const zeroCounts: Record<string, number> = {};
       for (const stat of PARSED_STATS) {
         if (stat.parsed.isNumericCountUp) {
-          zeroCounts[stat.id] = 0;
+          const el = valueRefs.current[stat.id];
+          if (el) {
+            el.textContent = `0${stat.parsed.suffix}`;
+          }
         }
       }
-      setCounts(zeroCounts);
 
       const startTime = performance.now();
 
       const tick = (now: number) => {
+        if (isDisposed) return;
+
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / ANIMATION_DURATION_MS, 1);
         // Ease-out cubic for smooth deceleration
         const eased = 1 - Math.pow(1 - progress, 3);
 
-        const nextCounts: Record<string, number> = {};
         for (const stat of PARSED_STATS) {
           if (stat.parsed.isNumericCountUp) {
-            nextCounts[stat.id] = Math.round(stat.parsed.target * eased);
+            const el = valueRefs.current[stat.id];
+            if (el) {
+              el.textContent = `${Math.round(stat.parsed.target * eased)}${stat.parsed.suffix}`;
+            }
           }
         }
-        setCounts(nextCounts);
 
         if (progress < 1) {
           rafId = window.requestAnimationFrame(tick);
         } else {
+          isCompleted = true;
+          rafId = null;
           setFinalValues();
         }
       };
@@ -117,28 +119,34 @@ export function StatsSection() {
 
     if (typeof IntersectionObserver === 'undefined') {
       startAnimation();
-      return;
+    } else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              observer?.disconnect();
+              observer = null;
+              startAnimation();
+              break;
+            }
+          }
+        },
+        { threshold: 0.2 }
+      );
+      observer.observe(targetEl);
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            observer.disconnect();
-            startAnimation();
-            break;
-          }
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(targetEl);
-
     return () => {
-      observer.disconnect();
+      isDisposed = true;
+      observer?.disconnect();
+      observer = null;
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (!isCompleted) {
+        hasAnimatedRef.current = false;
+        setFinalValues();
       }
     };
   }, []);
@@ -150,8 +158,8 @@ export function StatsSection() {
         className="max-w-[1220px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
       >
         {PARSED_STATS.map((stat) => {
-          const displayValue = stat.parsed.isNumericCountUp
-            ? `${counts[stat.id] ?? 0}${stat.parsed.suffix}`
+          const initialDisplayValue = stat.parsed.isNumericCountUp
+            ? `${stat.parsed.target}${stat.parsed.suffix}`
             : stat.parsed.rawValue;
 
           return (
@@ -165,8 +173,15 @@ export function StatsSection() {
                 {stat.id === 'projects' && <ToolsStatIcon />}
                 {stat.id === 'support' && <ClockStatIcon />}
               </div>
-              <div className="text-[32px] font-extrabold text-[#111827] leading-tight tabular-nums">
-                {displayValue}
+              <div
+                ref={(el) => {
+                  if (stat.parsed.isNumericCountUp) {
+                    valueRefs.current[stat.id] = el;
+                  }
+                }}
+                className="text-[32px] font-extrabold text-[#111827] leading-tight tabular-nums"
+              >
+                {initialDisplayValue}
               </div>
               <div className="mt-1.5 text-[13px] text-[#475569] font-medium">
                 {stat.label}

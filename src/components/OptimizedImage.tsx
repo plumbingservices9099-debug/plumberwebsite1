@@ -41,7 +41,7 @@ export function OptimizedImage({
         height={height}
         sizes={sizes}
         loading={loading ?? (priority ? 'eager' : 'lazy')}
-        decoding={decoding ?? 'async'}
+        decoding={decoding ?? (priority ? undefined : 'async')}
         fetchPriority={fetchPriority ?? (priority ? 'high' : undefined)}
         {...rest}
       />
