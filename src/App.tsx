@@ -585,18 +585,21 @@ export default function App({
                     ABOUT FIXIT PLUMBER
                   </p>
                   <h2 className="mt-2.5 text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#111827] tracking-tight leading-[1.18]">
-                    RISHAV KUMAR &mdash; LEAD PLUMBER
+                    RISHAV KUMAR &mdash; OWNER &amp; LEAD PLUMBER
                   </h2>
 
                   <div className="mt-6 space-y-5 text-[16px] font-[450] leading-[1.6] text-[#1F2937] max-w-[660px]">
                     <p>
-                      FIXIT PLUMBER is a trusted service-area plumber in Patna, Bihar, India. Led
-                      by Rishav Kumar with 12+ years of practical experience, we visit residential
-                      and commercial properties—including homes, flats, shops and offices—for clean,
-                      dependable plumbing work.
+                      FIXIT PLUMBER is a service-area plumbing business in Patna, Bihar, India,
+                      owned and led by Rishav Kumar. With 12+ years of practical plumbing
+                      experience, 445+ happy customers and 250+ completed projects, he visits
+                      residential and commercial properties—including homes, flats, shops and
+                      offices—across Patna and 32 surrounding service areas.
                     </p>
                     <p>
-                      From pipe leakage repair and CPVC, UPVC, PVC or GI pipe work to{' '}
+                      Practical capabilities cover pipe leakage repair, CPVC, UPVC, PVC and GI pipe
+                      work, geyser installation water inlet and outlet plumbing connections, water
+                      tank and pump plumbing,{' '}
                       <AppLink
                         href={ROUTE_REGISTRY['installation-replacement'].path}
                         className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
@@ -609,6 +612,13 @@ export default function App({
                         className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
                       >
                         drain and sewer services
+                      </AppLink>
+                      ,{' '}
+                      <AppLink
+                        href={ROUTE_REGISTRY['new-construction'].path}
+                        className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
+                      >
+                        new construction and remodeling plumbing
                       </AppLink>{' '}
                       and{' '}
                       <AppLink
@@ -617,11 +627,17 @@ export default function App({
                       >
                         plumbing maintenance
                       </AppLink>
-                      , we explain the required work clearly before starting.
+                      . Formal pressure testing is performed only when required, depending on the
+                      job.
+                    </p>
+                    <p className="text-[14.5px] text-[#334155]">
+                      Note: FIXIT PLUMBER handles plumbing work only—electrical wiring, MCB,
+                      circuit or socket work, AC installation or servicing, and fixed annual
+                      maintenance contracts (AMC) are not offered.
                     </p>
                   </div>
 
-                  <ul className="mt-7 space-y-2 text-[15px] sm:text-[16px] font-[450] leading-[1.55] text-[#1F2937]">
+                  <ul className="mt-6 space-y-2 text-[15px] sm:text-[16px] font-[450] leading-[1.55] text-[#1F2937]">
                     {HERO_FEATURES.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
                         <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#111827] shrink-0" />
@@ -629,6 +645,37 @@ export default function App({
                       </li>
                     ))}
                   </ul>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[14px] font-semibold">
+                    <a
+                      href={BUSINESS_PHONE_TEL}
+                      className="inline-flex items-center gap-1.5 text-[#002B5C] underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
+                    >
+                      <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span className="tabular-nums">Call +91 {BUSINESS_PHONE_DISPLAY}</span>
+                    </a>
+                    <a
+                      href={BUSINESS_WHATSAPP_LINK}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[#137A39] underline decoration-[#137A39]/40 underline-offset-2 hover:text-[#0E632D] transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+                    <AppLink
+                      href={ROUTE_REGISTRY.review.path}
+                      className="text-[#002B5C] underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
+                    >
+                      Customer Reviews
+                    </AppLink>
+                    <AppLink
+                      href="/#service-areas"
+                      className="text-[#002B5C] underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
+                    >
+                      32 Patna Service Areas
+                    </AppLink>
+                  </div>
                 </div>
               </div>
             </section>
@@ -1071,7 +1118,7 @@ export default function App({
                           Call Us
                         </h3>
                         <p className="mt-1 text-[15px] font-semibold text-[#111827] tabular-nums">
-                          {BUSINESS_PHONE_DISPLAY}
+                          +91 {BUSINESS_PHONE_DISPLAY}
                         </p>
                         <a
                           href={BUSINESS_PHONE_TEL}
@@ -1093,7 +1140,7 @@ export default function App({
                           WhatsApp Us
                         </h3>
                         <p className="mt-1 text-[15px] font-semibold text-[#111827] tabular-nums">
-                          {BUSINESS_PHONE_DISPLAY}
+                          +91 {BUSINESS_PHONE_DISPLAY}
                         </p>
                         <a
                           href={BUSINESS_WHATSAPP_LINK}
@@ -1134,7 +1181,12 @@ export default function App({
                       </div>
                     </div>
 
-                    <div className="pt-4 pl-4 sm:pl-10">
+                    <p className="px-1 text-[13px] font-medium text-[#1F2937]/85 leading-[1.55]">
+                      Service-Area Business &middot; Patna, Bihar, India &middot; Owner &amp; Lead
+                      Plumber: Rishav Kumar &middot; 24/7 Emergency Support
+                    </p>
+
+                    <div className="pt-2 pl-4 sm:pl-10">
                       <OptimizedImage
                         src="/images/scooter.png"
                         alt=""
@@ -1273,14 +1325,14 @@ export default function App({
             <div className="space-y-2 text-[14px] font-normal text-white/85 leading-[1.6] max-w-[720px]">
               <p className="font-bold text-white">FIXIT PLUMBER</p>
               <p>Patna, Bihar, India.</p>
-              <p>Rishav Kumar</p>
+              <p>Rishav Kumar (Owner &amp; Lead Plumber)</p>
               <p>
                 Phone:{' '}
                 <a
                   href={BUSINESS_PHONE_TEL}
                   className="text-white hover:underline font-medium tabular-nums"
                 >
-                  {BUSINESS_PHONE_DISPLAY}
+                  +91 {BUSINESS_PHONE_DISPLAY}
                 </a>
               </p>
               <p>
@@ -1291,7 +1343,7 @@ export default function App({
                   rel="noopener noreferrer"
                   className="text-white hover:underline font-medium tabular-nums"
                 >
-                  {BUSINESS_PHONE_DISPLAY}
+                  +91 {BUSINESS_PHONE_DISPLAY}
                 </a>
               </p>
               <p>

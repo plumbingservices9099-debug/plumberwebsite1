@@ -230,7 +230,8 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
     '@type': 'Plumber',
     '@id': businessId,
     name: SITE_NAME,
-    description: ROUTE_REGISTRY.home.description,
+    description:
+      'FIXIT PLUMBER is a service-area plumbing business in Patna, Bihar, India led by owner and lead plumber Rishav Kumar with 12+ years of practical experience. Providing residential and commercial plumbing repairs, CPVC/UPVC/PVC/GI pipe installation, geyser plumbing connections, drain and sewer services, plumbing maintenance, and 24/7 emergency plumbing support.',
     url: homeUrl,
     telephone: BUSINESS_PHONE_TEL.replace('tel:', ''),
     email: BUSINESS_EMAIL,
@@ -239,6 +240,7 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
     founder: {
       '@type': 'Person',
       name: 'Rishav Kumar',
+      jobTitle: 'Owner & Lead Plumber',
     },
     sameAs: [GOOGLE_BUSINESS_PROFILE_URL],
     openingHoursSpecification: {
