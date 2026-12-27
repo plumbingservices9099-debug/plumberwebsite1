@@ -29,4 +29,14 @@ export const DRAIN_SEWER_FAQS: ServiceFaqItem[] = [
     answer:
       'Before heavy rains arrive, check that terrace rainwater outlets and balcony drains are free of leaves and silt, keep floor-trap grates clear, inspect outdoor chamber covers and visible pipe joints, and investigate slow drainage early so minor restrictions do not turn into overflow or backflow during waterlogging.',
   },
+  {
+    question: 'What should I do when a kitchen or bathroom drain gets blocked?',
+    answer:
+      'Stop running water through the blocked sink or floor drain to avoid overflow. Remove the strainer or grate to clear visible hair, grease or food debris near the surface. Avoid pouring harsh chemical acids that can damage joints and traps. If flow remains slow, call +91 9507611252 or WhatsApp us.',
+  },
+  {
+    question: 'Can recurring drain blockages be inspected before major repair?',
+    answer:
+      'Yes. Before recommending pipe replacement or excavation, accessible floor traps, sink bends, visible drainage slope, outdoor chambers and connected sewer outlets are checked to identify whether the blockage is localized buildup or a deeper drainage line issue.',
+  },
 ];

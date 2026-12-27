@@ -29,4 +29,14 @@ export const MAINTENANCE_FAQS: ServiceFaqItem[] = [
     answer:
       'Yes. FIXIT PLUMBER provides plumbing maintenance and inspection visits for shops, offices and other commercial premises in Patna, arranged according to actual customer and site requirements—with no fixed annual maintenance contracts (AMC), maintenance packages or guaranteed visit schedules.',
   },
+  {
+    question: 'Do you offer fixed annual maintenance contracts (AMC) or packages?',
+    answer:
+      'No. FIXIT PLUMBER does not offer fixed annual maintenance contracts (AMC), subscription plans or fixed maintenance packages. Plumbing maintenance and inspection visits for homes, shops and offices in Patna are arranged as needed based on your actual property requirements.',
+  },
+  {
+    question: 'How can customers arrange a plumbing inspection in Patna?',
+    answer:
+      'Call or WhatsApp +91 9507611252 and mention your property type (home, flat, shop or office), locality in Patna and the taps, pipes, drains or water tanks you want checked. We will discuss the inspection scope and arrange a suitable visit time.',
+  },
 ];

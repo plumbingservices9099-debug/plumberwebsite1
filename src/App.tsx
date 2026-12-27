@@ -1066,6 +1066,38 @@ export default function App({
                     );
                   })}
                 </div>
+
+                <p className="mt-6 text-center text-[14px] text-[#334155] leading-[1.6]">
+                  Looking for detailed answers on a specific service? Explore{' '}
+                  <AppLink
+                    href={ROUTE_REGISTRY['installation-replacement'].path}
+                    className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+                  >
+                    installation &amp; replacement
+                  </AppLink>
+                  ,{' '}
+                  <AppLink
+                    href={ROUTE_REGISTRY['drain-sewer'].path}
+                    className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+                  >
+                    drain &amp; sewer services
+                  </AppLink>
+                  ,{' '}
+                  <AppLink
+                    href={ROUTE_REGISTRY['new-construction'].path}
+                    className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+                  >
+                    new construction &amp; remodeling
+                  </AppLink>{' '}
+                  or{' '}
+                  <AppLink
+                    href={ROUTE_REGISTRY['maintenance-inspection'].path}
+                    className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8]"
+                  >
+                    plumbing maintenance &amp; inspection
+                  </AppLink>
+                  .
+                </p>
               </div>
             </section>
 

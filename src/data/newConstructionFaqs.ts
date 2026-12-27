@@ -29,4 +29,9 @@ export const NEW_CONSTRUCTION_FAQS: NewConstructionFaqItem[] = [
     answer:
       'Before plastering or tiling, verify fixture positions and heights against your layout, inspect every joint for leaks under water flow (and pressure testing where applicable), confirm drainage pipes slope smoothly toward outlets, check that shutoff valves remain accessible, and photograph the pipe routes for safe future maintenance.',
   },
+  {
+    question: 'Do you handle kitchen plumbing layout and remodeling in Patna?',
+    answer:
+      'Yes. Kitchen plumbing work covers sink water supply and waste pipe points, hot and cold mixer lines, shutoff valves, water-purifier or appliance inlet connections, under-sink trap fitting and proper drainage slope during new builds or renovations. Electrical wiring and socket work must be handled by a separate qualified electrician.',
+  },
 ];
