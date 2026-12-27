@@ -112,7 +112,7 @@ function formatListHi(items: string[]): string {
 }
 
 const EN_GENERAL_STANDARD = [
-  'Had a great experience with FIXIT PLUMBER in Patna. Rishabh Kumar and his team handled our home plumbing work carefully and thoroughly. Truly dependable service.',
+  'Had a great experience with FIXIT PLUMBER in Patna. Rishav Kumar and his team handled our home plumbing work carefully and thoroughly. Truly dependable service.',
   'Very satisfied with the plumbing service from FIXIT PLUMBER. The work was done neatly, fittings were checked properly, and communication was clear from start to finish.',
   'Called FIXIT PLUMBER for household plumbing repairs in Patna and had a smooth experience. Skilled workmanship and reliable support.',
   'FIXIT PLUMBER did a very good job at our home. Everything was fixed properly with attention to detail. Happy to recommend them in Patna.',
@@ -131,12 +131,12 @@ const EN_GENERAL_SHORT = [
   'Smooth experience with FIXIT PLUMBER. Everything was repaired properly and neatly.',
   'Trusted plumber in Patna. FIXIT PLUMBER handled our work professionally and on time.',
   'Fast response and clean plumbing finishing by FIXIT PLUMBER. Very satisfied!',
-  'Dependable service by Rishabh Kumar at FIXIT PLUMBER. Neat, fair, and hassle-free.',
+  'Dependable service by Rishav Kumar at FIXIT PLUMBER. Neat, fair, and hassle-free.',
   'Excellent home plumbing support in Patna from FIXIT PLUMBER. Would gladly recommend.',
 ];
 
 const EN_GENERAL_DETAILED = [
-  'We recently hired FIXIT PLUMBER in Patna for plumbing work at our home and had a wonderful experience. Rishabh Kumar listened patiently to our problem, inspected the connections carefully, and completed the job with great precision. Everything works smoothly now—highly recommended.',
+  'We recently hired FIXIT PLUMBER in Patna for plumbing work at our home and had a wonderful experience. Rishav Kumar listened patiently to our problem, inspected the connections carefully, and completed the job with great precision. Everything works smoothly now—highly recommended.',
   'Finding a dependable plumber in Patna is not always easy, so I am glad we contacted FIXIT PLUMBER. From the first call to the final check, the team stayed clear in their communication, worked neatly around our home, and made sure there were zero leaks left behind.',
   'Excellent residential plumbing service from FIXIT PLUMBER. They checked our fittings thoroughly, explained what repair was actually required without unnecessary extras, and completed the work cleanly. Truly satisfied with their professionalism.',
   'I strongly recommend FIXIT PLUMBER for anyone looking for trustworthy plumbing help in Patna. The work was completed with quality tools and proper care, and every connection was tested before leaving.',
@@ -222,7 +222,7 @@ function buildEnDraft(
         sList && qList
           ? `Needed ${sList} at home and FIXIT PLUMBER ${qList}. Great job!`
           : sList
-          ? `Dependable ${sList} by Rishabh Kumar at FIXIT PLUMBER. Clean and hassle-free.`
+          ? `Dependable ${sList} by Rishav Kumar at FIXIT PLUMBER. Clean and hassle-free.`
           : `Great service from FIXIT PLUMBER; they ${qList}. Recommended!`,
     ];
     return templates[safeIndex % templates.length]();
@@ -232,7 +232,7 @@ function buildEnDraft(
     const templates = [
       () =>
         sList && qList
-          ? `We recently hired FIXIT PLUMBER in Patna for ${sList}, and the experience was genuinely reassuring. Rishabh Kumar inspected everything carefully before starting and ensured every joint was secure. They ${qList}. I would happily recommend their plumbing service to neighbours and friends.`
+          ? `We recently hired FIXIT PLUMBER in Patna for ${sList}, and the experience was genuinely reassuring. Rishav Kumar inspected everything carefully before starting and ensured every joint was secure. They ${qList}. I would happily recommend their plumbing service to neighbours and friends.`
           : sList
           ? `We contacted FIXIT PLUMBER in Patna for ${sList} at our home, and they handled the job with real skill. Every connection was tested thoroughly after fitting, the area was left clean, and communication stayed clear throughout. Very dependable service.`
           : `Finding trustworthy plumbing help in Patna is much easier with FIXIT PLUMBER. During our recent service visit, they ${qList}. Everything was checked properly before wrap-up—definitely our go-to plumber going forward.`,
@@ -246,7 +246,7 @@ function buildEnDraft(
         sList && qList
           ? `Had an urgent requirement for ${sList} and reached out to FIXIT PLUMBER in Patna. They ${qList}, and made sure the problem was fully resolved rather than just patched temporarily. Thank you for the honest and skilled service.`
           : sList
-          ? `FIXIT PLUMBER did a thorough job with our ${sList}. Rishabh Kumar checked surrounding pipes as well so no small leaks were missed, leaving everything neat and working smoothly.`
+          ? `FIXIT PLUMBER did a thorough job with our ${sList}. Rishav Kumar checked surrounding pipes as well so no small leaks were missed, leaving everything neat and working smoothly.`
           : `Extremely satisfied with FIXIT PLUMBER in Patna. The team ${qList}. Having a reliable plumber who listens carefully and checks every detail gives real peace of mind.`,
       () =>
         sList && qList
@@ -264,7 +264,7 @@ function buildEnDraft(
       sList && qList
         ? `Had a very good experience with FIXIT PLUMBER in Patna for ${sList}. They ${qList}. Everything is working smoothly now—happy to recommend them.`
         : sList
-        ? `Contacted FIXIT PLUMBER in Patna for ${sList} and got reliable, neat work. Rishabh Kumar checked every connection properly before leaving.`
+        ? `Contacted FIXIT PLUMBER in Patna for ${sList} and got reliable, neat work. Rishav Kumar checked every connection properly before leaving.`
         : `Very satisfied with FIXIT PLUMBER in Patna. Their team ${qList}. Truly dependable residential plumbing service.`,
     () =>
       sList && qList
@@ -277,7 +277,7 @@ function buildEnDraft(
         ? `We hired FIXIT PLUMBER for ${sList} at our home in Patna. Not only was the repair done well, they ${qList}. Highly recommended!`
         : sList
         ? `Needed help with ${sList} in Patna and called FIXIT PLUMBER. Prompt assistance, proper fitting, and trustworthy service.`
-        : `Thank you to Rishabh Kumar and FIXIT PLUMBER for the excellent service—they ${qList}. Very happy with the work.`,
+        : `Thank you to Rishav Kumar and FIXIT PLUMBER for the excellent service—they ${qList}. Very happy with the work.`,
     () =>
       sList && qList
         ? `Great job by FIXIT PLUMBER on our ${sList}. The plumber ${qList}. One of the most reliable plumbing services in Patna.`

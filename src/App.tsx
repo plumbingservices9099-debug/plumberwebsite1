@@ -41,6 +41,7 @@ import {
   PLUMBING_SERVICES,
   CATEGORY_CARDS,
   PROCESS_STEPS,
+  HOME_QUICK_ANSWERS,
   FAQ_ITEMS,
   FOOTER_SERVICES,
 } from './data/plumbingData';
@@ -530,9 +531,9 @@ export default function App({
                       Patna
                     </h1>
                     <p className="mt-5 text-white/95 text-[15.5px] sm:text-[16px] leading-[1.6] max-w-[540px] font-[450]">
-                      Reliable Plumbing Solutions for Your Home. Expert Repairs, Quality
-                      <br className="hidden sm:inline" /> Installation and 24/7 Emergency Plumbing
-                      Support in Patna.
+                      Reliable Plumbing Services in Patna for Homes, Shops and Offices. Leak
+                      <br className="hidden sm:inline" /> Repair, Pipe &amp; Geyser Installation,
+                      and 24/7 Emergency Plumber Support.
                     </p>
 
                     <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -562,7 +563,7 @@ export default function App({
               </div>
             </section>
 
-            {/* 3. About Section featuring Rishabh Kumar */}
+            {/* 3. About Section featuring Rishav Kumar */}
             <section id="about" className="bg-[#EBF2E7] pt-12 pb-16 px-5 sm:px-8 lg:px-14 scroll-mt-[84px]">
               <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div className="lg:col-span-5">
@@ -584,33 +585,39 @@ export default function App({
                     ABOUT FIXIT PLUMBER
                   </p>
                   <h2 className="mt-2.5 text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#111827] tracking-tight leading-[1.18]">
-                    RISHABH KUMAR &mdash; LEAD PLUMBER
+                    RISHAV KUMAR &mdash; LEAD PLUMBER
                   </h2>
 
                   <div className="mt-6 space-y-5 text-[16px] font-[450] leading-[1.6] text-[#1F2937] max-w-[660px]">
                     <p>
-                      Expertise &amp; Dedication. FIXIT PLUMBER provides reliable and professional
-                      plumbing solutions in Patna and surrounding areas. Led by Rishabh Kumar, with
-                      over 12 years of practical experience, our focus is on quality workmanship,
-                      dependable service and customer satisfaction.
+                      FIXIT PLUMBER is a trusted service-area plumber in Patna, Bihar, India. Led
+                      by Rishav Kumar with 12+ years of practical experience, we visit residential
+                      and commercial properties—including homes, flats, shops and offices—for clean,
+                      dependable plumbing work.
                     </p>
                     <p>
-                      From everyday plumbing repairs to{' '}
+                      From pipe leakage repair and CPVC, UPVC, PVC or GI pipe work to{' '}
                       <AppLink
                         href={ROUTE_REGISTRY['installation-replacement'].path}
                         className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
                       >
-                        installation, replacement
+                        installation and replacement
+                      </AppLink>
+                      ,{' '}
+                      <AppLink
+                        href={ROUTE_REGISTRY['drain-sewer'].path}
+                        className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
+                      >
+                        drain and sewer services
                       </AppLink>{' '}
                       and{' '}
                       <AppLink
                         href={ROUTE_REGISTRY['maintenance-inspection'].path}
                         className="text-[#002B5C] font-semibold underline decoration-[#002B5C]/40 underline-offset-2 hover:text-[#135CB8] transition-colors"
                       >
-                        maintenance
-                      </AppLink>{' '}
-                      work, we aim to understand each customer&apos;s needs and provide suitable
-                      solutions.
+                        plumbing maintenance
+                      </AppLink>
+                      , we explain the required work clearly before starting.
                     </p>
                   </div>
 
@@ -670,36 +677,32 @@ export default function App({
                     </span>
                   </div>
                   <h2 className="text-[30px] md:text-[38px] lg:text-[44px] font-extrabold text-[#002B5C] leading-[1.14] tracking-tight">
-                    Residential Plumbing Services in Patna
+                    Plumbing Services in Patna
                   </h2>
                   <h3 className="mt-2.5 text-[20px] md:text-[24px] lg:text-[26px] font-bold text-[#135CB8] leading-[1.25] tracking-tight">
-                    Plumber Mistri Near You
+                    Residential &amp; Commercial Plumber Mistri Near You
                   </h3>
                   <div className="mt-6 max-w-[720px] mx-auto text-left space-y-4 text-[16px] font-[450] text-[#334155] leading-[1.62]">
                     <p>
                       Looking for a reliable plumber in Patna? FIXIT PLUMBER provides doorstep
-                      assistance for everyday plumbing problems, repairs and installation work
-                      across Patna and nearby service areas.
+                      plumbing services for residential and commercial properties across Patna,
+                      Bihar, India and nearby service areas.
                     </p>
                     <p>
-                      Whether you need help with a leaking tap, damaged water pipe, blocked drain,
-                      bathroom fitting or water tank connection, our team is ready to help with
-                      practical solutions for your home.
+                      We handle pipe leakage repair in Patna, geyser installation plumbing
+                      connections, water tank and pump plumbing services, drain and sewer cleaning,
+                      bathroom and kitchen fittings, and CPVC, UPVC, PVC and GI plumbing
+                      installation.
                     </p>
                     <p>
-                      Finding an experienced plumber mistri near you should not be difficult. We
-                      focus on understanding the problem, explaining the required work clearly and
-                      completing the job with proper attention to detail.
+                      Finding an experienced plumber mistri in Patna should be simple. We inspect
+                      the issue, explain the required plumbing work clearly, and complete repairs
+                      or replacements with neat pipe connections.
                     </p>
                     <p>
                       With 12+ years of experience, 445+ happy customers and 250+ completed
-                      projects, FIXIT PLUMBER is committed to dependable residential plumbing
-                      assistance—whether you need planned maintenance or an emergency plumber in
-                      Patna.
-                    </p>
-                    <p>
-                      Need a plumber in Patna? Contact FIXIT PLUMBER for doorstep service and
-                      assistance.
+                      projects, FIXIT PLUMBER supports homes, shops and offices—whether you need
+                      plumbing maintenance or a 24/7 emergency plumber in Patna.
                     </p>
                   </div>
                 </div>
@@ -797,8 +800,8 @@ export default function App({
                   Need Professional Plumbing Services?
                 </h2>
                 <p className="mt-3 text-white/90 text-[14px] md:text-[14.5px] lg:text-[15px] font-[450] max-w-[580px] mx-auto leading-[1.58]">
-                  Looking for reliable residential plumbing services or 24/7 emergency assistance in
-                  Patna? Call or WhatsApp FIXIT PLUMBER directly—we are ready to help.
+                  Need residential or commercial plumbing services or a 24/7 emergency plumber in
+                  Patna? Call or WhatsApp FIXIT PLUMBER directly at +91 9507611252.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
                   <a
@@ -937,6 +940,36 @@ export default function App({
                       Email Your Review
                     </a>
                   </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 11b. Quick Answers (AEO & GEO Direct-Answer Summary) */}
+            <section className="bg-[#F6F9F4] border-y border-black/[0.04] py-16 px-5 sm:px-8 lg:px-14">
+              <div className="max-w-[1060px] mx-auto">
+                <div className="text-center max-w-[700px] mx-auto">
+                  <p className="text-[12px] font-semibold tracking-[0.15em] uppercase text-[#135CB8] mb-2">
+                    QUICK ANSWERS
+                  </p>
+                  <h2 className="text-[26px] md:text-[30px] lg:text-[36px] font-extrabold text-[#002B5C] leading-[1.18] tracking-tight">
+                    Essential Information About FIXIT PLUMBER
+                  </h2>
+                </div>
+
+                <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {HOME_QUICK_ANSWERS.map((item) => (
+                    <article
+                      key={item.id}
+                      className="bg-white rounded-[16px] p-6 sm:p-7 border border-[#E2E8F0] shadow-[0_6px_18px_rgba(15,23,42,0.04)] text-left"
+                    >
+                      <h3 className="text-[17px] md:text-[18px] font-bold text-[#002B5C] leading-[1.35]">
+                        {item.question}
+                      </h3>
+                      <p className="mt-2.5 text-[14.5px] sm:text-[15px] font-[450] text-[#334155] leading-[1.6]">
+                        {item.answer}
+                      </p>
+                    </article>
+                  ))}
                 </div>
               </div>
             </section>
@@ -1138,11 +1171,11 @@ export default function App({
               FIXIT PLUMBER
             </p>
             <p className="mt-3 text-[14px] font-normal text-white/85 max-w-[720px] leading-[1.6]">
-              FIXIT PLUMBER provides household plumbing solutions in Patna, focusing on reliable
-              service, quality workmanship and customer satisfaction.
+              FIXIT PLUMBER provides residential and commercial plumbing services in Patna, Bihar,
+              India—focusing on reliable repairs, proper pipe connections and customer satisfaction.
             </p>
             <p className="mt-3 text-[14px] text-white/90 leading-[1.6]">
-              <span className="font-bold">Rishabh Kumar</span> · 12+ Years of Experience
+              <span className="font-bold">Rishav Kumar</span> · 12+ Years of Experience
             </p>
           </div>
 
@@ -1240,7 +1273,7 @@ export default function App({
             <div className="space-y-2 text-[14px] font-normal text-white/85 leading-[1.6] max-w-[720px]">
               <p className="font-bold text-white">FIXIT PLUMBER</p>
               <p>Patna, Bihar, India.</p>
-              <p>Rishabh Kumar</p>
+              <p>Rishav Kumar</p>
               <p>
                 Phone:{' '}
                 <a

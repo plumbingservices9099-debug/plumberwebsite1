@@ -91,7 +91,7 @@ export const PLUMBING_SERVICES: ServiceItem[] = [
   {
     id: 'leak-detection',
     title: 'Leak Detection & Repair',
-    description: 'Accurate detection and lasting repair of hidden and visible water leaks.',
+    description: 'Pipe leakage repair in Patna for visible dripping joints, couplings and suspected hidden water leaks.',
     image: '/images/service-1-leak-detection.jpg',
     imageAlt: 'Plumber holding a handheld leak detection meter against a white tiled bathroom wall',
     width: 525,
@@ -109,7 +109,7 @@ export const PLUMBING_SERVICES: ServiceItem[] = [
   {
     id: 'new-pipeline',
     title: 'New Water Pipeline Installation',
-    description: 'Complete planning and installation of new water supply lines.',
+    description: 'CPVC, UPVC, PVC and GI water supply pipe installation for homes, shops and offices.',
     image: '/images/service-3-new-pipeline.jpg',
     imageAlt: 'Plumber fitting white PVC water supply pipes and shutoff valves recessed in a cement wall',
     width: 525,
@@ -181,7 +181,7 @@ export const PLUMBING_SERVICES: ServiceItem[] = [
   {
     id: 'water-motor',
     title: 'Water Motor & Pump Services',
-    description: 'Installation, repair and maintenance of water motors and pumps.',
+    description: 'Plumbing installation, repair and water pipe connections for domestic water motors and pumps.',
     image: '/images/service-11-water-motor.jpg',
     imageAlt: 'Technician repairing a blue electric domestic water motor pump with a screwdriver',
     width: 525,
@@ -190,7 +190,7 @@ export const PLUMBING_SERVICES: ServiceItem[] = [
   {
     id: 'drainage',
     title: 'Drainage & Blockage Cleaning',
-    description: 'Clearing clogged drains, sinks and sewer lines effectively.',
+    description: 'Drain and sewer cleaning for clogged sinks, floor traps, bathroom drains and sewer lines.',
     image: '/images/service-12-drainage.jpg',
     imageAlt: 'Plumber feeding a steel drain auger rod into an open concrete floor drain',
     width: 525,
@@ -199,7 +199,7 @@ export const PLUMBING_SERVICES: ServiceItem[] = [
   {
     id: 'geyser',
     title: 'Geyser & Water Heater Services',
-    description: 'Geyser installation, servicing and safe pipe connections.',
+    description: 'Geyser installation in Patna with water inlet and outlet plumbing connections (electrical work excluded).',
     image: '/images/service-13-geyser.jpg',
     imageAlt: 'Plumber tightening brass and chrome inlet-outlet pipe fittings below a white wall-mounted geyser',
     width: 525,
@@ -242,7 +242,7 @@ export const CATEGORY_CARDS: CategoryCardItem[] = [
     id: 'maintenance',
     title: 'Plumbing Maintenance & Inspection Services',
     description:
-      'Keep your plumbing system in good condition with regular inspections and preventive maintenance. We help identify potential plumbing issues early, maintain proper water flow and reduce the risk of unexpected repairs.',
+      'On-request plumbing inspections and preventive maintenance for homes, shops and offices in Patna—helping spot leaks and drainage issues early without fixed annual contracts or maintenance packages.',
     targetServiceId: 'leak-detection',
   },
 ];
@@ -271,39 +271,89 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '05',
     title: 'Final Inspection',
-    description: 'Check the completed work and make sure the agreed service requirements have been addressed.',
+    description:
+      'Completed connections are checked for visible leakage and flow. Formal pressure testing is performed only when required, depending on the job.',
+  },
+];
+
+export interface QuickAnswerItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const HOME_QUICK_ANSWERS: QuickAnswerItem[] = [
+  {
+    id: 'who-is-fixit-plumber',
+    question: 'Who is FIXIT PLUMBER in Patna?',
+    answer:
+      'FIXIT PLUMBER is a service-area plumbing business in Patna, Bihar, India, led by Rishav Kumar. With 12+ years of practical experience, 445+ happy customers and 250+ completed projects, we visit homes, shops and offices for reliable plumbing repair, installation and 24/7 emergency plumbing assistance.',
+  },
+  {
+    id: 'what-services-offered',
+    question: 'What plumbing services do we offer in Patna?',
+    answer:
+      'We provide pipe leakage repair, new pipe installation and replacement using CPVC, UPVC, PVC and GI pipes, geyser installation plumbing connections, water tank and pump plumbing, bathroom and kitchen fittings, drain and sewer services, plumbing maintenance and inspection, and new construction and remodeling plumbing.',
+  },
+  {
+    id: 'who-and-where',
+    question: 'Which customers and areas do we serve?',
+    answer:
+      'We serve both residential and commercial customers, including houses, flats, shops and offices. Operating as a service-area business without a customer-facing office, we visit properties across 32 localities in Patna, Bihar, India—including Boring Road, Kankarbagh, Bailey Road, Danapur, Beur, Anisabad and nearby areas.',
+  },
+  {
+    id: 'service-exclusions',
+    question: 'What work is outside our plumbing service scope?',
+    answer:
+      'FIXIT PLUMBER handles plumbing work only. We do not provide electrical wiring, MCB installation, electrical circuit or socket work, or AC installation, repair or servicing. We also do not offer fixed annual maintenance contracts (AMC) or fixed maintenance packages; electrical work requires a separate qualified electrician.',
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'What plumbing services do you provide?',
+    question: 'What plumbing services does FIXIT PLUMBER provide in Patna?',
     answer:
-      'We provide household plumbing services including leak repairs, pipe repairs, bathroom fittings, kitchen plumbing, water motor services, drainage cleaning and more.',
+      'FIXIT PLUMBER provides pipe leakage repair, tap and bathroom fitting repair, new pipe installation and replacement, geyser installation plumbing connections, water tank and pump plumbing, drain and sewer services, plumbing maintenance and inspection, and new construction and remodeling plumbing in Patna, Bihar, India.',
   },
   {
-    question: 'Which areas do you serve?',
+    question: 'Which areas in Patna do you serve?',
     answer:
-      'We provide plumbing services across 32 localities in Patna, including Khajpura, Jagdeo Path, Bailey Road, Boring Road, Kankarbagh, Raja Bazar, Danapur, Ashiana Nagar, Anisabad, Rajendra Nagar, Beur, Phulwari Sharif, Gardanibagh, Mithapur, Sipara, Chitkohra Chawal Bazar, Bitaura, Tej Pratap Nagar, and nearby Patna areas.',
+      'We serve 32 localities across Patna, Bihar, India—including Khajpura, Jagdeo Path, Bailey Road, Boring Road, Kankarbagh, Raja Bazar, Danapur, Ashiana Nagar, Anisabad, Rajendra Nagar, Beur, Phulwari Sharif, Gardanibagh, Mithapur, Sipara, Chitkohra Chawal Bazar, Bitaura, Tej Pratap Nagar and nearby Patna areas.',
   },
   {
-    question: 'How can I request a plumbing service?',
-    answer: 'You can contact us through Call or WhatsApp to discuss your plumbing requirements.',
+    question: 'Do you provide emergency plumber service in Patna?',
+    answer:
+      'Yes. FIXIT PLUMBER offers 24/7 emergency plumbing support in Patna for urgent issues such as burst pipes, active water leaks, overflowing tanks, blocked drains and pump connection failures. Call +91 9507611252 or send a WhatsApp message anytime to discuss urgent plumbing assistance.',
   },
   {
-    question: 'Do you provide emergency plumbing assistance?',
+    question: 'What is included in geyser installation, and what work is excluded?',
     answer:
-      'Yes, FIXIT PLUMBER provides 24/7 emergency plumbing support in Patna for urgent issues such as burst pipes, sudden leaks, overflows, and pump problems. Call +91 9507611252 or contact us on WhatsApp anytime.',
+      'Geyser installation includes mounting alignment and cold-water inlet and hot-water outlet plumbing connections, angle valves and braided hoses. We do not provide electrical wiring, MCB installation, electrical circuit or socket work, or AC installation, repair or servicing. Electrical work must be done by a separate qualified electrician.',
   },
   {
-    question: 'Can I get an estimate before the work starts?',
+    question: 'Which pipe materials do you install, and do you perform pressure testing?',
     answer:
-      'Contact us with your requirements to discuss the estimated service charges before work begins.',
+      'We install CPVC, UPVC, PVC and GI pipes suited to hot-water supply, cold-water lines, drainage or exposed lines. Completed connections are checked for visible leakage and steady flow. Formal pressure testing is performed only when required, depending on the job and installation plan.',
   },
   {
-    question: 'How can I contact FIXIT PLUMBER?',
+    question: 'Do you offer fixed annual maintenance contracts (AMC) or packages?',
     answer:
-      'You can contact us through the Call Now and WhatsApp buttons available on our website.',
+      'No. FIXIT PLUMBER does not provide fixed annual maintenance contracts (AMC) or fixed maintenance packages. Plumbing maintenance and inspection visits for homes, shops and offices in Patna are arranged according to your actual requirements whenever you need a checkup or repair.',
+  },
+  {
+    question: 'Do you serve commercial properties as well as homes in Patna?',
+    answer:
+      'Yes. We serve both residential and commercial customers across Patna, Bihar, India—including houses, apartments, shops and offices. Whether you need a leak repaired, washroom fittings replaced, drainage cleared or new pipelines installed, our plumber visits your location directly.',
+  },
+  {
+    question: 'How can I request plumbing service or discuss an estimate?',
+    answer:
+      'Call +91 9507611252, message us on WhatsApp or use the WhatsApp request form on our website. Share your locality in Patna and the plumbing problem or installation you need. We will discuss the required scope and service estimate before work begins.',
+  },
+  {
+    question: 'How can I contact FIXIT PLUMBER in Patna, Bihar?',
+    answer:
+      'FIXIT PLUMBER is a service-area business in Patna, Bihar, India—we visit customers directly rather than operating a public office. Reach us by phone or WhatsApp at +91 9507611252, or email plumbingservices9099@gmail.com. Emergency plumbing support is available 24/7.',
   },
 ];
 

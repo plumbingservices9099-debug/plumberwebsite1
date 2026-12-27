@@ -238,7 +238,7 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
     logo: logoUrl,
     founder: {
       '@type': 'Person',
-      name: 'Rishabh Kumar',
+      name: 'Rishav Kumar',
     },
     sameAs: [GOOGLE_BUSINESS_PROFILE_URL],
     openingHoursSpecification: {
@@ -273,6 +273,23 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
       })),
     },
   };
+
+  if (route.key === 'home') {
+    plumberEntity.knowsAbout = [
+      'Plumbing Repair',
+      'Pipe Leakage Repair',
+      'CPVC Pipe Installation',
+      'UPVC Pipe Installation',
+      'PVC Pipe Installation',
+      'GI Pipe Installation',
+      'Geyser Installation Plumbing Connections',
+      'Water Tank and Pump Plumbing Services',
+      'Drain and Sewer Services',
+      'Plumbing Maintenance and Inspection',
+      'New Construction and Remodeling Plumbing',
+      '24/7 Emergency Plumbing',
+    ];
+  }
 
   const graph: Record<string, unknown>[] = [plumberEntity];
 
