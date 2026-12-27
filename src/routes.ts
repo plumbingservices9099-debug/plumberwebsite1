@@ -1,6 +1,7 @@
 import {
   BUSINESS_EMAIL,
   BUSINESS_PHONE_TEL,
+  BUSINESS_WHATSAPP_URL,
   FAQ_ITEMS,
   GOOGLE_BUSINESS_PROFILE_URL,
   HOME_SERVICE_AREAS,
@@ -220,6 +221,7 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
   }
 
   const businessId = siteUrl ? `${siteUrl}/#business` : '#business';
+  const founderId = siteUrl ? `${siteUrl}/#founder` : '#founder';
   const homeUrl = buildAbsoluteOrPathUrl(siteUrl, '/');
   const pageUrl = buildAbsoluteOrPathUrl(siteUrl, route.path);
   const logoUrl = buildAbsoluteOrPathUrl(siteUrl, '/images/logo.png');
@@ -239,8 +241,17 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
     logo: logoUrl,
     founder: {
       '@type': 'Person',
+      '@id': founderId,
       name: 'Rishav Kumar',
       jobTitle: 'Owner & Lead Plumber',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      telephone: BUSINESS_PHONE_TEL.replace('tel:', ''),
+      email: BUSINESS_EMAIL,
+      url: BUSINESS_WHATSAPP_URL,
+      areaServed: 'Patna, Bihar, India',
     },
     sameAs: [GOOGLE_BUSINESS_PROFILE_URL],
     openingHoursSpecification: {
@@ -274,10 +285,7 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
         },
       })),
     },
-  };
-
-  if (route.key === 'home') {
-    plumberEntity.knowsAbout = [
+    knowsAbout: [
       'Plumbing Repair',
       'Pipe Leakage Repair',
       'CPVC Pipe Installation',
@@ -290,14 +298,15 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
       'Plumbing Maintenance and Inspection',
       'New Construction and Remodeling Plumbing',
       '24/7 Emergency Plumbing',
-    ];
-  }
+    ],
+  };
 
   const graph: Record<string, unknown>[] = [plumberEntity];
 
   if (route.key === 'home') {
     graph.push({
       '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
       mainEntity: FAQ_ITEMS.map((item) => ({
         '@type': 'Question',
         name: item.question,
@@ -311,6 +320,7 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
     if (route.key !== 'review') {
       graph.push({
         '@type': 'Service',
+        '@id': `${pageUrl}#service`,
         name: route.serviceType ?? route.label,
         serviceType: route.serviceType ?? route.label,
         description: route.serviceDescription ?? route.description,
@@ -318,7 +328,7 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
         provider: { '@id': businessId },
         areaServed: {
           '@type': 'City',
-          name: 'Patna',
+          name: 'Patna, Bihar, India',
         },
         url: pageUrl,
       });
@@ -338,6 +348,7 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
     if (routeFaqs) {
       graph.push({
         '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
         mainEntity: routeFaqs.map((item) => ({
           '@type': 'Question',
           name: item.question,
@@ -351,6 +362,7 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
 
     graph.push({
       '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
       itemListElement: [
         {
           '@type': 'ListItem',
