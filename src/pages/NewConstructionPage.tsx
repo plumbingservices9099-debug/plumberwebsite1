@@ -103,7 +103,6 @@ export function NewConstructionPage() {
                     width={474}
                     height={353}
                     priority={idx === 0}
-                    loading="eager"
                     className="w-full h-full object-cover"
                   />
                 </div>
