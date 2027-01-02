@@ -11,6 +11,7 @@ import { NEW_CONSTRUCTION_FAQS } from './data/newConstructionFaqs';
 import { INSTALLATION_FAQS } from './data/installationFaqs';
 import { DRAIN_SEWER_FAQS } from './data/drainSewerFaqs';
 import { MAINTENANCE_FAQS } from './data/maintenanceFaqs';
+import { EXPERIENCE_BASELINE_YEARS } from './utils/experience';
 
 export type PageRoute =
   | 'home'
@@ -232,7 +233,11 @@ export function buildAbsoluteOrPathUrl(siteUrl: string, path: string): string {
   return siteUrl ? `${siteUrl}${path}` : path;
 }
 
-export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): string {
+export function buildStructuredDataJson(
+  route: RouteMeta,
+  siteUrl: string,
+  experienceLabel = `${EXPERIENCE_BASELINE_YEARS}+`
+): string {
   if (route.key === 'not-found' || route.key === 'privacy-policy') {
     return '';
   }
@@ -250,7 +255,7 @@ export function buildStructuredDataJson(route: RouteMeta, siteUrl: string): stri
     '@id': businessId,
     name: SITE_NAME,
     description:
-      'FIXIT PLUMBER is a service-area plumbing business in Patna, Bihar, India led by owner and lead plumber Rishav Kumar with 12+ years of practical experience. Providing residential and commercial plumbing repairs, CPVC/UPVC/PVC/GI pipe installation, geyser plumbing connections, drain and sewer services, plumbing maintenance, and 24/7 emergency plumbing support.',
+      `FIXIT PLUMBER is a service-area plumbing business in Patna, Bihar, India led by owner and lead plumber Rishav Kumar with ${experienceLabel} years of practical experience. Providing residential and commercial plumbing repairs, CPVC/UPVC/PVC/GI pipe installation, geyser plumbing connections, drain and sewer services, plumbing maintenance, and 24/7 emergency plumbing support.`,
     url: homeUrl,
     telephone: BUSINESS_PHONE_TEL.replace('tel:', ''),
     email: BUSINESS_EMAIL,

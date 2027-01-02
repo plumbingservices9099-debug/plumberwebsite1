@@ -16,7 +16,15 @@ import {
   loadSubpage,
   seedLoadedSubpages,
 } from './pageLoaders';
-import { WhyIcon, PlumberMascotSvg, WhatsAppLogoIcon } from './components/Icons';
+import {
+  WhyIcon,
+  PlumberMascotSvg,
+  WhatsAppLogoIcon,
+  FacebookLogoIcon,
+  InstagramLogoIcon,
+  YouTubeLogoIcon,
+  RedditLogoIcon,
+} from './components/Icons';
 import {
   PageRoute,
   ROUTE_REGISTRY,
@@ -44,7 +52,10 @@ import {
   HOME_QUICK_ANSWERS,
   FAQ_ITEMS,
   FOOTER_SERVICES,
+  SOCIAL_MEDIA_PROFILES,
+  type SocialMediaProfile,
 } from './data/plumbingData';
+import { useExperienceYears } from './utils/experience';
 
 interface AppProps {
   initialPath?: string;
@@ -62,11 +73,54 @@ function getScrollBehavior(): ScrollBehavior {
   return 'smooth';
 }
 
+function getSafeSocialUrl(rawUrl: string): string | null {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+const SOCIAL_BRAND_STYLES: Record<SocialMediaProfile['id'], string> = {
+  facebook:
+    'bg-[#1877F2] border-white/25 shadow-[0_4px_12px_rgba(24,119,242,0.35)] hover:shadow-[0_8px_22px_rgba(24,119,242,0.65)]',
+  instagram:
+    'bg-[radial-gradient(circle_at_30%_107%,#FDF497_0%,#FDF497_5%,#FD5949_45%,#D6249F_60%,#285AEB_90%)] border-white/25 shadow-[0_4px_12px_rgba(214,36,159,0.35)] hover:shadow-[0_8px_22px_rgba(214,36,159,0.65)]',
+  youtube:
+    'bg-[#FF0000] border-white/25 shadow-[0_4px_12px_rgba(255,0,0,0.35)] hover:shadow-[0_8px_22px_rgba(255,0,0,0.65)]',
+  reddit:
+    'bg-[#FF4500] border-white/25 shadow-[0_4px_12px_rgba(255,69,0,0.35)] hover:shadow-[0_8px_22px_rgba(255,69,0,0.65)]',
+};
+
+const SOCIAL_TILE_BASE_CLASSES =
+  'w-12 h-12 rounded-[14px] border text-white flex items-center justify-center touch-manipulation motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:scale-110 motion-safe:hover:-translate-y-1 motion-safe:active:scale-95 active:brightness-95';
+
+function renderSocialBrandIcon(id: SocialMediaProfile['id']) {
+  switch (id) {
+    case 'facebook':
+      return <FacebookLogoIcon className="w-[22px] h-[22px]" />;
+    case 'instagram':
+      return <InstagramLogoIcon className="w-[21px] h-[21px]" />;
+    case 'youtube':
+      return <YouTubeLogoIcon className="w-[23px] h-[23px]" />;
+    case 'reddit':
+      return <RedditLogoIcon className="w-[22px] h-[22px]" />;
+  }
+}
+
 export default function App({
   initialPath = '/',
   initialResolvedPages,
   initialLoadErrorRoute = null,
 }: AppProps) {
+  const experienceYears = useExperienceYears();
+  const experienceLabel = `${experienceYears}+`;
   const [currentPage, setCurrentPage] = useState<PageRoute>(
     () => getRouteByPathname(initialPath).key
   );
@@ -292,7 +346,7 @@ export default function App({
     setMetaTag('property', 'og:image:alt', meta.ogImageAlt);
     setMetaTag('name', 'twitter:image', ogImageHref);
 
-    const jsonLd = buildStructuredDataJson(meta, siteUrl);
+    const jsonLd = buildStructuredDataJson(meta, siteUrl, experienceLabel);
     let ldScript = document.querySelector('script[type="application/ld+json"]');
     if (!jsonLd) {
       if (ldScript) ldScript.remove();
@@ -304,7 +358,7 @@ export default function App({
       }
       ldScript.textContent = jsonLd;
     }
-  }, [currentPage]);
+  }, [currentPage, experienceLabel]);
 
   useEffect(() => {
     if (pendingScrollId) {
@@ -604,7 +658,7 @@ export default function App({
                   <div className="mt-6 space-y-5 text-[16px] font-[450] leading-[1.6] text-[#1F2937] max-w-[660px]">
                     <p>
                       FIXIT PLUMBER is a service-area plumbing business in Patna, Bihar, India,
-                      owned and led by Rishav Kumar. With 12+ years of practical plumbing
+                      owned and led by Rishav Kumar. With {experienceLabel} years of practical plumbing
                       experience, 445+ happy customers and 250+ completed projects, he visits
                       residential and commercial properties—including homes, flats, shops and
                       offices—across Patna and 32 surrounding service areas.
@@ -694,7 +748,7 @@ export default function App({
             </section>
 
             {/* 4. Statistics and Experience Cards */}
-            <StatsSection />
+            <StatsSection experienceYears={experienceYears} />
 
             {/* 5. Why Choose FIXIT PLUMBER? Section */}
             <section className="bg-[#EBF2E7] pt-10 pb-20 px-5 sm:px-8 lg:px-14">
@@ -760,7 +814,7 @@ export default function App({
                       or replacements with neat pipe connections.
                     </p>
                     <p>
-                      With 12+ years of experience, 445+ happy customers and 250+ completed
+                      With {experienceLabel} years of experience, 445+ happy customers and 250+ completed
                       projects, FIXIT PLUMBER supports homes, shops and offices—whether you need
                       plumbing maintenance or a 24/7 emergency plumber in Patna.
                     </p>
@@ -1026,7 +1080,12 @@ export default function App({
                         {item.question}
                       </h3>
                       <p className="mt-2.5 text-[14.5px] sm:text-[15px] font-[450] text-[#334155] leading-[1.6]">
-                        {item.answer}
+                        {item.id === 'who-is-fixit-plumber'
+                          ? item.answer.replace(
+                              /\b\d+\+\s+years of practical experience\b/i,
+                              `${experienceLabel} years of practical experience`
+                            )
+                          : item.answer}
                       </p>
                     </article>
                   ))}
@@ -1273,7 +1332,7 @@ export default function App({
               India—focusing on reliable repairs, proper pipe connections and customer satisfaction.
             </p>
             <p className="mt-3 text-[14px] text-white/90 leading-[1.6]">
-              <span className="font-bold">Rishav Kumar</span> · 12+ Years of Experience
+              <span className="font-bold">Rishav Kumar</span> · {experienceLabel} Years of Experience
             </p>
           </div>
 
@@ -1421,6 +1480,60 @@ export default function App({
                 </AppLink>
               </p>
             </div>
+          </div>
+
+          {/* Follow FIXIT PLUMBER Social Media Area (Footer Only) */}
+          <div className="bg-[#002B5C]/75 border border-white/15 rounded-[18px] px-4 py-5 sm:px-7 sm:py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-5 shadow-[0_8px_24px_rgba(0,0,0,0.18)]">
+            <div className="text-center md:text-left">
+              <div
+                aria-hidden="true"
+                className="w-10 h-[3px] rounded-full bg-gradient-to-r from-[#FF6D00] to-[#F59E0B] mx-auto md:mx-0 mb-2.5"
+              />
+              <h2 className="text-[17px] sm:text-[18px] font-bold text-white leading-[1.3] tracking-tight">
+                Follow FIXIT PLUMBER
+              </h2>
+              <p className="mt-1 text-[13.5px] sm:text-[14px] text-white/80 leading-[1.5]">
+                Connect with us on social media.
+              </p>
+            </div>
+
+            <ul
+              aria-label="FIXIT PLUMBER social media profiles"
+              className="flex items-center justify-center md:justify-end gap-3 sm:gap-4"
+            >
+              {SOCIAL_MEDIA_PROFILES.map((profile) => {
+                const safeUrl = getSafeSocialUrl(profile.url);
+                const brandStyle = SOCIAL_BRAND_STYLES[profile.id];
+                return (
+                  <li key={profile.id} className="flex flex-col items-center gap-1.5 min-w-[54px] sm:min-w-[64px]">
+                    {safeUrl ? (
+                      <a
+                        href={safeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={profile.ariaLabel}
+                        title={profile.ariaLabel}
+                        className={`${SOCIAL_TILE_BASE_CLASSES} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${brandStyle}`}
+                      >
+                        {renderSocialBrandIcon(profile.id)}
+                      </a>
+                    ) : (
+                      <span
+                        role="img"
+                        aria-label={`${profile.name} — profile link coming soon`}
+                        title={`${profile.name} (link coming soon)`}
+                        className={`${SOCIAL_TILE_BASE_CLASSES} cursor-default select-none ${brandStyle}`}
+                      >
+                        {renderSocialBrandIcon(profile.id)}
+                      </span>
+                    )}
+                    <span className="text-[11.5px] font-medium leading-none text-white/90">
+                      {profile.name}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           {/* Copyright & Back to Top */}

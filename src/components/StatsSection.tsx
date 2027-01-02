@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { STATS_CARDS } from '../data/plumbingData';
+import { EXPERIENCE_BASELINE_YEARS } from '../utils/experience';
 import {
   TrophyStatIcon,
   CustomersStatIcon,
@@ -32,17 +33,41 @@ function parseStatValue(value: string): ParsedStat {
   };
 }
 
-const PARSED_STATS = STATS_CARDS.map((stat) => ({
-  ...stat,
-  parsed: parseStatValue(stat.value),
-}));
-
 const ANIMATION_DURATION_MS = 1850;
 
-export function StatsSection() {
+interface StatsSectionProps {
+  experienceYears?: number;
+}
+
+export function StatsSection({
+  experienceYears = EXPERIENCE_BASELINE_YEARS,
+}: StatsSectionProps) {
+  const parsedStats = useMemo(
+    () =>
+      STATS_CARDS.map((stat) => ({
+        ...stat,
+        parsed: parseStatValue(
+          stat.id === 'experience' ? `${experienceYears}+` : stat.value
+        ),
+      })),
+    [experienceYears]
+  );
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const valueRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const parsedStatsRef = useRef(parsedStats);
   const hasAnimatedRef = useRef(false);
+  const isAnimatingRef = useRef(false);
+
+  parsedStatsRef.current = parsedStats;
+
+  useEffect(() => {
+    if (isAnimatingRef.current) return;
+    const expEl = valueRefs.current.experience;
+    if (expEl) {
+      expEl.textContent = `${experienceYears}+`;
+    }
+  }, [experienceYears]);
 
   useEffect(() => {
     const targetEl = containerRef.current;
@@ -54,7 +79,7 @@ export function StatsSection() {
     let isCompleted = false;
 
     const setFinalValues = () => {
-      for (const stat of PARSED_STATS) {
+      for (const stat of parsedStatsRef.current) {
         if (stat.parsed.isNumericCountUp) {
           const el = valueRefs.current[stat.id];
           if (el) {
@@ -77,7 +102,9 @@ export function StatsSection() {
         return;
       }
 
-      for (const stat of PARSED_STATS) {
+      isAnimatingRef.current = true;
+
+      for (const stat of parsedStatsRef.current) {
         if (stat.parsed.isNumericCountUp) {
           const el = valueRefs.current[stat.id];
           if (el) {
@@ -96,7 +123,7 @@ export function StatsSection() {
         // Ease-out cubic for smooth deceleration
         const eased = 1 - Math.pow(1 - progress, 3);
 
-        for (const stat of PARSED_STATS) {
+        for (const stat of parsedStatsRef.current) {
           if (stat.parsed.isNumericCountUp) {
             const el = valueRefs.current[stat.id];
             if (el) {
@@ -109,6 +136,7 @@ export function StatsSection() {
           rafId = window.requestAnimationFrame(tick);
         } else {
           isCompleted = true;
+          isAnimatingRef.current = false;
           rafId = null;
           setFinalValues();
         }
@@ -138,6 +166,7 @@ export function StatsSection() {
 
     return () => {
       isDisposed = true;
+      isAnimatingRef.current = false;
       observer?.disconnect();
       observer = null;
       if (rafId !== null) {
@@ -157,7 +186,7 @@ export function StatsSection() {
         ref={containerRef}
         className="max-w-[1220px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
       >
-        {PARSED_STATS.map((stat) => {
+        {parsedStats.map((stat) => {
           const initialDisplayValue = stat.parsed.isNumericCountUp
             ? `${stat.parsed.target}${stat.parsed.suffix}`
             : stat.parsed.rawValue;

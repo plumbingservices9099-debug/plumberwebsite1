@@ -1,3 +1,5 @@
+import { EXPERIENCE_BASELINE_YEARS } from '../utils/experience';
+
 export interface ServiceItem {
   id: string;
   title: string;
@@ -58,7 +60,7 @@ export const HERO_FEATURES = [
 ];
 
 export const STATS_CARDS = [
-  { id: 'experience', value: '12+', label: 'Years of Experience' },
+  { id: 'experience', value: `${EXPERIENCE_BASELINE_YEARS}+`, label: 'Years of Experience' },
   { id: 'customers', value: '445+', label: 'Happy Customers' },
   { id: 'projects', value: '250+', label: 'Projects Completed' },
   { id: 'support', value: '24/7', label: 'Emergency Support' },
@@ -287,7 +289,7 @@ export const HOME_QUICK_ANSWERS: QuickAnswerItem[] = [
     id: 'who-is-fixit-plumber',
     question: 'Who is FIXIT PLUMBER in Patna?',
     answer:
-      'FIXIT PLUMBER is a service-area plumbing business in Patna, Bihar, India, led by Rishav Kumar. With 12+ years of practical experience, 445+ happy customers and 250+ completed projects, we visit homes, shops and offices for reliable plumbing repair, installation and 24/7 emergency plumbing assistance.',
+      `FIXIT PLUMBER is a service-area plumbing business in Patna, Bihar, India, led by Rishav Kumar. With ${EXPERIENCE_BASELINE_YEARS}+ years of practical experience, 445+ happy customers and 250+ completed projects, we visit homes, shops and offices for reliable plumbing repair, installation and 24/7 emergency plumbing assistance.`,
   },
   {
     id: 'what-services-offered',
@@ -358,7 +360,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 ];
 
 export const CONTACT_BULLETS = [
-  '12+ Years of Practical Experience',
+  `${EXPERIENCE_BASELINE_YEARS}+ Years of Practical Experience`,
   'Professional Plumbing Services',
   'Reliable Repair Solutions',
   'Quality Workmanship',
@@ -418,3 +420,42 @@ export const FOOTER_SERVICES = [
   { label: 'Geyser & Water Heater Services', id: 'geyser' },
   { label: 'Emergency Plumbing Services', id: 'emergency' },
 ];
+
+export interface SocialMediaProfile {
+  id: 'facebook' | 'instagram' | 'youtube' | 'reddit';
+  name: string;
+  url: string;
+  ariaLabel: string;
+}
+
+/**
+ * Centralized social media profile links for the global footer.
+ * Keep url empty ('') until a verified official profile URL is provided.
+ */
+export const SOCIAL_MEDIA_PROFILES: readonly SocialMediaProfile[] = [
+  {
+    id: 'facebook',
+    name: 'Facebook',
+    url: 'https://www.facebook.com/profile.php?id=61597226772940',
+    ariaLabel: 'Follow FIXIT PLUMBER on Facebook',
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    url: 'https://www.instagram.com/fixit.plumber/?hl=en',
+    ariaLabel: 'Follow FIXIT PLUMBER on Instagram',
+  },
+  {
+    id: 'youtube',
+    name: 'YouTube',
+    url: '',
+    ariaLabel: 'Follow FIXIT PLUMBER on YouTube',
+  },
+  {
+    id: 'reddit',
+    name: 'Reddit',
+    url: 'https://www.reddit.com/user/FixitPlumber/',
+    ariaLabel: 'Follow FIXIT PLUMBER on Reddit',
+  },
+] as const;
+
