@@ -1536,6 +1536,26 @@ export default function App({
             </ul>
           </div>
 
+          {/* ShowMeLocal Verification Badge (Footer Only) */}
+          <div className="flex justify-center md:justify-start">
+            <a
+              href="https://global.showmelocal.com/40699981-fixit-plumber-plumber-patna"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-[12px] bg-white p-2 shadow-[0_6px_18px_rgba(0,0,0,0.2)] transition-transform motion-safe:hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <img
+                src="https://www.showmelocal.com/showmelocal-member-40699981"
+                alt="Fixit Plumber,Plumber,Patna,Bihar"
+                width={200}
+                height={200}
+                loading="lazy"
+                decoding="async"
+                className="w-[200px] max-w-full h-auto block rounded-[8px]"
+              />
+            </a>
+          </div>
+
           {/* Copyright & Back to Top */}
           <div className="border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12.5px] text-white/75">
             <p>&copy; 2026 FIXIT PLUMBER. All Rights Reserved.</p>

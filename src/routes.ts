@@ -6,6 +6,7 @@ import {
   GOOGLE_BUSINESS_PROFILE_URL,
   HOME_SERVICE_AREAS,
   PLUMBING_SERVICES,
+  SOCIAL_MEDIA_PROFILES,
 } from './data/plumbingData';
 import { NEW_CONSTRUCTION_FAQS } from './data/newConstructionFaqs';
 import { INSTALLATION_FAQS } from './data/installationFaqs';
@@ -275,7 +276,18 @@ export function buildStructuredDataJson(
       url: BUSINESS_WHATSAPP_URL,
       areaServed: 'Patna, Bihar, India',
     },
-    sameAs: [GOOGLE_BUSINESS_PROFILE_URL],
+    sameAs: Array.from(
+      new Set([
+        GOOGLE_BUSINESS_PROFILE_URL,
+        ...SOCIAL_MEDIA_PROFILES.map((profile) => profile.url.trim()).filter((url) => {
+          try {
+            return new URL(url).protocol === 'https:';
+          } catch {
+            return false;
+          }
+        }),
+      ])
+    ),
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: [
